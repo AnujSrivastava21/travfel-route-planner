@@ -1,16 +1,45 @@
-/* Language picker in the header. Indian scripts use the system's fonts when they are installed. */
+/* Language picker in the header: a polished pill with a gold focus ring and a custom arrow.
+   Indian scripts use the system's fonts when they are installed. */
 .lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 30px;
+  min-width: 96px;
+  max-width: 132px;
+  padding: 0 28px 0 12px;
   border-radius: 999px;
-  border: 1px solid rgba(11, 31, 58, 0.1);
-  background: rgba(255, 255, 255, 0.7);
-  color: #0b1f3a;
-  font-size: 12px;
-  padding: 3px 8px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background-color: #ffffff;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239a7524' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  color: #0f172a;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
   cursor: pointer;
-  max-width: 120px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
+.lang-select:hover {
+  border-color: rgba(154, 117, 36, 0.6);
+  transform: translateY(-1px);
+}
+.lang-select:focus-visible,
+.lang-select:focus {
+  outline: none;
+  border-color: #c9a24a;
+  box-shadow: 0 0 0 4px rgba(201, 162, 74, 0.22);
+}
+.lang-select option {
+  color: #0f172a;
+  background: #ffffff;
+}
+
+/* The same pill on the light grey theme */
 [data-theme="dark"] .lang-select {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.1);
-  color: #e2e8f0;
+  background-color: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #0f172a;
 }

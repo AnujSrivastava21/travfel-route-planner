@@ -7,7 +7,6 @@ import SearchCard from './components/SearchCard.jsx';
 import RouteMap from './components/RouteMap.jsx';
 import StopsPanel, { placeId } from './components/StopsPanel.jsx';
 import RecentPlans from './components/RecentPlans.jsx';
-import CompareRoutes from './components/CompareRoutes.jsx';
 import { useI18n } from './i18n/I18n.jsx';
 import Toast from './components/Toast.jsx';
 import Compass from './components/Compass.jsx';
@@ -54,6 +53,8 @@ export default function App() {
   const [toText, setToText] = useState('');
   const [from, setFrom] = useState(null);
   const [to, setTo] = useState(null);
+  // The From/To the last Search (or Recent plan) was for. The route shows only while From and To still match it.
+  const [searchedPair, setSearchedPair] = useState(null);
   const [stops, setStops] = useState([]); // stops in route order: From → stops → To
   const [road, setRoad] = useState(null); // driving route through the stops, or null
   const [online, setOnline] = useState(() => navigator.onLine);
@@ -69,7 +70,6 @@ export default function App() {
   // Recent plans: a route is saved here when you choose a different From or To. Expires after 30 days.
   const [recent, setRecent] = useState(() => pruneRecentPlans(load(KEY_RECENT, [])));
   const [recentWarning, setRecentWarning] = useState(null); // shown when the list is full
-  const [compareOpen, setCompareOpen] = useState(false); // the two-route comparison
   const { t } = useI18n();
 
   useEffect(() => {
@@ -96,20 +96,21 @@ export default function App() {
     if (!(from || fromName) || !(to || toName)) return;
     try {
       const f = from || (await lookupPlace(fromName));
-      const t = to || (await lookupPlace(toName));
+      const toPlace = to || (await lookupPlace(toName));
       if (!from) {
         rememberPlace(f);
         setFrom(f);
         setFromText(f.name);
       }
       if (!to) {
-        rememberPlace(t);
-        setTo(t);
-        setToText(t.name);
+        rememberPlace(toPlace);
+        setTo(toPlace);
+        setToText(toPlace.name);
       }
+      setSearchedPair({ from: f, to: toPlace });
       const routeStops = from && to ? stops : [];
       if (!from || !to) setStops([]);
-      const plan = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, from: f, to: t, stops: routeStops, savedAt: Date.now() };
+      const plan = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, from: f, to: toPlace, stops: routeStops, savedAt: Date.now() };
       const isUpdate = recent.some((p) => planKey(p) === planKey(plan));
       if (!isUpdate && recent.length >= MAX_RECENT) {
         setRecentWarning(t('tripsFull', { n: MAX_RECENT }));
@@ -117,7 +118,7 @@ export default function App() {
       }
       setRecentWarning(null);
       setRecent((list) => addRecentPlan(pruneRecentPlans(list), plan));
-      setToast({ message: `Saved ${f.name} → ${t.name} to Recent plans` });
+      setToast({ message: `Saved ${f.name} → ${toPlace.name} to Recent plans` });
     } catch (err) {
       setToast({ message: `Could not find a place: ${err.message}` });
     }
@@ -223,6 +224,7 @@ export default function App() {
     setStops(plan.stops);
     setFromText(plan.from.name);
     setToText(plan.to.name);
+    setSearchedPair({ from: plan.from, to: plan.to });
     setToast({ message: `Opened ${plan.from.name} → ${plan.to.name}` });
   }
 
@@ -257,11 +259,14 @@ export default function App() {
     setStops((list) => list.filter((s) => s.id !== id));
   }
 
+  // The route is drawn and listed only after Search (or Open from Recent plans), not as soon as From and To are picked.
+  const shown = Boolean(from && to && searchedPair && searchedPair.from === from && searchedPair.to === to);
+
   return (
     <div className="app" data-theme={theme}>
       <HeroBar soundOn={feedbackOn} onToggleSound={toggleFeedback} />
 
-      <RouteMap from={from} to={to} stops={stops} road={road} />
+      <RouteMap from={shown ? from : null} to={shown ? to : null} stops={stops} road={road} />
 
       <SearchCard
         cities={places}
@@ -292,13 +297,8 @@ export default function App() {
 
       {toast && <Toast message={toast.message} />}
 
-      {compareOpen && from && to && <CompareRoutes from={from} to={to} onClose={() => setCompareOpen(false)} />}
-
-      {from && to && (
+      {shown && (
         <div className="results-wrap">
-          <button type="button" className="compare-open" onClick={() => setCompareOpen(true)}>
-            {t('compareOpen')}
-          </button>
           <StopsPanel
             key={`${from.name}|${to.name}`}
             from={from}

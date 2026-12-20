@@ -194,7 +194,7 @@ export default function StopsPanel({ from, to, stops = [], onAdd, onRemove, road
           {!g.error && g.places.length === 0 && <div className="stops-empty">{t('noPlaces')}</div>}
           {g.places.length > 0 && (
             <ul>
-              {g.places.map((p, i) => (
+              {g.places.slice(0, 4).map((p, i) => (
                 <li key={`${p.name}-${i}`}>
                   <div className="stops-row">
                     <button

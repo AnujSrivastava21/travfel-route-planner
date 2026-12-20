@@ -1,0 +1,65 @@
+/* Phones and small screens: keep the map visible and put the panels around it, instead of covering it.
+   Loaded last, and uses !important so it overrides the desktop positions in the other stylesheets. */
+@media (max-width: 720px) {
+  .app {
+    height: 100vh;
+    height: 100dvh; /* the real visible height on phone browsers, where 100vh can run under the address bar */
+  }
+
+  /* Search card: a compact panel under the top bar. Shorter once a route is showing, to leave room for the map. */
+  .search-card {
+    top: 50px !important;
+    bottom: auto !important;
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    max-height: 40vh !important;
+    overflow: auto;
+    padding: 12px !important;
+    border-radius: 16px !important;
+  }
+  .app:has(.results-wrap) .search-card {
+    display: none !important;
+  }
+
+  /* Your route (stops, results, share) sits at the bottom. */
+  .results-wrap {
+    top: auto !important;
+    bottom: 8px !important;
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    max-height: 32vh !important;
+    overflow: auto;
+  }
+
+  /* Recent plans shows on its own, and gives way to Your route while a route is on screen. */
+  .recent-panel {
+    position: fixed !important;
+    top: auto !important;
+    left: 8px !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    width: auto !important;
+    max-height: 30vh !important;
+  }
+  .app:has(.results-wrap) .recent-panel {
+    display: none !important;
+  }
+
+  /* The map legend and the offline note would sit on top of the panels. */
+  .legend {
+    display: none !important;
+  }
+  .offline-note {
+    top: 52px !important;
+    white-space: normal;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+
+  /* Leaflet's own zoom and attribution stay clear of the bottom panel. */
+  .leaflet-bottom {
+    bottom: 0;
+  }
+}

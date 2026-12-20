@@ -33,7 +33,7 @@ html, body, #root { height: 100%; margin: 0; font-family: 'Segoe UI', system-ui,
 }
 
 /* ===== Search card ===== */
-.search-card { position: absolute; top: 16px; left: 16px; width: 330px; padding: 18px; z-index: 1000; }
+.search-card { position: absolute; top: 16px; left: 16px; width: 265px; padding: 14px; z-index: 1000; }
 .brand {
   font-size: 19px; margin: 0 0 14px; font-weight: 800; letter-spacing: -0.3px;
   background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));

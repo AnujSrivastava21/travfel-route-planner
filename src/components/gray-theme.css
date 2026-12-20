@@ -1,0 +1,144 @@
+/* Dark theme, replaced by a premium light grey look.
+   Loaded last (main.jsx), so these rules win over the older dark rules in the other stylesheets.
+   The name of the switch still says "Dark" (the theme toggle), so only the colours change. */
+
+.app[data-theme="dark"] {
+  background: linear-gradient(160deg, #f4f5f7 0%, #e4e7ec 100%);
+  color: #1f2937;
+  color-scheme: light;
+}
+
+/* Glass panels in soft white over the grey */
+.app[data-theme="dark"] .panel,
+.app[data-theme="dark"] .legend,
+.app[data-theme="dark"] .saved-panel,
+.app[data-theme="dark"] .compass,
+.app[data-theme="dark"] .toast,
+.app[data-theme="dark"] .results,
+.app[data-theme="dark"] .toolbar,
+.app[data-theme="dark"] .suggestions {
+  background: rgba(255, 255, 255, 0.82) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: #1f2937 !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1) !important;
+}
+
+.app[data-theme="dark"] .brand {
+  background: linear-gradient(120deg, #0f172a, #475569 70%, #9a7524);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.app[data-theme="dark"] .field-label,
+.app[data-theme="dark"] .summary-item .label {
+  color: #6b7280;
+}
+
+.app[data-theme="dark"] .field-input,
+.app[data-theme="dark"] .depart-time {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #111827;
+}
+.app[data-theme="dark"] .field-input:hover { background: #f9fafb; }
+.app[data-theme="dark"] .field-input:focus {
+  border-color: #9a7524;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(201, 162, 74, 0.22);
+}
+
+.app[data-theme="dark"] .suggestions li { color: #1f2937; }
+.app[data-theme="dark"] .suggestions li:hover,
+.app[data-theme="dark"] .suggestions li.active {
+  background: rgba(201, 162, 74, 0.16);
+  color: #0f172a;
+}
+
+/* Search button: navy, so it stands out on grey */
+.app[data-theme="dark"] .search-btn {
+  background: linear-gradient(135deg, #334155, #0f172a) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22) !important;
+}
+.app[data-theme="dark"] .search-btn:disabled {
+  background: #d1d5db !important;
+  color: #6b7280 !important;
+  box-shadow: none !important;
+}
+
+/* Plain buttons: white with a soft border */
+.app[data-theme="dark"] .toolbar button,
+.app[data-theme="dark"] .filter-tabs button,
+.app[data-theme="dark"] .depart-choices button,
+.app[data-theme="dark"] .swap-btn,
+.app[data-theme="dark"] .saved-actions button,
+.app[data-theme="dark"] .theme-toggle {
+  background: #ffffff;
+  color: #374151;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+.app[data-theme="dark"] .toolbar button:hover,
+.app[data-theme="dark"] .filter-tabs button:hover,
+.app[data-theme="dark"] .depart-choices button:hover {
+  border-color: #9a7524;
+  color: #7c5a14;
+}
+.app[data-theme="dark"] .toolbar button.on,
+.app[data-theme="dark"] .filter-tabs button.on,
+.app[data-theme="dark"] .depart-choices button.on {
+  background: linear-gradient(135deg, #f3e3b5, #c9a24a);
+  color: #0b1020;
+  border-color: transparent;
+}
+
+/* Summary, ticket and route cards */
+.app[data-theme="dark"] .ticket-head,
+.app[data-theme="dark"] .plain-summary,
+.app[data-theme="dark"] .summary-item,
+.app[data-theme="dark"] .price-history,
+.app[data-theme="dark"] .hl-banner,
+.app[data-theme="dark"] .ph-chip,
+.app[data-theme="dark"] .empty-state {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: #1f2937 !important;
+  box-shadow: none !important;
+}
+.app[data-theme="dark"] .ticket-route,
+.app[data-theme="dark"] .summary-item .value,
+.app[data-theme="dark"] .price {
+  color: #111827 !important;
+}
+.app[data-theme="dark"] .plain-summary b,
+.app[data-theme="dark"] .detail b {
+  color: #7c5a14;
+}
+
+.app[data-theme="dark"] .route-card {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: #1f2937;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+.app[data-theme="dark"] .route-card:hover { border-color: rgba(201, 162, 74, 0.8) !important; }
+.app[data-theme="dark"] .route-card.active {
+  border-color: #0f172a !important;
+  box-shadow: 0 0 0 2px #0f172a, 0 14px 30px rgba(15, 23, 42, 0.15);
+}
+
+/* Tags and highlights in gold on white */
+.app[data-theme="dark"] .tag,
+.app[data-theme="dark"] .tag.fast,
+.app[data-theme="dark"] .tag.cheap,
+.app[data-theme="dark"] .tag.few {
+  background: rgba(201, 162, 74, 0.16);
+  color: #7c5a14;
+  border-color: rgba(201, 162, 74, 0.45);
+}
+.app[data-theme="dark"] .layover {
+  background: rgba(201, 162, 74, 0.14);
+  color: #7c5a14;
+}

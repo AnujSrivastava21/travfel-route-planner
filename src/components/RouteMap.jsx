@@ -51,7 +51,9 @@ export default function RouteMap({ from, to, stops = [], road = null }) {
   // 1) Create the map once.
   useEffect(() => {
     const map = L.map(containerRef.current, { zoomControl: false }).setView(INDIA_CENTER, INDIA_ZOOM);
-    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    // On phones the +/- buttons are hidden (pinch to zoom still works), so they don't cover the Recent plans × buttons.
+    const isPhone = window.matchMedia('(max-width: 720px)').matches;
+    if (!isPhone) L.control.zoom({ position: 'bottomright' }).addTo(map);
     L.control.scale({ position: 'bottomright', imperial: false }).addTo(map); // distance reference
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors',
@@ -97,7 +99,7 @@ export default function RouteMap({ from, to, stops = [], road = null }) {
     const path = road?.encodedPath ? decodePolyline(road.encodedPath) : points.map((p) => [p.lat, p.lng]);
 
     L.polyline(path, { color: '#ffffff', weight: 10, opacity: 0.9, lineCap: 'round' }).addTo(routeRef.current);
-    L.polyline(path, { color: '#1a73e8', weight: 6, opacity: 1, lineCap: 'round' }).addTo(routeRef.current);
+    L.polyline(path, { color: '#c9a24a', weight: 6, opacity: 1, lineCap: 'round' }).addTo(routeRef.current);
 
     const text = road
       ? `🛣️ ${fmtKm(road.distance)} · ${fmtDur(road.duration)}`

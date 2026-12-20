@@ -1,0 +1,65 @@
+/* Welcome pop-up: what the app can do. Uses the modal shell from stops.css. */
+.welcome-card {
+  max-width: 560px;
+  gap: 14px;
+  padding: 22px;
+  max-height: 88vh;
+  overflow: auto;
+}
+.welcome-head h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 0.2px;
+}
+.welcome-head p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: #64748b;
+}
+.welcome-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.welcome-list li {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+.welcome-list strong {
+  font-size: 14px;
+  color: #7c5a14;
+  font-weight: 700;
+}
+.welcome-list span {
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+/* The small ? button that brings the pop-up back */
+.welcome-help {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 900;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 74, 0.5);
+  background: #ffffff;
+  color: #7c5a14;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+}
+.welcome-help:hover { transform: translateY(-1px); }

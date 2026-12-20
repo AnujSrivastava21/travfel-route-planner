@@ -12,10 +12,10 @@ export default function CityInput({ label, placeholder, cities, value, onChange,
   const wrapRef = useRef(null);
 
   // Ranked search: names starting with the text come first, then words starting with it, then any match.
-  // At most 8 suggestions are shown.
+  // At most 2 suggestions are shown.
   const suggestions = useMemo(() => {
     const q = value.trim().toLowerCase();
-    if (!q) return cities.slice(0, 8);
+    if (!q) return cities.slice(0, 2);
     return cities
       .map((c) => {
         const name = c.name.toLowerCase();
@@ -24,7 +24,7 @@ export default function CityInput({ label, placeholder, cities, value, onChange,
       })
       .filter((x) => x.rank >= 0)
       .sort((a, b) => a.rank - b.rank || a.c.name.localeCompare(b.c.name))
-      .slice(0, 8)
+      .slice(0, 2)
       .map((x) => x.c);
   }, [value, cities]);
 

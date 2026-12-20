@@ -23,17 +23,6 @@ export default function HeroBar({ soundOn, onToggleSound }) {
             </option>
           ))}
         </select>
-        <button
-          onClick={onToggleSound}
-          title={t('soundOn')}
-          className={`rounded-full border px-3 py-1 text-xs font-medium transition duration-200 hover:-translate-y-px ${
-            soundOn
-              ? 'border-transparent bg-gradient-to-br from-navy to-navy-2 text-white shadow-md'
-              : 'border-navy/10 bg-white/70 text-navy hover:border-gold dark:border-white/10 dark:bg-white/5 dark:text-slate-200'
-          }`}
-        >
-          {soundOn ? t('soundOn') : t('soundOff')}
-        </button>
       </div>
     </header>
   );

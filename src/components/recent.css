@@ -22,8 +22,6 @@
   bottom: 16px;
   z-index: 500;
   width: min(290px, calc(100vw - 32px));
-  max-height: 40vh;
-  overflow-y: auto;
   margin: 0;
 }
 .recent-open {
