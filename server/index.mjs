@@ -1,0 +1,41 @@
+/**
+ * Local development server for the live route API. It runs the same handlers as the Vercel functions in api/.
+ *
+ * Run:  npm run server   (put your keys in .env first; see .env.example)
+ * The Vite dev server forwards /api requests here, so keep both running: npm run server, then npm run dev.
+ * Uses only Node built-ins (Node 18+).
+ */
+import http from 'node:http';
+import { handleRoutes, handlePlaces, handleStations, handleStats } from '../lib/handlers.mjs';
+import { KEYS } from '../lib/google.mjs';
+
+const PORT = Number(process.env.PORT) || 8787;
+const ROUTES = {
+  '/api/routes': handleRoutes,
+  '/api/places': handlePlaces,
+  '/api/stations': handleStations,
+  '/api/stats': handleStats,
+};
+
+const server = http.createServer(async (req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  const url = new URL(req.url, `http://localhost:${PORT}`);
+  const handler = ROUTES[url.pathname];
+  if (!handler) {
+    res.writeHead(404, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({ error: 'Not found' }));
+  }
+  try {
+    const result = await handler(url.searchParams);
+    res.writeHead(result.status, { 'Content-Type': 'application/json', ...result.headers });
+    res.end(JSON.stringify(result.body));
+  } catch (err) {
+    res.writeHead(502, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ error: err.message }));
+  }
+});
+
+server.listen(PORT, () => {
+  console.log(`Live route server on http://localhost:${PORT}`);
+  if (!KEYS.routes) console.log('Warning: no Google key set. Add GOOGLE_MAPS_API_KEY to .env, then restart.');
+});

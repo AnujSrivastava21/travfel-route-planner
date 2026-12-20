@@ -1,0 +1,32 @@
+/* Map badge on the source→destination line, and the emoji pop-in on selection.
+   Animations use the `scale` property, not `transform`, because Leaflet positions
+   markers with `transform` and an animation there would make them jump. */
+.route-badge-wrapper { background: none; border: none; }
+.route-badge {
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgb(37,99,235), rgb(139,92,246), rgb(236,72,153));
+  box-shadow: 0 6px 16px rgba(139,92,246,.45);
+  animation: emoji-pop .4s cubic-bezier(.3,1.4,.6,1) both;
+}
+
+/* Moving icons pop in when their option is selected */
+.moving-icon { animation: emoji-pop .4s cubic-bezier(.3,1.4,.6,1) both; }
+@keyframes emoji-pop {
+  0% { scale: 0.2; opacity: 0; }
+  100% { scale: 1; opacity: 1; }
+}
+
+/* Legend highlight (train/bus): matching cards stand out, others fade */
+.route-card.hl-dim { opacity: 0.4; filter: grayscale(0.6); }
+.route-card.hl-match { transform: translateY(-1px); }
+.hl-banner {
+  margin: 8px 0; padding: 8px 10px; border-left: 4px solid; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.7); font-size: 13px;
+}
+.hl-hint { color: var(--muted); font-size: 12px; }

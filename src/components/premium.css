@@ -1,0 +1,216 @@
+/* ===== Premium look: glass panels, midnight navy with champagne gold =====
+   Loaded last, so it overrides the older colourful styles. Transport colours stay on the map and in the legend. */
+
+:root {
+  --p-navy: #0b1f3a;         /* main text and primary buttons */
+  --p-navy-2: #1e3a5f;       /* button gradient end */
+  --p-gold: #c9a24a;         /* accent: focus, active tags, highlights */
+  --p-gold-deep: #9a7524;    /* gold for text on light glass (readable) */
+  --p-muted: #5b6474;        /* secondary text */
+  --p-line: rgba(255, 255, 255, 0.55);      /* glass border */
+  --p-line-soft: rgba(11, 31, 58, 0.10);    /* dividers on glass */
+  --p-glass: rgba(255, 255, 255, 0.58);
+  --p-glass-strong: rgba(255, 255, 255, 0.78);
+  --p-blur: blur(18px) saturate(170%);
+  --p-shadow: 0 18px 50px rgba(11, 31, 58, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --p-radius: 18px;
+}
+
+/* ----- Glass surfaces (light) ----- */
+.panel, .legend, .saved-panel, .compass, .toast, .results, .toolbar {
+  background: var(--p-glass) !important;
+  -webkit-backdrop-filter: var(--p-blur);
+  backdrop-filter: var(--p-blur);
+  border: 1px solid var(--p-line) !important;
+  border-radius: var(--p-radius);
+  box-shadow: var(--p-shadow) !important;
+  color: var(--p-navy);
+}
+.panel.wide, .results { background: var(--p-glass-strong) !important; }
+
+.brand {
+  background: linear-gradient(120deg, var(--p-navy), var(--p-navy-2) 55%, var(--p-gold-deep));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  background-size: 200% auto; animation: gradient-move 9s linear infinite;
+  font-family: 'Playfair Display', Georgia, serif; font-weight: 700; letter-spacing: 0.01em; font-size: 22px;
+}
+.field-label { color: var(--p-muted); letter-spacing: .09em; font-size: 11px; }
+.field-input, .depart-time {
+  background: rgba(255, 255, 255, 0.7); border: 1px solid var(--p-line-soft); border-radius: 12px; color: var(--p-navy);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: border-color .25s, box-shadow .25s, background .25s;
+}
+.field-input:hover { background: rgba(255, 255, 255, 0.92); }
+.field-input:focus { border-color: var(--p-gold); box-shadow: 0 0 0 4px rgba(201, 162, 74, .22); background: #fff; }
+.suggestions {
+  background: rgba(255, 255, 255, 0.9); border: 1px solid var(--p-line); border-radius: 14px;
+  -webkit-backdrop-filter: var(--p-blur); backdrop-filter: var(--p-blur); box-shadow: var(--p-shadow);
+}
+.suggestions li { border-radius: 9px; }
+.suggestions li:hover, .suggestions li.active { background: rgba(201, 162, 74, .14); color: var(--p-navy); }
+
+/* Primary button: navy gradient with a gold glint on hover */
+.search-btn {
+  background: linear-gradient(135deg, var(--p-navy), var(--p-navy-2)) !important; color: #fff !important;
+  border-radius: 12px; box-shadow: 0 10px 24px rgba(11, 31, 58, .28) !important; letter-spacing: .05em; font-weight: 700;
+  transition: transform .2s, box-shadow .2s, filter .2s;
+}
+.search-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(11, 31, 58, .34), 0 0 0 1px rgba(201, 162, 74, .5) !important; }
+.search-btn:active { transform: translateY(0); }
+.search-btn:disabled { background: rgba(11, 31, 58, .18) !important; color: rgba(11, 31, 58, .5) !important; box-shadow: none !important; }
+
+/* Pill buttons: glass with a gold ring on hover */
+.toolbar button, .filter-tabs button, .depart-choices button, .swap-btn, .saved-actions button {
+  background: rgba(255, 255, 255, 0.65); color: var(--p-navy); border: 1px solid var(--p-line-soft);
+  border-radius: 999px; box-shadow: 0 2px 6px rgba(11, 31, 58, .06); transition: all .2s ease;
+}
+.toolbar button:hover, .filter-tabs button:hover, .depart-choices button:hover, .swap-btn:hover {
+  border-color: var(--p-gold); color: var(--p-gold-deep); transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(201, 162, 74, .22);
+}
+.toolbar button.on, .filter-tabs button.on, .depart-choices button.on, .toolbar button.alert-on {
+  background: linear-gradient(135deg, var(--p-navy), var(--p-navy-2)); border-color: transparent; color: #fff;
+  box-shadow: 0 8px 18px rgba(11, 31, 58, .28);
+}
+.toolbar button:disabled { opacity: .45; }
+
+/* Ticket and summary: glass with a gold hairline on top */
+.ticket-head, .plain-summary {
+  background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.5)); border: 1px solid var(--p-line);
+  color: var(--p-navy); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(201,162,74,.25);
+  border-radius: 14px;
+}
+.ticket-route { color: var(--p-navy); font-weight: 700; }
+.ticket-route .arrow { color: var(--p-gold-deep); animation: none; }
+.plain-summary b { color: var(--p-gold-deep); }
+
+.summary-item, .summary-item:nth-child(n) {
+  background: linear-gradient(160deg, rgba(255,255,255,.85), rgba(255,255,255,.55)); border: 1px solid var(--p-line);
+  color: var(--p-navy); border-radius: 14px; box-shadow: 0 6px 18px rgba(11,31,58,.08); animation: none;
+  transition: transform .3s, box-shadow .3s;
+}
+.summary-item:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(11,31,58,.14); }
+.summary-item .value { color: var(--p-navy); font-weight: 700; }
+.summary-item .label { color: var(--p-muted); }
+
+/* Route cards: glass with a gold edge when hovered or selected */
+.route-card, .route-card:nth-of-type(n) {
+  background: rgba(255, 255, 255, 0.72) !important; border: 1px solid var(--p-line) !important; border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(11, 31, 58, .08); animation: none;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.route-card:hover { border-color: rgba(201, 162, 74, .7) !important; transform: translateY(-2px); box-shadow: 0 14px 30px rgba(11,31,58,.14); }
+.route-card.active { border-color: var(--p-navy) !important; box-shadow: 0 0 0 2px var(--p-navy), 0 14px 30px rgba(11,31,58,.18); }
+
+.tag, .tag.fast, .tag.cheap, .tag.few {
+  background: linear-gradient(135deg, rgba(201,162,74,.22), rgba(201,162,74,.08)); color: var(--p-gold-deep);
+  border: 1px solid rgba(201,162,74,.45); box-shadow: none; border-radius: 999px; font-weight: 700;
+}
+.price { color: var(--p-navy); font-weight: 800; }
+.price-history { background: rgba(255,255,255,.6); border: 1px solid var(--p-line); border-radius: 14px; }
+.ph-chip { background: rgba(255,255,255,.8); border: 1px solid var(--p-line-soft); }
+.layover { background: rgba(201,162,74,.10); color: var(--p-gold-deep); border-radius: 10px; }
+.hl-banner { background: rgba(255,255,255,.7); color: var(--p-navy); border-radius: 12px; }
+
+/* ----- Glass surfaces (dark: smoked glass with gold accents) ----- */
+.app[data-theme="dark"] .panel, .app[data-theme="dark"] .legend, .app[data-theme="dark"] .saved-panel,
+.app[data-theme="dark"] .compass, .app[data-theme="dark"] .toast, .app[data-theme="dark"] .results,
+.app[data-theme="dark"] .toolbar {
+  background: rgba(10, 17, 32, .55) !important; border-color: rgba(255,255,255,.12) !important;
+  box-shadow: 0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08) !important; color: #eef2f7;
+}
+.app[data-theme="dark"] .brand { background: linear-gradient(120deg, #f5f1e8, #d9c08a 60%, #c9a24a); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.app[data-theme="dark"] .field-label, .app[data-theme="dark"] .summary-item .label { color: #9aa6b8; }
+.app[data-theme="dark"] .field-input,
+.app[data-theme="dark"] .depart-time { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); color: #eef2f7; }
+.app[data-theme="dark"] .field-input:hover { background: rgba(255,255,255,.1); }
+.app[data-theme="dark"] .field-input:focus { border-color: var(--p-gold); background: rgba(255,255,255,.1); box-shadow: 0 0 0 4px rgba(201,162,74,.22); }
+.app[data-theme="dark"] .suggestions { background: rgba(10,17,32,.9); border-color: rgba(255,255,255,.12); }
+.app[data-theme="dark"] .suggestions li:hover, .app[data-theme="dark"] .suggestions li.active { background: rgba(201,162,74,.18); color: #fff; }
+.app[data-theme="dark"] .search-btn { background: linear-gradient(135deg, #e9d6a4, var(--p-gold)) !important; color: #0b1020 !important; box-shadow: 0 10px 24px rgba(201,162,74,.3) !important; }
+.app[data-theme="dark"] .search-btn:disabled { background: rgba(255,255,255,.12) !important; color: rgba(255,255,255,.4) !important; box-shadow: none !important; }
+.app[data-theme="dark"] .toolbar button,
+.app[data-theme="dark"] .filter-tabs button,
+.app[data-theme="dark"] .depart-choices button,
+.app[data-theme="dark"] .swap-btn,
+.app[data-theme="dark"] .saved-actions button { background: rgba(255,255,255,.07); color: #d9dee7; border-color: rgba(255,255,255,.12); }
+.app[data-theme="dark"] .toolbar button:hover,
+.app[data-theme="dark"] .filter-tabs button:hover,
+.app[data-theme="dark"] .depart-choices button:hover { border-color: var(--p-gold); color: #e9d6a4; }
+.app[data-theme="dark"] .toolbar button.on,
+.app[data-theme="dark"] .filter-tabs button.on,
+.app[data-theme="dark"] .depart-choices button.on { background: linear-gradient(135deg, #e9d6a4, var(--p-gold)); color: #0b1020; border-color: transparent; }
+.app[data-theme="dark"] .ticket-head,
+.app[data-theme="dark"] .plain-summary { background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border-color: rgba(255,255,255,.12); color: #eef2f7; }
+.app[data-theme="dark"] .ticket-route { color: #f5f1e8; }
+.app[data-theme="dark"] .plain-summary b, .app[data-theme="dark"] .detail b { color: #e9d6a4; }
+.app[data-theme="dark"] .summary-item,
+.app[data-theme="dark"] .summary-item:nth-child(n) { background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.04)); border-color: rgba(255,255,255,.12); color: #eef2f7; box-shadow: none; }
+.app[data-theme="dark"] .summary-item .value { color: #f5f1e8; }
+.app[data-theme="dark"] .route-card,
+.app[data-theme="dark"] .route-card:nth-of-type(n) { background: rgba(10,17,32,.6) !important; border-color: rgba(255,255,255,.12) !important; color: #eef2f7; box-shadow: 0 8px 22px rgba(0,0,0,.3); }
+.app[data-theme="dark"] .route-card:hover { border-color: rgba(201,162,74,.7) !important; }
+.app[data-theme="dark"] .route-card.active { border-color: #e9d6a4 !important; box-shadow: 0 0 0 2px #e9d6a4, 0 14px 30px rgba(0,0,0,.4); }
+.app[data-theme="dark"] .tag, .app[data-theme="dark"] .tag.fast, .app[data-theme="dark"] .tag.cheap, .app[data-theme="dark"] .tag.few { background: rgba(201,162,74,.16); color: #e9d6a4; border-color: rgba(201,162,74,.4); }
+.app[data-theme="dark"] .price { color: #f5f1e8; }
+.app[data-theme="dark"] .layover { background: rgba(201,162,74,.12); color: #e9d6a4; }
+.app[data-theme="dark"] .price-history, .app[data-theme="dark"] .hl-banner { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); color: #eef2f7; }
+.app[data-theme="dark"] .ph-chip { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); color: #eef2f7; }
+.app[data-theme="dark"] .empty-state { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); color: #c9d1dc; }
+
+/* Smooth entrance for glass panels (kept short; off in reduce-motion) */
+.panel { animation: glass-in .55s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes glass-in { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+.app.reduce-motion .panel { animation: none; }
+
+/* Keyboard focus ring for every button */
+button:focus-visible { outline: 2px solid var(--p-gold); outline-offset: 2px; }
+
+/* ===== Muted map: grey base map, colour only on the routes ===== */
+.muted-tiles { filter: grayscale(1) contrast(1.05) brightness(1.04); }
+
+/* ===== Editorial type: serif for headings and figures, sans-serif for details ===== */
+.ticket-route, .route-head strong, .saved-title, .summary-item .value, .empty-state strong, .hero-title {
+  font-family: 'Playfair Display', Georgia, serif; letter-spacing: .01em;
+}
+.route-head strong { font-size: 15px; }
+.plain-summary { line-height: 1.75; }
+.route-card { padding: 16px 18px; }
+.leg-row { padding: 8px 6px; }
+
+/* ===== Glass loading skeletons with a moving sheen ===== */
+.skeleton {
+  height: 96px; border-radius: 16px; border: 1px solid var(--p-line);
+  background: linear-gradient(100deg, rgba(255,255,255,.35) 30%, rgba(255,255,255,.92) 50%, rgba(255,255,255,.35) 70%);
+  background-size: 250% 100%;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(11,31,58,.08); animation: shimmer 1.6s ease-in-out infinite;
+}
+.app[data-theme="dark"] .skeleton {
+  background: linear-gradient(100deg, rgba(255,255,255,.04) 30%, rgba(255,255,255,.16) 50%, rgba(255,255,255,.04) 70%);
+  background-size: 250% 100%; border-color: rgba(255,255,255,.12);
+}
+
+/* Push the panels below the hero bar */
+.search-card { top: 56px; }
+.results-wrap { top: 56px; max-height: calc(100vh - 72px); }
+.offline-pill { top: 52px; }
+
+/* ===== Google Fonts: Inter for text, Playfair Display for headings (loaded in index.html) ===== */
+html, body, #root, button, input, select, textarea {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.price, .summary-item .value, .route-meta, .chips span, .leg-times { font-variant-numeric: tabular-nums; }
+
+/* Error screen shown by ErrorBoundary */
+.error-screen {
+  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 24px; text-align: center; background: var(--p-paper); color: var(--p-navy);
+}
+.error-screen h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; margin: 0; }
+.error-screen p { margin: 0; color: var(--p-muted); }
+.error-screen button {
+  margin-top: 8px; padding: 8px 18px; border-radius: 999px; border: 0; cursor: pointer;
+  background: linear-gradient(135deg, var(--p-navy), var(--p-navy-2)); color: #fff; font: inherit;
+}

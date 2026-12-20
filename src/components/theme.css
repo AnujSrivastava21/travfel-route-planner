@@ -1,0 +1,112 @@
+/* ===== Dark theme. Active when the app root has data-theme="dark". =====
+   Light theme is the default styling in index.css, route-extras.css, features.css and ui-extras.css. */
+
+.app[data-theme="dark"] {
+  color-scheme: dark;
+  color: rgb(229, 231, 235);
+}
+
+/* Map tiles: invert to a dark base map, and keep the route colours readable */
+.app[data-theme="dark"] .muted-tiles {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.95);
+}
+
+/* Panels */
+.app[data-theme="dark"] .panel {
+  background: rgba(17, 24, 39, 0.94);
+  border-color: rgba(148, 163, 184, 0.18);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  color: rgb(229, 231, 235);
+}
+
+/* Muted text */
+.app[data-theme="dark"] .field-label,
+.app[data-theme="dark"] .route-meta,
+.app[data-theme="dark"] .leg-operator,
+.app[data-theme="dark"] .ticket-sub,
+.app[data-theme="dark"] .section-title,
+.app[data-theme="dark"] .summary-item .sub,
+.app[data-theme="dark"] .depart-label,
+.app[data-theme="dark"] .depart-now,
+.app[data-theme="dark"] .legend-hint,
+.app[data-theme="dark"] .empty,
+.app[data-theme="dark"] .saved-meta,
+.app[data-theme="dark"] .saved-empty { color: rgb(148, 163, 184); }
+
+/* Inputs and buttons */
+.app[data-theme="dark"] .field-input,
+.app[data-theme="dark"] .depart-time {
+  background: rgb(31, 41, 55);
+  border-color: rgb(55, 65, 81);
+  color: rgb(243, 244, 246);
+}
+.app[data-theme="dark"] .suggestions { background: rgb(17, 24, 39); border: 1px solid rgb(55, 65, 81); }
+.app[data-theme="dark"] .suggestions li:hover,
+.app[data-theme="dark"] .suggestions li.active { background: rgba(139, 92, 246, 0.25); }
+.app[data-theme="dark"] .toolbar button,
+.app[data-theme="dark"] .filter-tabs button,
+.app[data-theme="dark"] .depart-choices button,
+.app[data-theme="dark"] .swap-btn {
+  background: rgb(31, 41, 55);
+  color: rgb(203, 213, 225);
+  border-color: rgb(55, 65, 81);
+}
+.app[data-theme="dark"] .toolbar button.on,
+.app[data-theme="dark"] .filter-tabs button.on,
+.app[data-theme="dark"] .depart-choices button.on { color: #fff; }
+.app[data-theme="dark"] .search-btn:disabled { background: rgb(55, 65, 81); }
+
+/* Ticket, summary, and summary tiles */
+.app[data-theme="dark"] .ticket-head {
+  background: linear-gradient(120deg, rgba(30, 58, 138, 0.5), rgba(76, 29, 149, 0.5), rgba(131, 24, 67, 0.5));
+  border-color: rgba(167, 139, 250, 0.5);
+}
+.app[data-theme="dark"] .summary-item { background: rgb(31, 41, 55); border-color: rgb(55, 65, 81); }
+.app[data-theme="dark"] .plain-summary {
+  background: linear-gradient(120deg, rgba(30, 58, 138, 0.5), rgba(76, 29, 149, 0.5));
+  color: rgb(226, 232, 240);
+}
+.app[data-theme="dark"] .plain-summary b { color: rgb(147, 197, 253); }
+.app[data-theme="dark"] .detail b { color: rgb(147, 197, 253); }
+
+/* Option cards: keep the RGB gradient border, dark inside */
+.app[data-theme="dark"] .route-card {
+  background: linear-gradient(rgb(17, 24, 39), rgb(17, 24, 39)) padding-box,
+    linear-gradient(120deg, var(--blue), var(--purple), var(--pink)) border-box;
+}
+.app[data-theme="dark"] .route-card:nth-of-type(2) {
+  background: linear-gradient(rgb(17, 24, 39), rgb(17, 24, 39)) padding-box,
+    linear-gradient(120deg, var(--pink), var(--orange), var(--purple)) border-box;
+}
+.app[data-theme="dark"] .route-card:nth-of-type(3) {
+  background: linear-gradient(rgb(17, 24, 39), rgb(17, 24, 39)) padding-box,
+    linear-gradient(120deg, var(--green), var(--sky), var(--blue)) border-box;
+}
+.app[data-theme="dark"] .leg-icon { background: rgb(31, 41, 55); }
+.app[data-theme="dark"] .leg-body { border-left-color: rgb(75, 85, 99); }
+.app[data-theme="dark"] .chips span { background: rgb(55, 65, 81); color: rgb(229, 231, 235); }
+.app[data-theme="dark"] .layover { background: rgba(120, 53, 15, 0.45); color: rgb(253, 230, 138); }
+.app[data-theme="dark"] .empty-state { background: rgb(31, 41, 55); border-color: rgb(75, 85, 99); color: rgb(203, 213, 225); }
+.app[data-theme="dark"] .empty-state strong { color: rgb(243, 244, 246); }
+.app[data-theme="dark"] .skeleton { background: linear-gradient(90deg, rgb(31,41,55), rgb(55,65,81), rgb(31,41,55)); background-size: 200% 100%; }
+
+/* Saved trips, legend, compass, pin labels */
+.app[data-theme="dark"] .saved-item { border-color: rgb(55, 65, 81); }
+.app[data-theme="dark"] .saved-actions button { background: rgba(37, 99, 235, 0.25); color: rgb(147, 197, 253); }
+.app[data-theme="dark"] .saved-actions button.danger { background: rgba(185, 28, 28, 0.3); color: rgb(252, 165, 165); }
+.app[data-theme="dark"] .compass { background: rgb(17, 24, 39); }
+.app[data-theme="dark"] .compass svg circle { stroke: rgb(75, 85, 99); fill: rgb(17, 24, 39); }
+.app[data-theme="dark"] .compass svg text { fill: rgb(243, 244, 246); }
+.app[data-theme="dark"] .pin-label,
+.app[data-theme="dark"] .stop-label { background: rgb(17, 24, 39); color: rgb(243, 244, 246); }
+
+/* Theme toggle button in the search card header */
+.theme-toggle {
+  border: 1px solid rgb(203, 213, 225); background: #fff; border-radius: 999px; padding: 4px 10px; cursor: pointer;
+  font-size: 13px; transition: transform .3s, background .3s;
+}
+.theme-toggle:hover { transform: rotate(-12deg) scale(1.05); }
+.app[data-theme="dark"] .theme-toggle { background: rgb(31, 41, 55); border-color: rgb(75, 85, 99); color: #fff; }
+
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.brand-row .brand { margin: 0; }

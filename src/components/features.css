@@ -1,0 +1,41 @@
+/* Departure picker, saved trips, alerts and offline banner. */
+
+/* Departure picker, inside the search card */
+.depart { margin: 10px 0 2px; }
+.depart-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: rgb(100,116,139); margin-bottom: 6px; }
+.depart-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.depart-choices button {
+  flex: 1 1 auto; padding: 7px 8px; border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 700;
+  border: 1.5px solid rgb(226,232,240); background: #fff; color: rgb(100,116,139); transition: all .25s;
+}
+.depart-choices button:hover { transform: translateY(-2px); border-color: rgb(236,72,153); color: rgb(236,72,153); }
+.depart-choices button.on { background: linear-gradient(90deg, rgb(14,165,233), rgb(139,92,246)); border-color: transparent; color: #fff; box-shadow: 0 6px 14px rgba(14,165,233,.35); }
+.depart-time { margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: 10px; border: 1.5px solid rgb(226,232,240); font-size: 14px; }
+.depart-now { font-size: 12px; color: rgb(71,85,105); margin-top: 6px; }
+
+/* Toolbar extras: Save and Alerts buttons */
+.toolbar.wide button { flex: 1 1 0; }
+.toolbar button.alert-on { background: linear-gradient(90deg, rgb(249,115,22), rgb(236,72,153)); color: #fff; }
+
+/* Saved trips panel, next to the legend */
+.saved-panel { position: absolute; left: 236px; bottom: 16px; width: 250px; max-height: 42vh; overflow: auto; padding: 12px; z-index: 1000; }
+.saved-title { font-weight: 800; margin-bottom: 8px; }
+.saved-empty { font-size: 12px; color: rgb(100,116,139); }
+.saved-item { border: 1px solid rgb(226,232,240); border-radius: 12px; padding: 9px; margin-bottom: 8px; transition: transform .2s, box-shadow .2s; }
+.saved-item:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(139,92,246,.18); }
+.saved-route { font-weight: 700; font-size: 13px; }
+.saved-meta { font-size: 11px; color: rgb(100,116,139); margin: 2px 0 6px; }
+.saved-actions { display: flex; gap: 6px; }
+.saved-actions button { flex: 1; padding: 5px; border-radius: 8px; border: none; cursor: pointer; font-size: 12px; font-weight: 700; background: rgb(219,234,254); color: rgb(37,99,235); }
+.saved-actions button.danger { background: rgb(254,226,226); color: rgb(185,28,28); }
+
+/* Offline banner */
+.offline-pill {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1100; padding: 7px 14px; border-radius: 999px;
+  background: rgb(17,24,39); color: #fff; font-size: 12px; font-weight: 700; box-shadow: 0 8px 20px rgba(0,0,0,.3);
+}
+
+/* Mobile: the saved panel would cover the map */
+@media (max-width: 720px) {
+  .saved-panel { display: none; }
+}

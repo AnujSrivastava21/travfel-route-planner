@@ -1,0 +1,15 @@
+# Dependencies and builds
+node_modules
+dist
+
+# Secrets: real keys must never be committed
+.env
+.env.*
+!.env.example
+
+# Vercel and local tooling
+.vercel
+.DS_Store
+.vscode
+.idea
+*.log
