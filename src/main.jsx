@@ -5,11 +5,21 @@ import 'leaflet/dist/leaflet.css';
 import './index.css';
 import App from './App.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
+import { LangProvider } from './i18n/I18n.jsx';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ErrorBoundary>
-      <App />
+      <LangProvider>
+        <App />
+      </LangProvider>
     </ErrorBoundary>
   </React.StrictMode>
 );
+
+// Offline use: the built app is cached by a service worker (production build only).
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}

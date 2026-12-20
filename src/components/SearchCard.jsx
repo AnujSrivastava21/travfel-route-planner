@@ -1,65 +1,59 @@
 import CityInput from './CityInput.jsx';
+import { useI18n } from '../i18n/I18n.jsx';
+import './recent.css';
 
-/** Search panel: From, To, Swap, Search, plus any extra content (e.g. departure time). */
+/** Search panel: From, To and Swap. The route is drawn as soon as both places are chosen; Search saves it to Recent plans. */
 export default function SearchCard({
   cities,
   fromText, toText, setFromText, setToText,
   setFrom, setTo,
-  onSwap, onSearch, onLookupFrom, onLookupTo, loading, canSearch,
+  onSwap, onLookupFrom, onLookupTo,
+  ready, onSearch,
   theme, onToggleTheme,
-  children,
 }) {
+  const { t } = useI18n();
   return (
     <div className="search-card panel">
       <div className="brand-row">
-        <h1 className="brand">Route Planner</h1>
+        <h1 className="brand">{t('brand')}</h1>
         <button
           className="theme-toggle"
           onClick={onToggleTheme}
-          title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          title={theme === 'dark' ? t('themeLight') : t('themeDark')}
           aria-label="Toggle light and dark theme"
         >
-          {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
+          {theme === 'dark' ? t('themeLight') : t('themeDark')}
         </button>
       </div>
 
       <CityInput
-        label="From"
+        label={t('from')}
         color="#16a34a"
-        placeholder="e.g. Prayagraj"
+        placeholder={t('fromPlaceholder')}
         cities={cities}
         value={fromText}
         onChange={setFromText}
         onSelect={setFrom}
-        onSubmit={onSearch}
         onLookup={onLookupFrom}
       />
 
-      <button className="swap-btn" onClick={onSwap} aria-label="Swap from and to" title="Swap From and To">
-        Swap
+      <button className="swap-btn" onClick={onSwap} aria-label={t('swap')} title={t('swap')}>
+        ⇄
       </button>
 
       <CityInput
-        label="To"
+        label={t('to')}
         color="#dc2626"
-        placeholder="e.g. Shimla"
+        placeholder={t('toPlaceholder')}
         cities={cities}
         value={toText}
         onChange={setToText}
         onSelect={setTo}
-        onSubmit={onSearch}
         onLookup={onLookupTo}
       />
 
-      {children}
-
-      <button
-        className="search-btn"
-        disabled={!canSearch || loading}
-        onClick={onSearch}
-        title={canSearch ? 'Search routes (or press Enter)' : 'Pick both cities first'}
-      >
-        {loading ? <span className="spinner" /> : 'Search'}
+      <button type="button" className="search-btn" onClick={onSearch} disabled={!ready} title={t('searchTitle')}>
+        {t('search')}
       </button>
     </div>
   );

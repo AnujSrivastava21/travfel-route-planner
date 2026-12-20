@@ -1,0 +1,90 @@
+/* Trip soundtrack card, opened from the Music button in the top bar.
+   Colours follow YouTube Music's dark theme: near-black surface, YouTube red accent, white and grey text. */
+.song-panel {
+  position: fixed;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  z-index: 1060;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  padding: 14px 16px 12px;
+  border-radius: 14px;
+  background: #212121;
+  border: 1px solid #303030;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-family: Roboto, Inter, system-ui, sans-serif;
+  font-size: 13px;
+}
+.song-panel h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.song-panel .sp-close,
+.song-panel .sp-x {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #aaaaaa;
+  font-size: 18px;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+.song-panel .sp-close:hover,
+.song-panel .sp-x:hover { color: #ffffff; background: #3a3a3a; }
+.song-panel .sp-form { display: grid; gap: 6px; }
+.song-panel .sp-form input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid #3a3a3a;
+  background: #121212;
+  color: #ffffff;
+  font: inherit;
+  outline: none;
+}
+.song-panel .sp-form input::placeholder { color: #aaaaaa; }
+.song-panel .sp-form input:focus { border-color: #ff0000; }
+.song-panel .sp-add {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  color: #ffffff;
+  font-weight: 600;
+  background: #ff0000;
+  transition: background 0.2s;
+}
+.song-panel .sp-add:hover { background: #cc0000; }
+.song-panel .sp-error { color: #ff4e45; font-size: 12px; margin-top: 6px; }
+.song-panel .sp-list { list-style: none; margin: 10px 0 0; padding: 0; max-height: 180px; overflow-y: auto; }
+.song-panel .sp-list::-webkit-scrollbar { width: 6px; }
+.song-panel .sp-list::-webkit-scrollbar-thumb { background: #3a3a3a; border-radius: 3px; }
+.song-panel .sp-row { display: flex; align-items: center; gap: 4px; padding: 6px 8px; border-radius: 8px; }
+.song-panel .sp-row:hover { background: #2c2c2c; }
+.song-panel .sp-row.is-on { background: #2c2c2c; }
+.song-panel .sp-row.is-on .sp-play { color: #ff0000; }
+.song-panel .sp-play {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #ffffff;
+  font: inherit;
+  padding: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.song-panel .sp-provider { margin-left: 8px; font-size: 11px; color: #aaaaaa; }
+.song-panel iframe { width: 100%; border: 0; border-radius: 10px; margin-top: 10px; background: #000; }
+.song-panel .sp-note { font-size: 11px; color: #aaaaaa; margin: 8px 0 0; }

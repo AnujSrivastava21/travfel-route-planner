@@ -6,7 +6,7 @@
  * Uses only Node built-ins (Node 18+).
  */
 import http from 'node:http';
-import { handleRoutes, handlePlaces, handleStations, handleStats } from '../lib/handlers.mjs';
+import { handleRoutes, handlePlaces, handleStations, handleSights, handleRoad, handleStats } from '../lib/handlers.mjs';
 import { KEYS } from '../lib/google.mjs';
 
 const PORT = Number(process.env.PORT) || 8787;
@@ -14,6 +14,8 @@ const ROUTES = {
   '/api/routes': handleRoutes,
   '/api/places': handlePlaces,
   '/api/stations': handleStations,
+  '/api/sights': handleSights,
+  '/api/road': handleRoad,
   '/api/stats': handleStats,
 };
 

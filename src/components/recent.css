@@ -1,0 +1,111 @@
+/* Search button under To: saves the route to Recent plans. */
+.search-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 0;
+  cursor: pointer;
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(135deg, #0b1f3a, #1e3a5f);
+}
+.search-btn:disabled { opacity: 0.5; cursor: default; }
+
+/* The route results (and their search box) sit above Recent plans, so the panel never blocks typing. */
+.results-wrap { z-index: 600; }
+
+/* Recent plans: the same card as "Your route", floating in the bottom-left corner. */
+.recent-panel {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 500;
+  width: min(290px, calc(100vw - 32px));
+  max-height: 40vh;
+  overflow-y: auto;
+  margin: 0;
+}
+.recent-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.recent-open:hover .recent-route { text-decoration: underline; }
+.recent-route { font-weight: 600; }
+.recent-meta { font-size: 11px; opacity: 0.7; }
+.recent-group {
+  margin: 10px 0 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a7524;
+}
+.recent-star {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #94a3b8;
+  font-size: 17px;
+  line-height: 1;
+  padding: 0 4px;
+}
+.recent-star.on { color: #c9a24a; }
+.recent-warning {
+  margin: 8px 0 4px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #b7791f;
+  background: #fef6e4;
+}
+.recent-star:hover { color: #c9a24a; }
+.recent-panel .stops-x { color: #dc2626; }
+
+/* Shown while there is no internet connection */
+.offline-note {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #1f2937;
+  color: #f9fafb;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+.recent-edit {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0 4px;
+}
+.recent-rename {
+  width: 100%;
+  margin: 4px 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 13px;
+}

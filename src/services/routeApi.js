@@ -69,6 +69,51 @@ export async function lookupPlace(text) {
   return body;
 }
 
+/**
+ * Places along the way for one search, such as "saffron farm Pampore".
+ * Returns [{ name, address, lat, lng }]. Throws with a readable message when the server cannot answer.
+ */
+export async function fetchSights(query, max = 5) {
+  const res = await fetch(`/api/sights?${new URLSearchParams({ q: query, max })}`);
+  const body = await res.json().catch(() => ({}));
+  if (res.status === 404) {
+    throw new Error('The Stops feature is not on the server yet. Stop the server (Ctrl+C) and run npm run server again.');
+  }
+  if (!res.ok) throw new Error(body.error || `server returned ${res.status}`);
+  return body.places || [];
+}
+
+/**
+ * Driving route through the points in order: from, then the stops, then to.
+ * Returns { distance (km), duration (min), encodedPath }, or null when there is no road route.
+ */
+export async function fetchRoad(points) {
+  const query = points.map((p) => `${p.lat},${p.lng}`).join(';');
+  const res = await fetch(`/api/road?${new URLSearchParams({ points: query })}`);
+  const body = await res.json().catch(() => ({}));
+  if (res.status === 404) {
+    throw new Error('The road route is not on the server yet. Stop the server (Ctrl+C) and run npm run server again.');
+  }
+  if (!res.ok) throw new Error(body.error || `server returned ${res.status}`);
+  if (!body.encodedPath) throw new Error('Google found no driving route through these points');
+  return body;
+}
+
+/**
+ * Up to three driving routes from → to with no stops, for comparing side by side.
+ * Returns [{ distance (km), duration (min), via, tolls: { known, amount (₹) }, encodedPath }].
+ */
+export async function fetchRouteChoices(from, to) {
+  const query = `${from.lat},${from.lng};${to.lat},${to.lng}`;
+  const res = await fetch(`/api/road?${new URLSearchParams({ points: query, alternatives: '1' })}`);
+  const body = await res.json().catch(() => ({}));
+  if (res.status === 404) {
+    throw new Error('The route comparison is not on the server yet. Stop the server (Ctrl+C) and run npm run server again.');
+  }
+  if (!res.ok) throw new Error(body.error || `server returned ${res.status}`);
+  return body.routes || [];
+}
+
 const stationCache = new Map(); // "city|kind" → station, or null when none exists
 
 /**
