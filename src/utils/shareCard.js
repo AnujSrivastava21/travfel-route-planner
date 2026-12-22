@@ -30,7 +30,8 @@ const C = {
 const SANS = 'Inter, "Segoe UI", Helvetica, Arial, sans-serif';
 const SERIF = 'Georgia, "Iowan Old Style", "Times New Roman", serif';
 
-export async function routeCardBlob({ points, legs, summary, encodedPath = null }) {
+export async function routeCardBlob({ points, legs, summary, encodedPath = null, places = [] }) {
+  // places: one entry per point (same order), each { locals: [{ name, km }] } = the local places attached to it.
   const W = 900;
   const DPR = 2;
   const headH = 200;
@@ -40,9 +41,11 @@ export async function routeCardBlob({ points, legs, summary, encodedPath = null 
   const mapH = 380;
   const listTop = mapY + mapH + 30;
   const rowH = 58; // a stop card: 50 tall plus a gap
+  const subH = 34; // a local place under its city
   const legH = 32;
   const footH = 56;
-  const H = listTop + points.length * rowH + (points.length - 1) * legH + footH;
+  const localCount = points.reduce((n, _, i) => n + (places[i]?.locals?.length || 0), 0);
+  const H = listTop + points.length * rowH + localCount * subH + (points.length - 1) * legH + footH;
 
   const canvas = document.createElement('canvas');
   canvas.width = W * DPR;
@@ -128,6 +131,24 @@ export async function routeCardBlob({ points, legs, summary, encodedPath = null 
     ctx.fillText(role.toUpperCase(), mapX + mapW - 20, cy + 5);
     ctx.textAlign = 'left';
     y += rowH;
+
+    // Local places attached to this city, shown under it as in the itinerary.
+    (places[i]?.locals || []).forEach((l) => {
+      const sy = y + subH / 2;
+      ctx.beginPath();
+      ctx.arc(88, sy, 4, 0, Math.PI * 2);
+      ctx.fillStyle = C.gold;
+      ctx.fill();
+      ctx.fillStyle = C.ink;
+      ctx.font = `500 17px ${SANS}`;
+      ctx.fillText(truncate(ctx, l.name, mapW - 230), 104, sy + 6);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = C.muted;
+      ctx.font = `500 14px ${SANS}`;
+      ctx.fillText(`${Math.round(l.km).toLocaleString('en-IN')} km away`, mapX + mapW - 20, sy + 5);
+      ctx.textAlign = 'left';
+      y += subH;
+    });
 
     if (!isTo) {
       const leg = legs[i];

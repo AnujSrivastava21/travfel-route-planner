@@ -8,6 +8,8 @@
 import http from 'node:http';
 import { handleRoutes, handlePlaces, handleStations, handleSights, handleRoad, handleStats } from '../lib/handlers.mjs';
 import { KEYS } from '../lib/google.mjs';
+import { rateLimit, clientIp, rateLimitedResult } from '../lib/rateLimit.mjs';
+import { handleTranslate } from '../lib/translate.mjs';
 
 const PORT = Number(process.env.PORT) || 8787;
 const ROUTES = {
@@ -17,11 +19,18 @@ const ROUTES = {
   '/api/sights': handleSights,
   '/api/road': handleRoad,
   '/api/stats': handleStats,
+  '/api/translate': handleTranslate,
 };
 
 const server = http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   const url = new URL(req.url, `http://localhost:${PORT}`);
+  const limit = rateLimit(clientIp(req));
+  if (!limit.ok) {
+    const r = rateLimitedResult(limit.retryAfter);
+    res.writeHead(r.status, { 'Content-Type': 'application/json', ...r.headers });
+    return res.end(JSON.stringify(r.body));
+  }
   const handler = ROUTES[url.pathname];
   if (!handler) {
     res.writeHead(404, { 'Content-Type': 'application/json' });

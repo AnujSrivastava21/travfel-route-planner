@@ -6,6 +6,7 @@ import './index.css';
 import App from './App.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { LangProvider } from './i18n/I18n.jsx';
+import AutoTranslate from './i18n/AutoTranslate.jsx';
 import './mobile.css';
 import './components/gray-theme.css';
 
@@ -14,6 +15,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <ErrorBoundary>
       <LangProvider>
         <App />
+        <AutoTranslate />
       </LangProvider>
     </ErrorBoundary>
   </React.StrictMode>

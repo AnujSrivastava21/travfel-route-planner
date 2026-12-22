@@ -1,12 +1,37 @@
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { fetchSights } from '../services/routeApi.js';
 import { haversineKm } from '../utils/geo.js';
 import { fmtDur, fmtKm } from '../utils/format.js';
-import { routeCardBlob } from '../utils/shareCard.js';
+import { elementToPng } from '../utils/elementImage.js';
 import { useI18n } from '../i18n/I18n.jsx';
 import './stops.css';
 
 const MAX_QUERIES = 6;
+
+// Line icons for the itinerary buttons (they use the button's text colour).
+const iconProps = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' };
+const IconShare = () => (
+  <svg {...iconProps}>
+    <circle cx="18" cy="5" r="3" />
+    <circle cx="6" cy="12" r="3" />
+    <circle cx="18" cy="19" r="3" />
+    <path d="M8.6 13.5l6.8 4" />
+    <path d="M15.4 6.5l-6.8 4" />
+  </svg>
+);
+const IconDownload = () => (
+  <svg {...iconProps}>
+    <path d="M12 4v11" />
+    <path d="M7 10l5 5 5-5" />
+    <path d="M5 20h14" />
+  </svg>
+);
+const IconClose = () => (
+  <svg {...iconProps}>
+    <path d="M6 6l12 12" />
+    <path d="M18 6L6 18" />
+  </svg>
+);
 
 /** Stable id for a place, so the same place is recognised across searches. */
 export const placeId = (p) => `${p.name}|${p.lat}|${p.lng}`;
@@ -20,7 +45,8 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
   const [groups, setGroups] = useState([]); // [{ query, places, error }]
   const [loading, setLoading] = useState(false);
   const [shareError, setShareError] = useState(null);
-  const [preview, setPreview] = useState(null); // { blob, url } of the route picture being viewed
+  const [viewing, setViewing] = useState(false); // View Itinerary is open
+  const captureRef = useRef(null); // a hidden copy of the itinerary card, used to make the picture
   const { t } = useI18n();
   // A city or town (locality or administrative area), as opposed to a sight, shop or station.
   const CITY_TYPES = ['locality', 'administrative_area_level_1', 'administrative_area_level_2', 'administrative_area_level_3'];
@@ -99,15 +125,9 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
   const legs = road?.legs?.length === points.length - 1 ? road.legs : null;
   const legKm = (i) => (legs ? legs[i].distance : haversineKm(points[i], points[i + 1]));
 
-  // Draw the route picture (a PNG Blob).
+  // The picture (a PNG Blob) of the View Itinerary card, exactly as it looks on screen.
   function makeImage() {
-    const cardLegs = points.slice(0, -1).map((_, i) => ({ km: legKm(i), min: legs ? legs[i].duration : null }));
-    return routeCardBlob({
-      points,
-      legs: cardLegs,
-      summary: road ? `🛣️ ${fmtKm(road.distance)} · ${fmtDur(road.duration)}` : 'Straight-line distances',
-      encodedPath: road?.encodedPath || null, // draws the road on the map picture
-    });
+    return elementToPng(captureRef.current);
   }
 
   const imageName = () => `route-${from.name}-to-${to.name}.png`.replace(/[^A-Za-z0-9.-]+/g, '-');
@@ -131,7 +151,17 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
     }
   }
 
-  async function shareImage() {
+  // Opens the itinerary card, so it can be checked before it is shared or downloaded.
+  function viewImage() {
+    setShareError(null);
+    setViewing(true);
+  }
+
+  function closePreview() {
+    setViewing(false);
+  }
+
+  async function shareFromPreview() {
     setShareError(null);
     try {
       await shareBlob(await makeImage());
@@ -140,29 +170,54 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
     }
   }
 
-  // Show the picture first, so it can be checked before it is shared or downloaded.
-  async function viewImage() {
+  async function downloadFromPreview() {
     setShareError(null);
     try {
-      const blob = await makeImage();
-      setPreview({ blob, url: URL.createObjectURL(blob) });
+      download(await makeImage());
     } catch (err) {
       setShareError(`Could not make the image: ${err.message}`);
     }
   }
 
-  function closePreview() {
-    if (preview) URL.revokeObjectURL(preview.url);
-    setPreview(null);
-  }
-
-  async function shareFromPreview() {
-    setShareError(null);
-    try {
-      await shareBlob(preview.blob);
-    } catch (err) {
-      if (err.name !== 'AbortError') setShareError(`Could not share the image: ${err.message}`);
-    }
+  // The itinerary card: the same markup is shown in View Itinerary and drawn (hidden) for the picture.
+  function renderItinerary(ref) {
+    return (
+      <div className="stops-itinerary" ref={ref} aria-label={`Itinerary from ${from.name} to ${to.name}`}>
+        <div className="itinerary-head">
+          <span>{from.name} → {to.name}</span>
+          {road && <span className="itinerary-total">{fmtKm(road.distance)} · {fmtDur(road.duration)}</span>}
+        </div>
+        <ol className="stops-order">
+          {points.map((p, idx) => {
+            const isStart = idx === 0;
+            const isEnd = idx === points.length - 1;
+            const key = isStart ? 'from' : isEnd ? 'to' : stops[idx - 1].id;
+            const rowLocals = localsOf(key);
+            return (
+              <Fragment key={`it-${p.name}-${idx}`}>
+                <li className={isStart || isEnd ? 'stops-end' : undefined}>
+                  {isStart && <span className="dot" style={{ background: '#16a34a' }} />}
+                  {!isStart && !isEnd && <span className="stops-num">{idx}</span>}
+                  {isEnd && <span className="dot" style={{ background: '#dc2626' }} />} {p.name}
+                </li>
+                {rowLocals.map((l) => (
+                  <li key={`it-${l.id}`} className="stops-local itinerary-place">
+                    <span>↳ {l.name}</span>
+                    <span className="stops-local-km">{fmtKm(haversineKm(p, l))} away</span>
+                  </li>
+                ))}
+                {!isEnd && (
+                  <li className="stops-leg">
+                    ↓ {fmtKm(legKm(idx))}
+                    {legs ? ` · ${fmtDur(legs[idx].duration)}` : ' (straight)'}
+                  </li>
+                )}
+              </Fragment>
+            );
+          })}
+        </ol>
+      </div>
+    );
   }
 
   const summary = roadLoading
@@ -234,10 +289,7 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
 
       <div className="stops-actions">
         <button type="button" className="stops-share" onClick={viewImage}>
-          {t('viewImage')}
-        </button>
-        <button type="button" className="stops-share" onClick={shareImage}>
-          {t('shareImage')}
+          View Itinerary
         </button>
       </div>
       {shareError && <div className="stops-error">{shareError}</div>}
@@ -298,16 +350,28 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
           )}
         </div>
       ))}
-      {preview && (
-        <div className="stops-modal" role="dialog" aria-modal="true" aria-label="Route picture preview" onClick={closePreview}>
+      {viewing && (
+        <div className="stops-modal" role="dialog" aria-modal="true" aria-label="Itinerary" onClick={closePreview}>
           <div className="stops-modal-card" onClick={(e) => e.stopPropagation()}>
-            <img src={preview.url} alt={`Route from ${from.name} to ${to.name}`} />
+            {renderItinerary()}
             <div className="stops-modal-actions">
-              <button type="button" onClick={shareFromPreview}>🖼️ Share</button>
-              <button type="button" onClick={() => download(preview.blob)}>⬇️ Download</button>
-              <button type="button" className="ghost" onClick={closePreview}>Close</button>
+              <button type="button" onClick={shareFromPreview} aria-label="Share" title="Share">
+                <IconShare />
+              </button>
+              <button type="button" onClick={downloadFromPreview} aria-label="Download" title="Download">
+                <IconDownload />
+              </button>
+              <button type="button" className="ghost" onClick={closePreview} aria-label="Close" title="Close">
+                <IconClose />
+              </button>
             </div>
           </div>
+        </div>
+      )}
+      {/* Hidden copy of the card, drawn to a picture when Share or Download is pressed */}
+      {points.length > 1 && (
+        <div aria-hidden="true" style={{ position: 'fixed', left: -10000, top: 0, width: 420, pointerEvents: 'none' }}>
+          {renderItinerary(captureRef)}
         </div>
       )}
     </section>

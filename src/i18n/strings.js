@@ -16,6 +16,8 @@ export const LANGUAGES = [
   { code: 'pa', label: 'ਪੰਜਾਬੀ' },
   { code: 'ur', label: 'اردو' },
   { code: 'or', label: 'ଓଡ଼ିଆ' },
+  // Live translation (Google Cloud Translation): the whole screen is translated, see AutoTranslate.jsx
+  { code: 'zh', label: '中文', google: 'zh-CN' },
 ];
 
 export const STRINGS = {

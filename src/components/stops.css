@@ -73,26 +73,61 @@
 /* Local places attached under a stop */
 .stops-local { display: flex; align-items: center; gap: 8px; padding: 2px 0 2px 30px; font-size: 13px; color: #334155; }
 .stops-local-km { margin-left: auto; color: #6b7280; font-size: 12px; }
+
+/* View Itinerary: cities in order, each with its places listed under it, in the same row style as Your route */
+.stops-itinerary {
+  max-height: 60vh;
+  overflow: auto;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+.itinerary-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.itinerary-total { font-family: inherit; font-size: 12px; font-weight: 500; color: #6b7280; white-space: nowrap; }
+/* While the itinerary is open: hide the Route Planner card behind it, and keep the itinerary narrow */
+.app:has(.stops-modal .stops-itinerary) .search-card { display: none !important; }
+.stops-modal-card:has(.stops-itinerary) { max-width: 420px; }
+.stops-itinerary .stops-order { margin: 0; padding: 0; list-style: none; }
+.stops-itinerary .stops-order li { padding: 6px 0; }
+.stops-itinerary .itinerary-place { padding: 4px 0 4px 30px; }
 .stops-arrow:disabled { opacity: 0.4; cursor: default; }
 /* Keep the arrows in one straight column on the right, just before each ×, so they line up */
 .stops-order li:has(.stops-arrow) { display: flex; align-items: center; gap: 6px; }
 .stops-arrow { margin-left: auto; margin-right: 0; flex: 0 0 24px; }
 .stops-order li:has(.stops-arrow) .stops-x { margin-left: 0; }
 .stops-arrow option { color: #0f172a; background: #ffffff; font-size: 13px; }
+/* View image and Share: same look as the dropdown rows (white, thin border, gold accent) */
 .stops-share {
   margin-top: 10px;
   width: 100%;
-  padding: 9px 14px;
+  height: 36px;
+  padding: 0 12px;
   border-radius: 10px;
-  border: 0;
-  cursor: pointer;
-  color: #0b1020;
-  font-weight: 700;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 600;
   letter-spacing: 0.2px;
-  background: linear-gradient(135deg, #f3e3b5, #d9b25c 55%, #c9a24a);
-  box-shadow: 0 6px 16px rgba(201, 162, 74, .3);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.stops-share:hover { filter: brightness(1.08); }
+.stops-share:hover { border-color: #c9a24a; box-shadow: 0 0 0 3px rgba(201, 162, 74, 0.18); }
+.stops-share:focus-visible { outline: none; border-color: #c9a24a; box-shadow: 0 0 0 4px rgba(201, 162, 74, 0.25); }
 .stops-actions { display: flex; gap: 8px; margin-top: 10px; }
 .stops-actions .stops-share { margin-top: 0; flex: 1; }
 /* Preview of the route picture, before sharing */
