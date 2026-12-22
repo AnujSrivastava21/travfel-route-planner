@@ -15,14 +15,53 @@ export const placeId = (p) => `${p.name}|${p.lat}|${p.lng}`;
  * Route builder: the route runs From → stops → To. Search for places, then click one to add it.
  * The parent puts each new stop where it adds the least distance. Click a stop again to remove it.
  */
-export default function StopsPanel({ from, to, stops = [], onAdd, onRemove, road, roadLoading = false, roadError = null }) {
+export default function StopsPanel({ from, to, stops = [], places = [], fromLocal = [], toLocal = [], onAdd, onAddAt, onAddLocal, onRemoveLocal, onRemove, road, roadLoading = false, roadError = null }) {
   const [text, setText] = useState('');
   const [groups, setGroups] = useState([]); // [{ query, places, error }]
   const [loading, setLoading] = useState(false);
   const [shareError, setShareError] = useState(null);
   const [preview, setPreview] = useState(null); // { blob, url } of the route picture being viewed
   const { t } = useI18n();
-  const isAdded = (p) => stops.some((s) => s.id === placeId(p));
+  // A city or town (locality or administrative area), as opposed to a sight, shop or station.
+  const CITY_TYPES = ['locality', 'administrative_area_level_1', 'administrative_area_level_2', 'administrative_area_level_3'];
+  const isCity = (p) => (p.types || []).some((t) => CITY_TYPES.includes(t));
+  // The local places attached to a row: 'from', 'to', or a stop's id.
+  const localsOf = (key) => (key === 'from' ? fromLocal : key === 'to' ? toLocal : stops.find((s) => s.id === key)?.local || []);
+  // A place is "added" when it is a stop, or a local place attached to a row.
+  const isAdded = (p) =>
+    stops.some((s) => s.id === placeId(p)) ||
+    [fromLocal, toLocal, ...stops.map((s) => s.local || [])].some((list) => list.some((l) => l.id === placeId(p)));
+  // The row a local place is attached to ('from', 'to' or a stop's id), if any.
+  const ownerOf = (p) => {
+    const id = placeId(p);
+    if (fromLocal.some((l) => l.id === id)) return 'from';
+    if (toLocal.some((l) => l.id === id)) return 'to';
+    return stops.find((s) => (s.local || []).some((l) => l.id === id))?.id ?? null;
+  };
+  // Tourist places near each stop, loaded when its arrow is opened. Keyed by the stop's id.
+  const [sights, setSights] = useState({}); // { [stopId]: { loading, places } }
+  const [openStop, setOpenStop] = useState(null); // the stop whose dropdown is open, if any
+  function loadSights(stop) {
+    if (sights[stop.id]) return;
+    setSights((s) => ({ ...s, [stop.id]: { loading: true, places: [] } }));
+    fetchSights(`tourist attractions near ${stop.name}`)
+      .then((list) => setSights((s) => ({ ...s, [stop.id]: { loading: false, places: list || [] } })))
+      .catch(() => setSights((s) => ({ ...s, [stop.id]: { loading: false, places: [] } })));
+  }
+
+  // The choices under a stop: tourist places only. City and town names are left out, and so are places already on the route.
+  function touristOptions(stop) {
+    const cityNames = new Set(
+      [from?.name, to?.name, ...stops.map((s) => s.name), ...places.map((p) => p.name)].filter(Boolean)
+    );
+    const seen = new Set();
+    return (sights[stop.id]?.places || []).filter((p) => {
+      const id = placeId(p);
+      if (p.lat == null || isAdded(p) || cityNames.has(p.name) || seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    });
+  }
 
   // Search as you type: when you pause for a moment, the places are looked up. No Find button needed.
   useEffect(() => {
@@ -144,18 +183,44 @@ export default function StopsPanel({ from, to, stops = [], onAdd, onRemove, road
           const isFrom = idx === 0;
           const isTo = idx === points.length - 1;
           const stop = !isFrom && !isTo ? stops[idx - 1] : null;
+          // Every row (From, each stop, To) has its own dropdown of attached places.
+          const rowKey = isFrom ? 'from' : isTo ? 'to' : stop.id;
+          const rowLocals = localsOf(rowKey);
           return (
             <Fragment key={`${p.name}-${idx}`}>
               <li className={isFrom || isTo ? 'stops-end' : undefined}>
                 {isFrom && <span className="dot" style={{ background: '#16a34a' }} />}
                 {stop && <span className="stops-num">{idx}</span>}
                 {isTo && <span className="dot" style={{ background: '#dc2626' }} />} {p.name}
+                <button
+                  type="button"
+                  className={`stops-arrow${openStop === rowKey ? ' open' : ''}`}
+                  aria-expanded={openStop === rowKey}
+                  aria-label={`Places in ${p.name}`}
+                  title={`Places in ${p.name}`}
+                  onClick={() => setOpenStop(openStop === rowKey ? null : rowKey)}
+                >
+                  {rowLocals.length > 0 && <span className="stops-count">{rowLocals.length}</span>}
+                </button>
                 {stop && (
                   <button type="button" className="stops-x" onClick={() => onRemove(stop.id)} aria-label={`Remove ${stop.name}`}>
                     ×
                   </button>
                 )}
               </li>
+              {openStop === rowKey && (
+                <li className="stops-dropdown">
+                  {rowLocals.map((l) => (
+                    <div key={`local-${l.id}`} className="stops-local">
+                      <span>↳ {l.name}</span>
+                      <span className="stops-local-km">{fmtKm(haversineKm(p, l))} away</span>
+                      <button type="button" className="stops-x" onClick={() => onRemoveLocal(rowKey, l.id)} aria-label={`Remove ${l.name}`}>
+                        ×
+                      </button>
+                    </div>
+                  ))}
+                </li>
+              )}
               {!isTo && (
                 <li className="stops-leg">
                   ↓ {fmtKm(legKm(idx))}
@@ -202,8 +267,12 @@ export default function StopsPanel({ from, to, stops = [], onAdd, onRemove, road
                       className={`stops-pick${isAdded(p) ? ' on' : ''}`}
                       onClick={() => {
                         setText('');
-                        if (isAdded(p)) onRemove(placeId(p));
-                        else onAdd(p);
+                        setGroups([]); // hide the results once a place is picked
+                        const owner = ownerOf(p);
+                        if (owner) onRemoveLocal(owner, placeId(p));
+                        else if (stops.some((s) => s.id === placeId(p))) onRemove(placeId(p));
+                        else if (isCity(p) || !stops.length) onAdd(p); // a city becomes a stop on the route
+                        else onAddLocal(p); // a local place: attach it to the nearest row by coordinates
                       }}
                       disabled={p.lat == null}
                       title={p.lat == null ? 'No coordinates for this place' : 'Add to the route, or remove it'}

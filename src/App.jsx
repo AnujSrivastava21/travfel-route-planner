@@ -53,6 +53,8 @@ export default function App() {
   const [toText, setToText] = useState('');
   const [from, setFrom] = useState(null);
   const [to, setTo] = useState(null);
+  // Local places attached to the From and To rows (stops keep theirs on the stop itself).
+  const [endLocal, setEndLocal] = useState({ from: [], to: [] });
   // The From/To the last Search (or Recent plan) was for. The route shows only while From and To still match it.
   const [searchedPair, setSearchedPair] = useState(null);
   const [stops, setStops] = useState([]); // stops in route order: From → stops → To
@@ -106,6 +108,9 @@ export default function App() {
         rememberPlace(toPlace);
         setTo(toPlace);
         setToText(toPlace.name);
+      }
+      if (!searchedPair || searchedPair.from.name !== f.name || searchedPair.to.name !== toPlace.name) {
+        setEndLocal({ from: [], to: [] }); // a different trip: the From and To places start empty
       }
       setSearchedPair({ from: f, to: toPlace });
       const routeStops = from && to ? stops : [];
@@ -255,6 +260,50 @@ export default function App() {
     if (feedbackOn) tap();
   }
 
+  // Add a stop at a given position in the stops list, used by the arrow beside each stop.
+  function addStopAt(place, position) {
+    const stop = { ...place, id: placeId(place) };
+    if (stops.some((s) => s.id === stop.id)) return;
+    setStops((list) => [...list.slice(0, position), stop, ...list.slice(position)]);
+    if (feedbackOn) tap();
+  }
+
+  // A local place (a shop, a sight) is attached to the nearest stop by its coordinates, and listed under that stop.
+  function addLocal(place) {
+    if (!stops.length) return addStop(place);
+    const id = placeId(place);
+    // Candidate rows: From, each stop, and To. The place goes to the one whose coordinates are closest.
+    const rows = [
+      { key: 'from', point: from },
+      ...stops.map((s) => ({ key: s.id, point: s })),
+      { key: 'to', point: to },
+    ].filter((r) => r.point);
+    const nearest = rows.reduce((best, r) => (haversineKm(r.point, place) < haversineKm(best.point, place) ? r : best));
+    const withoutDup = (list) => list.filter((l) => l.id !== id);
+    if (nearest.key === 'from' || nearest.key === 'to') {
+      const key = nearest.key;
+      setEndLocal((e) => ({ ...e, [key]: [...withoutDup(e[key]), { ...place, id }] }));
+    } else {
+      setStops((list) =>
+        list.map((s) =>
+          s.id === nearest.key ? { ...s, local: [...withoutDup(s.local || []), { ...place, id }] } : s
+        )
+      );
+    }
+    if (feedbackOn) tap();
+  }
+
+  // rowKey: 'from', 'to', or a stop's id.
+  function removeLocal(rowKey, localId) {
+    if (rowKey === 'from' || rowKey === 'to') {
+      setEndLocal((e) => ({ ...e, [rowKey]: e[rowKey].filter((l) => l.id !== localId) }));
+      return;
+    }
+    setStops((list) =>
+      list.map((s) => (s.id === rowKey ? { ...s, local: (s.local || []).filter((l) => l.id !== localId) } : s))
+    );
+  }
+
   function removeStop(id) {
     setStops((list) => list.filter((s) => s.id !== id));
   }
@@ -307,6 +356,12 @@ export default function App() {
             onAdd={addStop}
             onRemove={removeStop}
             road={road}
+            places={places}
+            onAddLocal={addLocal}
+            onRemoveLocal={removeLocal}
+            fromLocal={endLocal.from}
+            toLocal={endLocal.to}
+            onAddAt={addStopAt}
             roadLoading={roadLoading}
             roadError={roadError}
           />

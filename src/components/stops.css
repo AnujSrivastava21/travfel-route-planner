@@ -18,6 +18,67 @@
 .stops-head h3 { margin: 0; font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 600; }
 .stops-route { font-size: 12px; opacity: 0.7; }
 .stops-form { display: flex; gap: 6px; margin-top: 10px; }
+.stops-select {
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 13px;
+  cursor: pointer;
+}
+.stops-select:focus { outline: none; border-color: #c9a24a; box-shadow: 0 0 0 4px rgba(201, 162, 74, 0.22); }
+.stops-select:disabled { color: #6b7280; cursor: default; }
+
+/* A small arrow at the right of each intermediate stop: opens a list to add a place after it */
+.stops-arrow {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-left: 6px;
+  padding: 0;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 8px;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239a7524' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  color: transparent;
+  font-size: 0;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.stops-arrow:hover { border-color: #c9a24a; }
+/* Open dropdown under a stop: its attached places, then the tourist-place picker */
+.stops-dropdown { display: flex; flex-direction: column; gap: 6px; padding: 6px 0 8px 30px; }
+.stops-dropdown .stops-local { width: 100%; box-sizing: border-box; }
+.stops-dropdown .stops-local > span:first-child { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stops-dropdown .stops-local .stops-local-km { margin-left: 0; white-space: nowrap; }
+.stops-dropdown .stops-select { margin-top: 2px; }
+.stops-arrow { position: relative; }
+.stops-arrow.open {
+  border-color: #c9a24a;
+  background-color: #fbf6e8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 5l4-4 4 4' fill='none' stroke='%239a7524' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.stops-count {
+  position: absolute; top: -7px; right: -7px;
+  min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+  background: #0b1f3a; color: #fff; font-size: 10px; font-weight: 700;
+  line-height: 16px; text-align: center;
+}
+/* Local places attached under a stop */
+.stops-local { display: flex; align-items: center; gap: 8px; padding: 2px 0 2px 30px; font-size: 13px; color: #334155; }
+.stops-local-km { margin-left: auto; color: #6b7280; font-size: 12px; }
+.stops-arrow:disabled { opacity: 0.4; cursor: default; }
+/* Keep the arrows in one straight column on the right, just before each ×, so they line up */
+.stops-order li:has(.stops-arrow) { display: flex; align-items: center; gap: 6px; }
+.stops-arrow { margin-left: auto; margin-right: 0; flex: 0 0 24px; }
+.stops-order li:has(.stops-arrow) .stops-x { margin-left: 0; }
+.stops-arrow option { color: #0f172a; background: #ffffff; font-size: 13px; }
 .stops-share {
   margin-top: 10px;
   width: 100%;
