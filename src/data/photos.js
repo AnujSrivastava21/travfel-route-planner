@@ -1,18 +1,16 @@
 /**
  * PHOTOS of cities and their famous places, all free to use, from Wikimedia Commons.
- *   src/assets/heroes/{city}.webp      : the large picture on the front page, once the city is chosen (2000 × 1000)
  *   src/assets/cities/{city}.webp      : the same photo beside the map, behind the city name (800 × 560)
  *   src/assets/places/{city}-{n}.webp  : the round picture of place number n (0 to 4) of the city in famousPlaces.js
  * To add a city: put its files there, and its credits in the lists below. The licences ask for the photographer's name,
- * so a photo without a credit is not shown. The pictures were cropped, and the sky of the wide ones was made taller.
- * src/assets/road.webp (the front page), trips/ and chips/ come from the owner's own design pictures. The trip cards there are
- * edited versions of photos in the lists below, so those photographers are still thanked.
+ * so a photo without a credit is not shown. The pictures were cropped.
+ * src/assets/road-small.webp and trips/agra-card.webp come from the owner's own design pictures. The Taj Mahal there is an
+ * edited photo, so its photographer is still thanked.
  */
 import { cityKey, famousIn } from './famousPlaces.js';
 
 const load = (files) => Object.fromEntries(Object.entries(files).map(([path, url]) => [path.split('/').pop().replace('.webp', ''), url]));
 const CITY_FILES = load(import.meta.glob('../assets/cities/*.webp', { eager: true, import: 'default', query: '?url' }));
-const HERO_FILES = load(import.meta.glob('../assets/heroes/*.webp', { eager: true, import: 'default', query: '?url' }));
 const PLACE_FILES = load(import.meta.glob('../assets/places/*.webp', { eager: true, import: 'default', query: '?url' }));
 
 // city: [what it shows, photographer, licence, file on Wikimedia Commons]
@@ -110,12 +108,6 @@ export function cityPhoto(name) {
   return own(CITY_CREDITS, key) ? CITY_FILES[key] || null : null;
 }
 
-/** The large picture of a city for the front page, or null. */
-export function heroPhoto(name) {
-  const key = cityKey(name || '');
-  return own(CITY_CREDITS, key) ? HERO_FILES[key] || null : null;
-}
-
 // Where the subject of a photo is, from left to right in percent, for narrow cards. In the middle when it is not here.
 const FOCUS = {
   'agra-1': 24, 'jaipur-1': 100, 'jaipur-3': 53, 'jaipur-4': 20, 'varanasi-1': 0, 'varanasi-2': 100, 'varanasi-4': 74, 'mumbai-1': 4,
@@ -150,7 +142,7 @@ export function photoCredits() {
       .filter(([, credit]) => credit && credit[2] !== file) // the same photo is thanked once
       .map(([p, credit]) => ({ title: `${nice(city)}: ${p.name}`, author: credit[0], licence: credit[1], url: page(credit[2]) })),
   ]);
-  // The Taj Mahal on the Delhi to Agra card is another photo than the one behind "Agra".
-  const card = { title: 'Popular trips: Taj Mahal (edited)', author: 'Jakub Hałun', licence: 'CC BY-SA 4.0', url: page('20191204_Taj_Mahal_Agra_0641_6555.jpg') };
+  // The Taj Mahal behind the headline is another photo than the one in cities/.
+  const card = { title: 'Agra: Taj Mahal (edited)', author: 'Jakub Hałun', licence: 'CC BY-SA 4.0', url: page('20191204_Taj_Mahal_Agra_0641_6555.jpg') };
   return [card, ...others];
 }

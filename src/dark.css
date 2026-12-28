@@ -1,0 +1,128 @@
+/* ===== The dark theme: navy cards on a dark map, light words, gold for the main buttons =====
+   Loaded last. Most of it is the colour names of redesign.css with other values. The rest are places that use the ink
+   colour as a background, or a fixed light colour. */
+.app[data-theme='dark'] {
+  --paper: #14233a; /* cards */
+  --mist: #243750; /* round buttons and boxes on a card */
+  --ink: #edf2f9; /* words */
+  --soft: #a9b8cb; /* small words */
+  --wait: #2b3f5a;
+  --line: rgba(255, 255, 255, 0.1);
+  --navy: #0b1f3a; /* words on gold */
+  --lift-1: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.45);
+  --lift-2: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 14px 40px rgba(0, 0, 0, 0.55);
+  background: #101a29;
+  color-scheme: dark;
+}
+.app[data-theme='dark'] .leaflet-container { background: #1c232d; }
+.app[data-theme='dark'] .muted-tiles { filter: grayscale(1) invert(0.92) brightness(0.92) contrast(0.92); }
+
+/* Gold, with navy words: the main buttons, numbers and ticks */
+.app[data-theme='dark'] .search-card .search-btn,
+.app[data-theme='dark'] .search-card .search-btn:hover:not(:disabled) { background: var(--gold) !important; color: var(--navy) !important; box-shadow: none !important; }
+.app[data-theme='dark'] .search-card .search-btn:hover:not(:disabled) { background: #d9b661 !important; }
+.app[data-theme='dark'] .search-btn svg[fill='#f0a818'] { fill: var(--navy); }
+.app[data-theme='dark'] :is(.stops-count, .stops-num, .shared-note button, .stops-far-actions button:not(.ghost), .stops-form button, .famous-arrows button:not(:disabled), .tour-arrow, .tour-done, .recent-fly, .toast-tick, .near-list li button.on) { background: var(--gold); color: var(--navy); }
+.app[data-theme='dark'] .recent-panel.ticked :is(.recent-fold > .icon, .recent-count) { color: var(--navy); }
+
+/* Search card */
+.app[data-theme='dark'] .search-card.panel { background: var(--paper) !important; color: var(--ink) !important; }
+.app[data-theme='dark'] .search-fields { background: #1a2c46; box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, 0.35); }
+.app[data-theme='dark'] .search-fields::before { background: var(--line); }
+.app[data-theme='dark'] .search-fields .swap-btn { background: #2b4160; color: var(--ink); }
+.app[data-theme='dark'] .search-fields .field-input::placeholder, .app[data-theme='dark'] .stops-form input::placeholder { color: var(--soft); }
+.app[data-theme='dark'] .search-fields .suggestions { background: #1a2c46 !important; }
+.app[data-theme='dark'] .search-fields .suggestions li { color: var(--ink); }
+.app[data-theme='dark'] .search-fields .suggestions li:is(:hover, .active) { background: #2b4160; color: var(--ink); }
+/* A lighter green and red for the pins */
+.app[data-theme='dark'][data-theme] .search-fields .field:first-of-type .dot { background: #35ab6c !important; }
+.app[data-theme='dark'] .search-fields .field ~ .field .dot, .app[data-theme='dark'] .results-wrap .stops-order .dot.end { background: #e5503f !important; }
+/* The photo gets a night shade instead of the warm mist, and fades into the navy card */
+.app[data-theme='dark'][data-theme] .city-head::after { background: linear-gradient(transparent 50%, var(--paper) 96%), linear-gradient(90deg, rgba(10, 21, 38, 0.86), rgba(10, 21, 38, 0.62) 46%, rgba(10, 21, 38, 0.18) 82%); }
+.app[data-theme='dark'][data-theme] .plain-photo::after { background: linear-gradient(transparent 46%, var(--paper) 78%), linear-gradient(90deg, rgba(10, 21, 38, 0.86), rgba(10, 21, 38, 0.62) 46%, rgba(10, 21, 38, 0.18) 82%); }
+[dir='rtl'] .app[data-theme='dark'][data-theme] .city-head::after { background: linear-gradient(transparent 46%, var(--paper) 78%), linear-gradient(-90deg, rgba(10, 21, 38, 0.86), rgba(10, 21, 38, 0.62) 46%, rgba(10, 21, 38, 0.18) 82%); }
+.app[data-theme='dark'] .city-head { background: #1a2c46; }
+.app[data-theme='dark'] .city-title p { color: #d5deea; }
+.app[data-theme='dark'] .city-head .brand { border-color: rgba(255, 255, 255, 0.25); background: rgba(13, 26, 45, 0.7); }
+
+/* Top bar */
+.app[data-theme='dark'] .hero-bar { background: var(--paper); }
+.app[data-theme='dark'] .hero-bar .theme-toggle, .app[data-theme='dark'] .hero-bar .tour-help { background: none; color: var(--ink); }
+.app[data-theme='dark'] .hero-bar button:hover { background: var(--mist); }
+.app[data-theme='dark'] .lang-select { background-color: transparent; color: var(--ink); }
+.app[data-theme='dark'] .lang-select option { background: #14233a; color: #edf2f9; }
+
+/* The trip */
+.app[data-theme='dark'] .results-wrap { background: var(--paper); }
+.app[data-theme='dark'] .results-wrap > .stops-panel:not(.trip-tools) { background: none; color: var(--ink); }
+.app[data-theme='dark'] .trip-tools { background: var(--paper); color: var(--ink); }
+.app[data-theme='dark'] :is(.stops-chosen, .shared-note) { background: #33331f; color: var(--ink); }
+.app[data-theme='dark'] .stops-photos img { border-color: #33331f; }
+.app[data-theme='dark'] :is(.stops-arrow, .lang-select) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e6c67a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.app[data-theme='dark'] .stops-arrow.open { background-color: #4a4224; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 5l4-4 4 4' fill='none' stroke='%23e6c67a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.app[data-theme='dark'] :is(.stops-pick, .stops-group a, .recent-group) { color: #e6c67a; }
+.app[data-theme='dark'] .stops-pick.on { color: var(--ink); }
+.app[data-theme='dark'] :is(.stops-local, .stops-local-km) { color: var(--soft); }
+.app[data-theme='dark'] .stops-order .dot:not(.end) { background: var(--paper) !important; border-color: #3fb274; }
+.app[data-theme='dark'] :is(.stops-group li, .recent-list li) { border-color: var(--line); }
+.app[data-theme='dark'] .stops-link { border-color: var(--line); background: var(--mist); color: var(--ink); }
+.app[data-theme='dark'] .stops-far { border-color: #7a5a24; background: #35290f; color: #f5d79b; }
+.app[data-theme='dark'] .stops-far-actions button { border-color: transparent; }
+.app[data-theme='dark'] .stops-far-actions button.ghost { background: var(--mist); color: var(--ink); }
+.app[data-theme='dark'] :is(.stops-far-tag, .stops-error, .compare-error, .near-status.warn) { color: #f5b26b; }
+
+/* The trip line, and the petrol pumps, food, hotels and chargers */
+.app[data-theme='dark'] { --petrol: #ba540d; --food: #b63a69; --hotels: #2e70be; --ev: #7d54c8; }
+.app[data-theme='dark'] .strip-town i { background: var(--paper); }
+.app[data-theme='dark'] .strip-town.stop i { background: var(--gold); }
+.app[data-theme='dark'] .strip-town.mid i { border-color: #64768f; }
+.app[data-theme='dark'] .strip-town.mid :is(span, small) { color: #8595ab; }
+.app[data-theme='dark'] .strip-x:hover { color: var(--navy); }
+.app[data-theme='dark'] .strip-place.on { outline-color: color-mix(in srgb, var(--c) 50%, var(--paper)); }
+.app[data-theme='dark'] .near-list .near-info[aria-pressed='true'] { background: #45401f; }
+.app[data-theme='dark'] .results-wrap > .trip-tools { border-color: var(--line); }
+
+/* Recent plans */
+.app[data-theme='dark'] .recent-panel { background: var(--paper); color: var(--ink); }
+.app[data-theme='dark'] .recent-panel.full .recent-count { background: #6b4a13; color: #ffe2ae; }
+.app[data-theme='dark'] .recent-warning { background: #35290f; color: #f5d79b; }
+.app[data-theme='dark'] :is(.recent-edit, .recent-star:not(.on)) { color: var(--soft); }
+.app[data-theme='dark'] .recent-panel .stops-x { color: #ff8f8f; }
+.app[data-theme='dark'] .recent-rename { border-color: var(--line); background: var(--mist); color: var(--ink); }
+
+/* The map */
+.app[data-theme='dark'] .leaflet-control-zoom a { border-color: var(--line); background: var(--paper); color: var(--ink); }
+.app[data-theme='dark'] .leaflet-control-zoom a:hover { background: var(--mist); }
+.app[data-theme='dark'] .leaflet-control-attribution { background: rgba(20, 35, 58, 0.85); color: var(--soft); }
+.app[data-theme='dark'] .leaflet-control-attribution a { color: #9cc3f5; }
+.app[data-theme='dark'] .pin-label { background: var(--paper) !important; color: var(--ink) !important; }
+.app[data-theme='dark'] .route-badge { background: var(--paper); color: var(--ink); box-shadow: var(--lift-1); }
+.app[data-theme='dark'] .route-badge .icon { color: #e0bb66; }
+.app[data-theme='dark'] .leaflet-popup:has(.near-popup) :is(.leaflet-popup-content-wrapper, .leaflet-popup-tip) { background: #2b4160; }
+.app[data-theme='dark'] .map-credits { color: var(--soft); }
+.app[data-theme='dark'] .toast { background: #2b4160 !important; color: #fff !important; }
+.app[data-theme='dark'] .offline-note { background: #2b4160; color: #fff; }
+
+/* Windows over the app */
+.app[data-theme='dark'] :is(.compare, .credits, .tour) { background: var(--paper); color: var(--ink); }
+.app[data-theme='dark'] :is(.compare, .credits, .tour)::backdrop { background: rgba(4, 9, 17, 0.7); }
+.app[data-theme='dark'] :is(.compare-route, .compare-table tbody th, .compare-via, .compare-note, .credits p, .credits li span, .tour-top, .tour-skip, .tour-caption p) { color: var(--soft); }
+.app[data-theme='dark'] :is(.compare-card button, .credits header button) { background: var(--mist); color: var(--ink); }
+.app[data-theme='dark'] :is(.compare-table tbody tr, .credits li) { border-color: var(--line); }
+.app[data-theme='dark'] .compare-table td.best { background: #33331f; }
+.app[data-theme='dark'] .compare-tag { color: #e6c67a; }
+.app[data-theme='dark'] .tour-caption h2 { color: var(--ink); }
+.app[data-theme='dark'] .tour-dots span:not(.on) { background: #40546f; }
+.app[data-theme='dark'] .tour-arrow { border-color: var(--paper); }
+.app[data-theme='dark'] .stops-modal { background: rgba(4, 9, 17, 0.6); }
+.app[data-theme='dark'] .stops-modal-card { background: var(--paper); box-shadow: var(--lift-2); }
+.app[data-theme='dark'] .stops-modal-actions button.ghost { border-color: var(--line); background: var(--mist); color: var(--ink); }
+
+/* The plan is a picture to send or print, so it stays dark words on white */
+.app[data-theme='dark'] .stops-itinerary { --paper: #fff; --mist: #eaf1ef; --ink: #0b1f3a; --soft: #56667b; background: #fff; color: #0b1f3a; color-scheme: light; }
+
+@media (max-width: 860px) {
+  .app[data-theme='dark'][data-theme] :is(.city-head, .plain-photo)::after { background: linear-gradient(90deg, rgba(10, 21, 38, 0.84), rgba(10, 21, 38, 0.6) 46%, rgba(10, 21, 38, 0.2) 82%); }
+  .app[data-theme='dark'] .sheet-grab { background: var(--paper); }
+  .app[data-theme='dark'] .sheet-grab::before { background: #56698a; }
+}

@@ -3,7 +3,7 @@ import { useI18n } from '../i18n/I18n.jsx';
 import Icon from './icons.jsx';
 
 /** The small bar at the top right: language, light or dark, and the welcome tour. */
-export default function HeroBar({ theme, onToggleTheme, onOpenTour = null }) {
+export default function HeroBar({ theme, onToggleTheme, onOpenTour }) {
   const { t, lang, setLang } = useI18n();
   const themeName = t(theme === 'dark' ? 'themeLight' : 'themeDark');
   return (
@@ -21,11 +21,9 @@ export default function HeroBar({ theme, onToggleTheme, onOpenTour = null }) {
       <button type="button" className="theme-toggle" onClick={onToggleTheme} aria-label={themeName} title={themeName}>
         <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
       </button>
-      {onOpenTour && (
-        <button type="button" className="tour-help" onClick={onOpenTour} aria-label={t('tourOpen')} title={t('tourOpen')}>
-          ?
-        </button>
-      )}
+      <button type="button" className="tour-help" onClick={onOpenTour} aria-label={t('tourOpen')} title={t('tourOpen')}>
+        ?
+      </button>
     </header>
   );
 }

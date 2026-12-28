@@ -12,11 +12,8 @@ export default function SearchCard({
   setFrom, setTo,
   onSwap, onLookupFrom, onLookupTo,
   ready, onSearch,
-  landing = false, // the front page: the card is the whole page
-  nav = null, // the front page's own top bar
-  onHome,
-  city, // the place in the To box, for the picture and the title
-  chips = null, // the front page's popular cities
+  onNew,
+  city, // the place in the To box, for the picture
   children, // the famous places
   onBack = null, // phones: closes the card and shows the current route again
 }) {
@@ -31,8 +28,7 @@ export default function SearchCard({
 
   return (
     <div className="search-card panel" ref={cardRef}>
-      <CityHeader city={city} landing={landing} onHome={onHome} />
-      {nav && <nav className="landing-nav">{nav}</nav>}
+      <CityHeader city={city} onNew={onNew} />
 
       <div className="search-fields">
       <CityInput
@@ -65,12 +61,9 @@ export default function SearchCard({
       </div>
 
       <button type="button" className="search-btn" onClick={search} title={t('searchTitle')}>
-        {landing ? <Icon name="search" size={17} /> : <Sparkle />} {t('search')}
-        {!landing && (
-          <svg className="search-go" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
-        )}
+        <Sparkle /> {t('search')}
+        <svg className="search-go" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
       </button>
-      {chips}
       {onBack && (
         <button type="button" className="trip-back" onClick={onBack}>
           {t('backToRoute')}

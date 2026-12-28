@@ -61,9 +61,3 @@ export const BIG_TOWNS = new Set(
     'Tirupati,Chennai,Salem,Coimbatore,Madurai,Tiruchirappalli,Kochi,Kozhikode,Thiruvananthapuram,Bhopal,Indore,Ujjain,Jabalpur,Raipur,' +
     'Patna,Gaya,Ranchi,Jamshedpur,Kolkata,Siliguri,Guwahati,Bhubaneswar').split(',')
 );
-
-/** A town as a place that can be used as From or To. */
-export function town(name) {
-  const [, lat, lng] = TOWNS.find((x) => x[0] === name);
-  return { name, lat, lng };
-}

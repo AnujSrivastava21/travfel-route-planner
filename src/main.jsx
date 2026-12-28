@@ -7,10 +7,9 @@ import App from './App.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { LangProvider } from './i18n/I18n.jsx';
 import AutoTranslate from './i18n/AutoTranslate.jsx';
-import './components/gray-theme.css';
 import './redesign.css';
 import './mobile.css';
-import './landing.css';
+import './dark.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
 import { fetchRoad, lookupPlace } from './services/routeApi.js';
 import { load, save } from './utils/storage.js';
 import { haversineKm } from './utils/geo.js';
 import { hasTrip, readTrip, tripLink } from './utils/shareTrip.js';
 import { addRecentPlan, capRecent, MAX_RECENT, placeKey, planKey, pruneRecentPlans, renamePlan, toggleStar, updatePlan } from './utils/recentPlans.js';
-import CityChips from './components/CityChips.jsx';
 import SearchCard from './components/SearchCard.jsx';
 import RouteMap from './components/RouteMap.jsx';
 import { useNearby } from './hooks/useNearby.js';
@@ -19,12 +17,10 @@ import { useI18n } from './i18n/I18n.jsx';
 import Icon from './components/icons.jsx';
 import Toast from './components/Toast.jsx';
 import TripStrip, { samePlace } from './components/TripStrip.jsx';
-import TripIdeas from './components/TripIdeas.jsx';
 import PhotoCredits from './components/PhotoCredits.jsx';
 import ResultsSheet from './components/ResultsSheet.jsx';
 import HeroBar from './components/HeroBar.jsx';
 import WelcomeTour from './components/WelcomeTour.jsx';
-import { canAnimate } from './utils/drawRoute.js';
 import { tap } from './utils/feedback.js';
 import './components/ui-extras.css';
 import './components/features.css';
@@ -65,19 +61,11 @@ function insertStop(list, stop, from, to) {
   return next;
 }
 
-/** Makes a change of page with a soft fade, in browsers that can. */
-function withFade(change) {
-  if (document.startViewTransition && canAnimate()) document.startViewTransition(() => flushSync(change));
-  else change();
-}
-
 /** Names that were typed in small letters and saved by an older version: "delhi" → "Delhi". */
 const tidyName = (place) => (place?.name ? { ...place, name: cityTitle(place.name) } : place);
 const tidyPlaces = (list) => list.map(tidyName).filter((p, i, all) => all.findIndex((q) => q.name === p.name) === i);
 
 export default function App() {
-  // The front page is shown until the first trip. After that the map stays, also while another trip is typed.
-  const [landing, setLanding] = useState(true);
   // The search always starts empty: no From, To, stops or road route are kept between visits.
   const [fromText, setFromText] = useState('');
   const [toText, setToText] = useState('');
@@ -178,7 +166,6 @@ export default function App() {
       if (!sameTrip) setStops(routeStops);
       const pair = { from: f, to: toPlace };
       setSearchedPair(pair);
-      openMap();
       setChangingTrip(false);
       if (viewingShared && sameTrip) {
         setSharedPair(pair); // still only viewing: Search must not replace the user's own saved trip
@@ -231,7 +218,6 @@ export default function App() {
       setEndLocal(trip.endLocal);
       setSearchedPair(pair);
       setSharedPair(pair);
-      setLanding(false);
       setChangingTrip(false);
     }
     openLink();
@@ -345,24 +331,16 @@ export default function App() {
     save(KEY_THEME, next);
   }
 
-  function openMap() {
-    if (landing) withFade(() => setLanding(false));
-  }
-
-  // Back to the front page, with empty boxes. The trip stays in Recent plans.
-  function goHome() {
-    if (landing) return;
-    withFade(() => {
-      setFrom(null);
-      setTo(null);
-      setFromText('');
-      setToText('');
-      setStops([]);
-      setEndLocal(NO_LOCAL);
-      setSearchedPair(null);
-      setChangingTrip(false);
-      setLanding(true);
-    });
+  // A click on the app name: empty boxes and an empty map. The trip stays in Recent plans.
+  function newTrip() {
+    setFrom(null);
+    setTo(null);
+    setFromText('');
+    setToText('');
+    setStops([]);
+    setEndLocal(NO_LOCAL);
+    setSearchedPair(null);
+    setChangingTrip(false);
   }
 
   function swap() {
@@ -384,7 +362,6 @@ export default function App() {
     setFromText(plan.from.name);
     setToText(plan.to.name);
     setSearchedPair({ from: plan.from, to: plan.to });
-    openMap();
     setChangingTrip(false);
     setToast({ message: `Opened ${plan.from.name} → ${plan.to.name}` });
   }
@@ -470,9 +447,9 @@ export default function App() {
 
   // The famous places card. A city from our own list shows as soon as its name is typed.
   const famousCity = to?.name || (famousIn(toText) ? toText.trim() : null);
-  // Not beside the map: there the search card stays small, and the arrow of a city in the trip card lists its places.
-  // On phones the search card fills the screen while no trip is open, so there is room.
-  const famousRoom = landing || changingTrip || (!shown && window.matchMedia('(max-width: 860px)').matches);
+  // Only on phones, where the search card has the width of the screen while no trip is open or the trip is being changed. Beside the
+  // map the card stays small, and the arrow of a city in the trip card lists its places.
+  const famousRoom = (changingTrip || !shown) && window.matchMedia('(max-width: 860px)').matches;
   const famous = useFamous(famousCity, Boolean(famousCity) && famousRoom);
   const famousOpen = famousRoom && famous.items.length > 0;
   const famousPicked = shown ? endLocal.to : picks.key === famous.key ? picks.list : [];
@@ -562,24 +539,6 @@ export default function App() {
     };
   }, [openKind, focus]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // A trip idea fills in both cities. The user still presses Search.
-  function pickIdea(a, b) {
-    choosePlace('from', a);
-    choosePlace('to', b);
-    setFromText(a.name);
-    setToText(b.name);
-  }
-
-  function pickCity(c) {
-    choosePlace('to', c);
-    setToText(c.name);
-  }
-
-  const heroBar = <HeroBar theme={theme} onToggleTheme={toggleTheme} onOpenTour={landing ? null : () => setTourOpen(true)} />;
-  const recentPlans = (
-    <RecentPlans plans={recent} onOpen={openPlan} onRemove={removePlan} onStar={starPlan} onRename={renameRecent} warning={recentWarning} saved={landing ? null : saved} />
-  );
-
   // Keep the saved copy in Recent plans up to date when stops or local places change after Search.
   useEffect(() => {
     if (shown && !viewingShared) setRecent((list) => updatePlan(list, planKey(searchedPair), { stops, endLocal }));
@@ -596,8 +555,8 @@ export default function App() {
   }, [tripKey, placeCount]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className={`app${changingTrip ? ' changing-trip' : ''}${landing ? ' landing' : ''}`} data-theme={theme}>
-      {!landing && heroBar}
+    <div className={`app${changingTrip ? ' changing-trip' : ''}`} data-theme={theme}>
+      <HeroBar theme={theme} onToggleTheme={toggleTheme} onOpenTour={() => setTourOpen(true)} />
 
       {creditsOpen && <PhotoCredits onClose={() => setCreditsOpen(false)} />}
       {tourOpen && <WelcomeTour onClose={closeTour} />}
@@ -617,15 +576,7 @@ export default function App() {
         onSearch={searchRoute}
         onLookupFrom={(t) => findPlace(t, 'from')}
         onLookupTo={(t) => findPlace(t, 'to')}
-        landing={landing}
-        nav={landing && (
-          <>
-            {recent.length > 0 && <div className="landing-recent">{recentPlans}</div>}
-            {heroBar}
-          </>
-        )}
-        chips={landing && <CityChips city={to?.name || toText} onPick={pickCity} />}
-        onHome={goHome}
+        onNew={newTrip}
         city={to?.name || (famousIn(toText) ? toText.trim() : '')}
         onBack={shown && changingTrip ? () => setChangingTrip(false) : null}
       >
@@ -639,7 +590,6 @@ export default function App() {
             onCredits={() => setCreditsOpen(true)}
           />
         )}
-        {landing && !famousOpen && <TripIdeas onPick={pickIdea} onCredits={() => setCreditsOpen(true)} />}
       </SearchCard>
 
       {shown && !changingTrip && (
@@ -708,8 +658,10 @@ export default function App() {
         </ResultsSheet>
       )}
 
-      {/* Floats in the bottom-left corner, over the map */}
-      {!landing && recentPlans}
+      {/* Floats in the bottom-right corner, over the map */}
+      <RecentPlans plans={recent} onOpen={openPlan} onRemove={removePlan} onStar={starPlan} onRename={renameRecent} warning={recentWarning} saved={saved} />
+
+      <button type="button" className="credit-link map-credits" onClick={() => setCreditsOpen(true)}>{t('photoCredits')}</button>
     </div>
   );
 }

@@ -5,7 +5,6 @@ import { useI18n } from '../i18n/I18n.jsx';
 import { placeFocus, placePhoto } from '../data/photos.js';
 import Icon from './icons.jsx';
 import { SHAPES } from './shapes.js';
-import { CameraIcon } from './TripIdeas.jsx';
 import './famous.css';
 
 /**
@@ -52,7 +51,7 @@ export function PlacePicture({ city, item }) {
 
 /**
  * The famous places of a city as photo cards. A click adds the place to the plan, another click takes it out.
- * On the front page the seven stand in one row and the card under the mouse opens; beside the map and on phones the
+ * Shown on phones, in the search card. The
  * row is a slider (famous.css).
  */
 export default function FamousPlaces({ city, items, isAdded, onToggle, onCredits }) {
@@ -135,7 +134,7 @@ export default function FamousPlaces({ city, items, isAdded, onToggle, onCredits
       </ul>
       {items.some((item) => placePhoto(city, item.name)) && (
         <footer>
-          <button type="button" className="credit-link" onClick={onCredits}><CameraIcon /> <span>{t('photoCredits')}</span></button>
+          <button type="button" className="credit-link" onClick={onCredits}>{t('photoCredits')}</button>
         </footer>
       )}
     </section>

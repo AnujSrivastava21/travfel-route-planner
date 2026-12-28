@@ -15,7 +15,6 @@
   --lift-2: 0 1px 2px rgba(11, 31, 58, 0.1), 0 10px 22px rgba(11, 31, 58, 0.1), 0 34px 64px rgba(11, 31, 58, 0.2);
   --spring: cubic-bezier(0.3, 1.5, 0.6, 1);
 }
-.app[data-theme='dark'] { --paper: #eef1f5; --mist: #dde4ea; --wait: #d3dae1; --soft: #4d5c70; }
 .app { color: var(--ink); font-variant-numeric: lining-nums; }
 .app button:focus-visible, .app a:focus-visible, .credits :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .app button[title], .app a[title] { cursor: pointer; }
@@ -37,7 +36,6 @@
 
 /* ----- Search card: the photo, and From and To on a white card over its lower edge ----- */
 .app .search-card { top: 24px; left: 24px; width: 336px; max-height: calc(100vh - 116px); padding: 0 0 22px; border: 0 !important; border-radius: 28px; background: var(--paper) !important; color: var(--ink) !important; box-shadow: var(--lift-2) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.app[data-theme='dark'] .search-card.panel { background: var(--paper) !important; }
 .app .search-card:has(.famous) { overflow-y: auto; scrollbar-width: none; }
 .app .search-card.panel { animation: none; } /* its fixed children need a card without a transform */
 .search-fields { position: relative; z-index: 1; margin: -22px 14px 0; padding: 5px 8px; border-radius: 22px; background: var(--paper); box-shadow: 0 1px 2px rgba(11, 31, 58, 0.08), 0 8px 24px rgba(11, 31, 58, 0.16); }
@@ -65,33 +63,34 @@
 .app .search-card .search-btn:active:not(:disabled) { scale: 0.97; }
 
 /* Beside the map: the app name on a pill, "Plan your perfect trip", and Search with a spark and an arrow */
-.app:not(.landing) .city-head .brand { top: 14px; inset-inline-start: 14px; display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 9px; border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 14px; background: rgba(255, 248, 238, 0.66); font: 500 12.5px Inter, system-ui, sans-serif; }
-.app:not(.landing) .city-title { top: 52px; inset-inline-start: 18px; }
-.app:not(.landing) .city-head h1 { max-width: 7.6em; font-size: 25px; line-height: 1.12; white-space: normal; }
-.app:not(.landing) .city-title p { margin: 7px 0 0; color: #2f4259; font-size: 12.5px; }
-.app:not(.landing) .city-title .marked { width: 50px; }
-.app:not(.landing) .city-title .marked svg { inset: auto 0 0; width: 50px; height: 9px; color: #eba91c; }
-.app:not(.landing) .search-fields .field:first-of-type .dot { width: 18px; height: 22px; border: 0; border-radius: 0; background: #0c8048 !important; clip-path: path(evenodd, 'M9 0a9 9 0 0 1 9 9c0 6-9 13-9 13S0 15 0 9a9 9 0 0 1 9-9zM9 5.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z'); }
+.app[data-theme] .city-head .brand { top: 14px; inset-inline-start: 14px; display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 9px; border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 14px; background: rgba(255, 248, 238, 0.66); font: 500 12.5px Inter, system-ui, sans-serif; }
+.app[data-theme] .city-title { top: 52px; inset-inline-start: 18px; }
+.app[data-theme] .city-head h1 { max-width: 7.6em; text-wrap: balance; font-size: 25px; line-height: 1.12; white-space: normal; }
+.app[data-theme] .city-title p { margin: 7px 0 0; color: #2f4259; font-size: 12.5px; }
+.city-title .strokes { width: 50px; height: 9px; color: #eba91c; }
+.map-credits { position: fixed; bottom: 1px; left: 34px; z-index: 500; font-size: 11px; }
+@media (max-width: 860px) { .map-credits { display: none; } } /* the link stands under the places there */
+.app[data-theme] .search-fields .field:first-of-type .dot { width: 18px; height: 22px; border: 0; border-radius: 0; background: #0c8048 !important; clip-path: path(evenodd, 'M9 0a9 9 0 0 1 9 9c0 6-9 13-9 13S0 15 0 9a9 9 0 0 1 9-9zM9 5.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z'); }
 
 /* Beside the map the card is small, so the map gets the room */
 @media (min-width: 861px) {
-  .app:not(.landing) .search-card { width: 300px; padding-bottom: 12px; border-radius: 24px; }
-  .app:not(.landing) .famous { display: none; }
-  .app:not(.landing) .city-head { height: 206px; }
-  .app:not(.landing) .city-head img { object-position: 50% 30%; }
+  .app[data-theme] .search-card { width: 300px; padding-bottom: 12px; border-radius: 24px; }
+  .app[data-theme] .famous { display: none; }
+  .app[data-theme] .city-head { height: 206px; }
+  .app[data-theme] .city-head img { object-position: 50% 30%; }
   /* A warm mist behind the words, and a fade into the white card */
-  .app:not(.landing) .city-head::after { inset: 0; background: linear-gradient(transparent 62%, #fff), linear-gradient(90deg, rgba(255, 240, 222, 0.9), rgba(255, 240, 222, 0.62) 46%, transparent 78%); }
+  .app[data-theme] .city-head::after { inset: 0; background: linear-gradient(transparent 62%, #fff), linear-gradient(90deg, rgba(255, 240, 222, 0.9), rgba(255, 240, 222, 0.62) 46%, transparent 78%); }
   /* The city photos have their subject at the bottom, so they end where the From box begins */
-  .app:not(.landing) .plain-photo img { height: 164px; object-position: 50% 100%; }
-  .app:not(.landing) .plain-photo::after, [dir='rtl'] .app:not(.landing) .plain-photo::after { background: linear-gradient(transparent 58%, #fff 79%), linear-gradient(90deg, rgba(255, 244, 230, 0.86), rgba(255, 244, 230, 0.6) 46%, transparent 78%); }
-  [dir='rtl'] .app:not(.landing) .city-head::after { background: linear-gradient(transparent 62%, #fff), linear-gradient(-90deg, rgba(255, 240, 222, 0.9), rgba(255, 240, 222, 0.62) 46%, transparent 78%); }
-  .app:not(.landing) .search-fields { margin: -64px 12px 0; padding: 4px 6px; border-radius: 18px; }
-  .app:not(.landing) .search-fields::before { top: 41.5px; inset-inline: 42px 56px; }
-  .app:not(.landing) .search-fields .field { height: 38px; }
-  .app:not(.landing) .search-fields .field-input { height: 34px; font-size: 15.5px; }
-  .app:not(.landing) .search-fields .swap-btn { top: 23px; inset-inline-end: 10px; width: 38px; height: 38px; }
-  .app:not(.landing) .search-fields .suggestions, .app:not(.landing) .search-fields .field:first-of-type .suggestions { inset: 0 auto auto calc(100% + 20px); width: 270px; } /* beside the card, so the Search button stays free */
-  .app:not(.landing) .search-card .search-btn { width: calc(100% - 24px); height: 42px; margin: 9px 12px 0; border-radius: 21px; font-size: 15px; box-shadow: none !important; }
+  .app[data-theme] .plain-photo img { height: 164px; object-position: 50% 100%; }
+  .app[data-theme] .plain-photo::after, [dir='rtl'] .app[data-theme] .plain-photo::after { background: linear-gradient(transparent 58%, #fff 79%), linear-gradient(90deg, rgba(255, 244, 230, 0.86), rgba(255, 244, 230, 0.6) 46%, transparent 78%); }
+  [dir='rtl'] .app[data-theme] .city-head::after { background: linear-gradient(transparent 62%, #fff), linear-gradient(-90deg, rgba(255, 240, 222, 0.9), rgba(255, 240, 222, 0.62) 46%, transparent 78%); }
+  .app[data-theme] .search-fields { margin: -64px 12px 0; padding: 4px 6px; border-radius: 18px; }
+  .app[data-theme] .search-fields::before { top: 41.5px; inset-inline: 42px 56px; }
+  .app[data-theme] .search-fields .field { height: 38px; }
+  .app[data-theme] .search-fields .field-input { height: 34px; font-size: 15.5px; }
+  .app[data-theme] .search-fields .swap-btn { top: 23px; inset-inline-end: 10px; width: 38px; height: 38px; }
+  .app[data-theme] .search-fields .suggestions, .app[data-theme] .search-fields .field:first-of-type .suggestions { inset: 0 auto auto calc(100% + 20px); width: 270px; } /* beside the card, so the Search button stays free */
+  .app[data-theme] .search-card .search-btn { width: calc(100% - 24px); height: 42px; margin: 9px 12px 0; border-radius: 21px; font-size: 15px; box-shadow: none !important; }
 }
 
 /* ----- Trip panel ----- */
@@ -175,7 +174,7 @@
   .stops-chosen { margin: 8px 12px 2px; padding: 9px 11px; }
   .app .stops-link { width: calc(100% - 36px); margin: 0 18px 14px; }
   .app .stops-panel > .stops-group, .app .stops-panel > .stops-error { margin-inline: 20px; }
-  .app:not(.landing) .recent-panel { left: auto; right: 24px; }
+  .app[data-theme] .recent-panel { left: auto; right: 24px; }
 
   /* The list of pumps, food, hotels or chargers opens at the right, and goes away again with a click on the map */
   .app .results-wrap > .trip-tools { position: fixed; top: 90px; right: 24px; z-index: 5; box-sizing: border-box; width: 336px; max-height: calc(100vh - 278px); margin: 0; padding: 14px 6px 8px; border: 0; border-radius: 26px; background: var(--paper); box-shadow: var(--lift-2); overflow: hidden; animation: fade-in 0.25s ease; }

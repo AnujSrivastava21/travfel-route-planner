@@ -1,5 +1,5 @@
-/* Famous places of the destination: photo cards with the name on the photo. Beside the map they are a slider;
-   the front page and phones change the sizes (landing.css, mobile.css). */
+/* Famous places of the destination: photo cards with the name on the photo. They are a slider;
+   phones change the sizes (mobile.css). */
 .famous { padding: 18px 0 0; }
 .famous header { display: flex; align-items: center; gap: 8px; padding: 0 16px 10px 20px; }
 .famous h2 { margin: 0; font: 600 14.5px/1.3 Inter, system-ui, sans-serif; }
@@ -43,5 +43,3 @@
 .credits li { padding: 9px 0; border-top: 1px solid #e6ecee; font-size: 13px; }
 .credits a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
 .credits li span { display: block; margin-top: 2px; color: #5a6a7e; font-size: 12px; }
-.credit-link svg { flex: none; }
-.app:not(.landing) .credit-link svg { display: none; }

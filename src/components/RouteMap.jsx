@@ -25,8 +25,8 @@ function clearOfCards() {
     const covered = results ? Math.min(window.innerHeight - results.top, window.innerHeight * 0.6) : 0;
     return { paddingTopLeft: [36, 130], paddingBottomRight: [36, covered + 36] };
   }
-  // The cards stand at the left. The front page may just be closing: its card is still as wide as the page then.
-  const search = (!document.querySelector('.app.landing') && box('.search-card')) || { right: 324 };
+  // The cards stand at the left.
+  const search = box('.search-card') || { right: 324 };
   // The trip strip stands at the bottom of wide windows (strip.css). It may still be on its way, so its room is kept.
   const under = results && window.matchMedia('(min-width: 1000px)').matches ? 144 : 0;
   // At the right: the zoom buttons, or the list of petrol pumps, food, hotels or chargers while it is open.
@@ -79,6 +79,7 @@ export default function RouteMap({ from, to, stops = [], road = null, roadFailed
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const pinsRef = useRef(null);
+  const hadTripRef = useRef(false);
   const routeRef = useRef(null); // the route line and its distance badge
   const drawnRef = useRef({}); // the trip whose route was drawn last: a new trip is animated, a new stop is not
   const nearbyRef = useRef(null); // pins of the places along the route
@@ -114,16 +115,23 @@ export default function RouteMap({ from, to, stops = [], road = null, roadFailed
 
   // 2) FROM pin: drop green pin and fly there.
   useEffect(() => {
-    if (!from || !mapRef.current) return;
+    if (!mapRef.current) return;
     pinsRef.current.eachLayer((l) => l.options.kind === 'from' && pinsRef.current.removeLayer(l));
+    if (!from) return;
     L.marker([from.lat, from.lng], { icon: pinIcon('#1c8a4b', from.name), kind: 'from' }).addTo(pinsRef.current);
     mapRef.current.flyTo([from.lat, from.lng], 7, { duration: 1.2 });
   }, [from]);
 
   // 3) TO pin: drop red pin and fit both pins in view.
   useEffect(() => {
-    if (!to || !mapRef.current) return;
+    if (!mapRef.current) return;
     pinsRef.current.eachLayer((l) => l.options.kind === 'to' && pinsRef.current.removeLayer(l));
+    if (!to) {
+      if (hadTripRef.current) mapRef.current.flyTo(INDIA_CENTER, INDIA_ZOOM, { duration: 1.2 }); // the trip was cleared
+      hadTripRef.current = false;
+      return;
+    }
+    hadTripRef.current = true;
     L.marker([to.lat, to.lng], { icon: pinIcon('#cf3327', to.name), kind: 'to' }).addTo(pinsRef.current);
     if (from) {
       showBounds([[from.lat, from.lng], [to.lat, to.lng]], 1.2);

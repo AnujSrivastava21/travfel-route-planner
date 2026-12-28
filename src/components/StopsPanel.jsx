@@ -270,7 +270,7 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
                 <li className={isStart || isEnd ? 'stops-end' : undefined}>
                   {isStart && <span className="dot" style={{ background: '#1c8a4b' }} />}
                   {!isStart && !isEnd && <span className="stops-num">{idx}</span>}
-                  {isEnd && <span className="dot" style={{ background: '#cf3327' }} />} {p.name}
+                  {isEnd && <span className="dot end" style={{ background: '#cf3327' }} />} {p.name}
                 </li>
                 {rowLocals.map((l) => (
                   <li key={`it-${l.id}`} className="stops-local itinerary-place">
