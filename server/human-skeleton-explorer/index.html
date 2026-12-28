@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human Body Explorer</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Human Body Explorer</div>
+    <nav class="layer-nav" id="layerNav"></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Peel back the human body, layer by layer</h1>
+      <p>Scroll slowly to move from skin to bone, muscle, organs and finally the cell.</p>
+      <span class="scroll-hint">Scroll ↓</span>
+    </section>
+
+    <section class="stage" id="stage">
+      <div class="sticky">
+        <div class="figure" id="figure">
+          <svg viewBox="0 0 200 420" class="body" aria-label="Human body diagram">
+            <!-- Layer: skeleton -->
+            <g class="layer" data-layer="skeleton">
+              <circle cx="100" cy="40" r="22" fill="#e8e4d9" stroke="#999" />
+              <rect x="92" y="62" width="16" height="22" fill="#e8e4d9" stroke="#999" />
+              <rect x="60" y="84" width="80" height="14" rx="6" fill="#e8e4d9" stroke="#999" />
+              <rect x="88" y="98" width="24" height="140" rx="10" fill="#e8e4d9" stroke="#999" />
+              <rect x="66" y="240" width="20" height="150" rx="8" fill="#e8e4d9" stroke="#999" />
+              <rect x="114" y="240" width="20" height="150" rx="8" fill="#e8e4d9" stroke="#999" />
+              <rect x="40" y="90" width="18" height="120" rx="8" fill="#e8e4d9" stroke="#999" />
+              <rect x="142" y="90" width="18" height="120" rx="8" fill="#e8e4d9" stroke="#999" />
+            </g>
+            <!-- Layer: organs -->
+            <g class="layer" data-layer="organs">
+              <ellipse cx="88" cy="128" rx="14" ry="22" fill="#c94f4f" opacity="0.85" />
+              <ellipse cx="116" cy="130" rx="13" ry="20" fill="#b84444" opacity="0.85" />
+              <ellipse cx="100" cy="170" rx="24" ry="16" fill="#d9825b" opacity="0.85" />
+            </g>
+            <!-- Layer: muscles -->
+            <g class="layer" data-layer="muscles">
+              <path d="M70 92 Q100 80 130 92 L128 220 Q100 232 72 220 Z" fill="#d9695f" opacity="0.7" />
+              <path d="M52 100 L40 210 L58 212 L70 110 Z" fill="#d9695f" opacity="0.7" />
+              <path d="M148 100 L160 210 L142 212 L130 110 Z" fill="#d9695f" opacity="0.7" />
+            </g>
+            <!-- Layer: skin -->
+            <g class="layer" data-layer="skin">
+              <path d="M100 18 C120 18 128 32 126 48 L128 62 C150 70 162 90 160 112 L166 220 L150 226 L140 230 L136 390 L118 396 L104 300 L96 300 L82 396 L64 390 L60 230 L50 226 L34 220 L40 112 C38 90 50 70 72 62 L74 48 C72 32 80 18 100 18 Z"
+                    fill="#f2c9a5" stroke="#c79876" opacity="0.92" />
+            </g>
+          </svg>
+        </div>
+
+        <aside class="info-card" id="infoCard">
+          <h2 id="partName">Skin</h2>
+          <p id="partText">Scroll to start peeling the layers.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="cell">
+      <h2>Zoom to the cell</h2>
+      <p>Every tissue is built from cells. This section is a placeholder for the microscope zoom view.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
