@@ -1,0 +1,41 @@
+/* Popular road trips on the front page: a big heading on soft clouds, and photo cards with the trip on the photo. */
+.app.landing .ideas header { align-items: flex-end; gap: 24px; margin: 0 0 32px; padding: 0 0 0 4px; }
+.ideas p { margin: 0; }
+.ideas .ideas-tag { display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 15px 0 12px; border-radius: 18px; background: #dbdfec; color: #27437f; font-size: 14.5px; font-weight: 600; }
+.app.landing .ideas h2 { margin: 6px 0 0; color: #061f3e; font: 600 clamp(44px, 4.5vw, 66px)/1.12 var(--serif); letter-spacing: -0.012em; }
+.ideas .marked { color: #274c8e; font-style: italic; font-weight: 500; }
+.app.landing .ideas .marked svg { inset-inline: 44% -4%; top: 88%; height: 0.24em; color: #e5a21d; }
+.ideas .ideas-text { margin-top: 10px; color: #6b7384; font-size: 18.5px; }
+.ideas-way { flex: 1; min-width: 0; max-width: 500px; height: auto; align-self: flex-start; margin: 0 auto; }
+.ideas ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ideas li button { position: relative; display: block; width: 100%; aspect-ratio: 433 / 400; max-height: 380px; padding: 0; border: 0; border-radius: 26px; background: #22344c; color: #fff; font: inherit; text-align: start; overflow: hidden; cursor: pointer; box-shadow: 0 16px 34px rgba(38, 50, 78, 0.2); }
+.ideas img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.6s ease; }
+.ideas li button::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(transparent 52%, rgba(10, 20, 36, 0.6)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+.ideas li button:hover img { scale: 1.05; }
+.ideas li button > :is(span, .go) { position: absolute; z-index: 1; }
+.ideas-state { top: 20px; inset-inline-start: 20px; display: flex; align-items: center; gap: 7px; height: 31px; padding: 0 12px 0 9px; border-radius: 16px; background: rgba(48, 60, 84, 0.5); font-size: 13.5px; font-weight: 500; }
+.ideas-words { inset: auto 72px 22px 21px; }
+[dir='rtl'] .ideas-words { inset: auto 21px 22px 72px; }
+.ideas strong { display: block; font: 600 clamp(19px, 1.7vw, 27px)/1.15 var(--serif); letter-spacing: -0.01em; }
+.ideas small { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15px; font-weight: 500; }
+.ideas .go { right: 19px; bottom: 17px; box-sizing: border-box; width: 52px; height: 52px; padding: 15px; border-radius: 50%; background: rgba(255, 255, 255, 0.24); transition: background 0.2s; }
+[dir='rtl'] .ideas .go { right: auto; left: 19px; rotate: 180deg; }
+.ideas li button:hover .go { background: rgba(255, 255, 255, 0.42); }
+@media (max-width: 1180px) {
+  .ideas-way { visibility: hidden; }
+  .ideas-words { inset: auto 14px 16px 15px; }
+  .ideas .go { display: none; }
+}
+@media (max-width: 860px) {
+  .app.landing .ideas header { flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+  .ideas-way { display: none; }
+  .app.landing .ideas h2 { font-size: clamp(34px, 10.4vw, 46px); }
+  .ideas .ideas-text { margin-top: 8px; font-size: 16px; }
+  .app.landing .ideas .credit-link { margin-inline-start: 0; }
+  .ideas ul { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ideas li button { aspect-ratio: auto; height: 190px; border-radius: 20px; }
+  .ideas-state { top: 11px; inset-inline-start: 11px; height: 27px; padding: 0 10px 0 7px; font-size: 12px; }
+  .ideas-words { inset: auto 11px 13px 13px; }
+  .ideas strong { font-size: 19px; }
+  .ideas small { gap: 6px; margin-top: 4px; font-size: 13px; }
+}

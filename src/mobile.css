@@ -1,119 +1,82 @@
-/* Phones and small screens: keep the map visible and put the panels around it, instead of covering it.
-   Loaded last, and uses !important so it overrides the desktop positions in the other stylesheets. */
+/* Phones and small screens. Loaded last. The map fills the screen and the trip panel is pulled up over it;
+   before a search, the search card fills the screen. */
+.trip-change, .trip-back { display: none; }
 
-/* "Change trip" and "Back to route" are for phones. On wide screens the search card is always visible. */
-.trip-change,
-.trip-back {
-  display: none;
-}
+@media (max-width: 860px) {
+  .app { height: 100vh; height: 100dvh; } /* the real visible height, where 100vh can run under the address bar */
 
-@media (max-width: 720px) {
-  .app {
-    height: 100vh;
-    height: 100dvh; /* the real visible height on phone browsers, where 100vh can run under the address bar */
-  }
+  .app .hero-bar { top: 14px; right: 14px; height: 46px; padding: 3px; background: rgba(255, 255, 255, 0.9); }
+  .app .lang-select { max-width: 92px; }
 
-  /* Search card: a compact panel under the top bar. Shorter once a route is showing, to leave room for the map. */
-  .search-card {
-    top: 50px !important;
-    bottom: auto !important;
-    left: 8px !important;
-    right: 8px !important;
-    width: auto !important;
-    max-height: 40vh !important;
-    overflow: auto;
-    padding: 12px !important;
-    border-radius: 16px !important;
-  }
-  .app:not(.changing-trip):has(.results-wrap) .search-card {
-    display: none !important;
-  }
+  /* Search: the whole screen */
+  .app .search-card { inset: 0; width: auto; max-height: none; padding-bottom: 96px; border-radius: 0; overflow-y: auto; box-shadow: none !important; }
+  .app .city-head { height: 232px; }
+  .app .city-head .brand { top: 21px; font-size: 16px; }
+  .app .city-title { top: 66px; }
+  .app .city-head h1 { font-size: calc(48px * var(--fit, 1)); }
+  .app .search-card .search-btn { height: 56px; border-radius: 28px; }
+  .app .search-fields .field-input { font-size: 18px; }
+  .app .search-fields .swap-btn { width: 46px; height: 46px; top: 28px; }
+  .app .search-fields .field-box { margin-inline-end: 60px; }
+  .app .search-fields { margin: -26px 14px 0; }
+  .app .search-card .famous header { padding: 6px 16px 12px 20px; }
+  .app:not(.landing) .famous h2 { font: 700 20px/1.2 'Playfair Display', Georgia, serif; font-variant-numeric: lining-nums; }
+  .app:not(.landing) .famous li { flex-basis: 128px; height: 164px; }
+  .app:not(.landing) .famous-row { font-size: 14px; }
 
-  /* While a route is showing, this button stands where the search card was, and opens it again. */
-  .trip-change {
-    display: block;
-    position: absolute;
-    top: 50px;
-    left: 8px;
-    z-index: 1000;
-    min-height: 44px;
-    padding: 0 16px;
-    border: 1px solid rgba(15, 23, 42, 0.14);
-    border-radius: 12px;
-    background: #fff;
-    color: #0b1f3a;
-    font-size: 14px;
-    font-weight: 600;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
-    cursor: pointer;
-  }
-  .trip-back {
-    display: block;
-    width: 100%;
-    min-height: 40px;
-    margin-top: 8px;
-    border: 1px solid rgba(15, 23, 42, 0.2);
-    border-radius: 12px;
-    background: #fff;
-    color: #0b1f3a;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .app.changing-trip .search-card {
-    max-height: 60vh !important;
-  }
-  .app.changing-trip .results-wrap {
-    display: none !important;
-  }
+  /* A route is showing: the search card goes away, and this bar opens it again */
+  .app:not(.changing-trip):has(.results-wrap) .search-card, .app:not(.changing-trip):has(.results-wrap) .hero-bar { display: none; }
+  .trip-change { position: absolute; inset: 14px 14px auto; z-index: 1000; display: flex; align-items: center; gap: 11px; height: 60px; padding: 0 8px 0 22px; border: 0; border-radius: 30px; background: var(--paper); color: var(--ink); font: 700 18px 'Playfair Display', Georgia, serif; box-shadow: var(--lift-1); cursor: pointer; }
+  .trip-change span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .trip-change svg { flex: none; }
+  .trip-change i { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-inline-start: auto; border-radius: 50%; background: var(--mist); }
+  [dir='rtl'] .trip-arrow { scale: -1 1; }
+  .trip-back { display: block; width: calc(100% - 48px); height: 50px; margin: 12px 24px 0; border: 0; border-radius: 25px; background: var(--mist); color: var(--ink); font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; }
+  .app.changing-trip .results-wrap { display: none; }
 
-  /* Your route (stops, results, share) sits at the bottom. */
-  .results-wrap {
-    top: auto !important;
-    bottom: 8px !important;
-    left: 8px !important;
-    right: 8px !important;
-    width: auto !important;
-    max-height: 32vh !important;
-    overflow: auto;
-  }
+  /* The trip panel: three heights, set by ResultsSheet.jsx */
+  .app .results-wrap { inset: auto 0 0; width: auto; height: var(--sheet); max-height: none; padding-bottom: 24px; border-radius: 30px 30px 0 0; box-shadow: 0 -10px 34px rgba(11, 31, 58, 0.22); overscroll-behavior: contain; scroll-padding: 34px 0 20px; transition: height 0.4s cubic-bezier(0.25, 1.15, 0.5, 1); }
+  .app .results-wrap.dragging { transition: none; }
+  .app .results-wrap.sheet-small, .app .results-wrap.dragging { overflow: hidden; }
+  .app .sheet-grab { position: sticky; top: 0; z-index: 3; order: -3; display: block; flex: none; width: 100%; height: 26px; padding: 0; border: 0; border-radius: 30px 30px 0 0; background: var(--paper); touch-action: none; cursor: grab; }
+  .sheet-grab::before { content: ''; display: block; width: 46px; height: 5px; margin: 1px auto 0; border-radius: 3px; background: #aebcc7; }
+  .app .results-wrap .stops-head { touch-action: none; cursor: grab; }
+  /* One list of parts in the order that helps on the road, instead of two cards */
+  .app .results-wrap > .stops-panel { display: contents; }
+  .app .results-wrap > *, .app .results-wrap > .stops-panel > * { flex: none; }
+  .app .shared-note { order: -2; margin-top: 0; }
+  .app .results-wrap .stops-head { order: -1; padding: 6px 24px 0; }
+  .strip { order: 0; padding-inline: 46px 40px; }
+  .strip .near-kinds { flex-wrap: nowrap; justify-content: flex-start; margin: 0 -40px 6px -46px; padding: 0 20px; overflow-x: auto; scrollbar-width: none; }
+  .strip .near-kinds::-webkit-scrollbar { display: none; }
+  .app .stops-head .stops-route strong { display: inline; margin: 0 10px 0 0; font-size: 40px; }
+  .app .results-wrap .stops-chosen { order: 3; margin: 6px 18px 0; }
+  .app .results-wrap > .trip-tools { border: 0; }
+  .trip-tools > div { order: 2; }
+  .app .results-wrap .stops-panel > .stops-form { order: 3; margin-top: 10px; }
+  .app .results-wrap .stops-panel > .stops-hint, .app .results-wrap .stops-panel > .stops-group { order: 4; }
+  .app .results-wrap .stops-panel > .stops-actions { order: 5; }
+  .app .results-wrap .stops-panel > .stops-link, .app .results-wrap .stops-panel > .stops-error { order: 6; }
+  .app .results-wrap .stops-panel > .stops-order { order: 7; padding-top: 0; }
+  .near-list { max-height: none; padding-inline: 14px; overflow: visible; }
+  .near-list .near-section { position: static; }
+  .near-list li a, .near-list li button:not(.near-info) { width: 42px; height: 42px; }
 
-  /* Recent plans shows on its own, and gives way to Your route while a route is on screen. */
-  .recent-panel {
-    position: fixed !important;
-    top: auto !important;
-    left: 8px !important;
-    right: 8px !important;
-    bottom: 8px !important;
-    width: auto !important;
-    max-height: 30vh !important;
-  }
-  .app:not(.changing-trip):has(.results-wrap) .recent-panel {
-    display: none !important;
-  }
+  /* Recent plans gives way to the trip, and to the keyboard */
+  .app .recent-panel { left: 16px; bottom: 16px; }
+  .app .recent-panel.peek { right: 16px; width: auto; }
+  .app:not(.landing):has(.recent-panel.peek) .city-head { height: 124px; }
+  .app:not(.changing-trip):has(.results-wrap) .recent-panel { display: none; }
+  .app .search-card { z-index: 900; }
 
-  /* The map legend and the offline note would sit on top of the panels. */
-  .legend {
-    display: none !important;
-  }
-  .offline-note {
-    top: 52px !important;
-    white-space: normal;
-    max-width: calc(100vw - 32px);
-    text-align: center;
-  }
-  .app:has(.trip-change) .offline-note {
-    top: 102px !important; /* below the Change trip button */
-  }
+  @media (max-width: 370px) { .app .recent-panel .stops-route { display: none; } }
 
-  /* The compass and the distance scale would cover the buttons in the bottom panel. */
-  .app:has(.results-wrap, .recent-panel) .compass,
-  .app:has(.results-wrap, .recent-panel) .leaflet-control-scale {
-    display: none !important;
-  }
-
-  /* Leaflet's own zoom and attribution stay clear of the bottom panel. */
-  .leaflet-bottom {
-    bottom: 0;
-  }
+  .offline-note { white-space: normal; width: max-content; max-width: calc(100vw - 32px); text-align: center; }
+  .app .offline-note { top: 84px; }
+  .app .toast, .app:has(.strip) .toast { top: 88px; bottom: auto; width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; }
+  .app:not(:has(.results-wrap)) .leaflet-control-attribution, .app.changing-trip .leaflet-control-attribution { display: none; } /* no map in view */
+  /* The map's credit line stays above the panel */
+  .app:has(.sheet-half):not(.changing-trip) .leaflet-bottom { bottom: min(56vh, 480px); }
+  .app:has(.sheet-full):not(.changing-trip) .leaflet-bottom { bottom: calc(100% - 96px); }
+  .app:has(.sheet-small):not(.changing-trip) .leaflet-bottom { bottom: 250px; }
 }

@@ -89,7 +89,9 @@ export default function CityInput({ label, placeholder, cities, value, onChange,
       <div className="field-box">
         <input
           className="field-input"
-          placeholder={placeholder}
+          placeholder={label}
+          aria-label={label}
+          title={placeholder}
           value={value}
           onChange={(e) => handleType(e.target.value)}
           onFocus={() => setOpen(true)}

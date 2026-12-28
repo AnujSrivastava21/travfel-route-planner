@@ -6,6 +6,8 @@ import { decodePolyline } from '../utils/polyline.js';
 import { fmtDur, fmtKm } from '../utils/format.js';
 import { elementToPng } from '../utils/elementImage.js';
 import { useI18n } from '../i18n/I18n.jsx';
+import CompareRoutes from './CompareRoutes.jsx';
+import { placePhoto } from '../data/photos.js';
 import Icon from './icons.jsx';
 import './stops.css';
 
@@ -20,6 +22,28 @@ const FAR_MAX_KM = 50;
 /** Stable id for a place, so the same place is recognised across searches. */
 export const placeId = (p) => `${p.name}|${p.lat}|${p.lng}`;
 
+/** The distance of a new trip counts up to its value. */
+function CountKm({ km }) {
+  const [shown, setShown] = useState(0);
+  const from = useRef(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setShown(km);
+      return undefined;
+    }
+    const first = from.current;
+    const began = performance.now();
+    let frame = requestAnimationFrame(function step(now) {
+      const part = Math.min(1, Math.max(0, now - began) / 700);
+      from.current = first + (km - first) * (1 - (1 - part) ** 3);
+      setShown(from.current);
+      if (part < 1) frame = requestAnimationFrame(step);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [km]);
+  return fmtKm(shown === km ? km : Math.round(shown));
+}
+
 /**
  * Route builder: the route runs From → stops → To. Search for places, then click one to add it.
  * The parent puts each new stop where it adds the least distance. Click a stop again to remove it.
@@ -31,6 +55,7 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
   const [shareError, setShareError] = useState(null);
   const [linkText, setLinkText] = useState(null); // the link to copy by hand, when the browser blocks copying
   const [viewing, setViewing] = useState(false); // View Itinerary is open
+  const [comparing, setComparing] = useState(false);
   const [askFar, setAskFar] = useState(null); // id of the far place the user is being asked about, if any
   const inputRef = useRef(null);
   const captureRef = useRef(null); // a hidden copy of the itinerary card, used to make the picture
@@ -64,7 +89,7 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
       .catch((err) => put({ loading: false, places: [], error: err.message }));
   }
 
-  // The choices under a row (at most 5): tourist places only. City and town names are left out, and so are places already on the route.
+  // The choices under a row (at most 7): tourist places only. City and town names are left out, and so are places already on the route.
   function touristOptions(rowKey) {
     const here = new Set(localsOf(rowKey).map((l) => l.name));
     const cityNames = new Set(
@@ -76,7 +101,7 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
       if (here.has(p.name) || isAdded(p) || isCity(p) || cityNames.has(p.name) || seen.has(id)) return false;
       seen.add(id);
       return true;
-    }).slice(0, 5);
+    }).slice(0, 7);
   }
 
   // Search as you type: when you pause for a moment, the places are looked up. No Find button needed.
@@ -84,6 +109,7 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
     const queries = text.split(',').map((q) => q.trim()).filter(Boolean).slice(0, MAX_QUERIES);
     if (!queries.length) {
       setLoading(false);
+      setGroups([]);
       return undefined;
     }
     let cancelled = false; // an older search must not overwrite a newer one
@@ -242,9 +268,9 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
             return (
               <Fragment key={`it-${p.name}-${idx}`}>
                 <li className={isStart || isEnd ? 'stops-end' : undefined}>
-                  {isStart && <span className="dot" style={{ background: '#16a34a' }} />}
+                  {isStart && <span className="dot" style={{ background: '#1c8a4b' }} />}
                   {!isStart && !isEnd && <span className="stops-num">{idx}</span>}
-                  {isEnd && <span className="dot" style={{ background: '#dc2626' }} />} {p.name}
+                  {isEnd && <span className="dot" style={{ background: '#cf3327' }} />} {p.name}
                 </li>
                 {rowLocals.map((l) => (
                   <li key={`it-${l.id}`} className="stops-local itinerary-place">
@@ -266,20 +292,39 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
     );
   }
 
-  const summary = roadLoading
-    ? 'Drawing the route…'
-    : road
-      ? `${fmtKm(road.distance)} · ${fmtDur(road.duration)}`
-      : `Straight line: ${roadError || 'no road route found'}`;
+  // The places to visit in the cities of the trip, in driving order.
+  const chosen = points.flatMap((p, i) => localsOf(i === 0 ? 'from' : i === points.length - 1 ? 'to' : stops[i - 1].id).map((l) => ({ name: l.name, city: p.name })));
+  const chosenPhotos = chosen.map((c) => placePhoto(c.city, c.name)).filter(Boolean);
 
   return (
     <section className="stops-panel" aria-label="Route with stops">
       <div className="stops-head">
-        <h3>{t('yourRoute')}</h3>
-        <span className="stops-route">
-          {road && !roadLoading && <Icon name="road" size={13} />} {summary}
-        </span>
+        <h3 className="sr-only">{t('yourRoute')}</h3>
+        {/* While a stop is added or removed the old figures stay, a little faded, until the new ones come */}
+        {road ? (
+          <p className={`stops-route${roadLoading ? ' old' : ''}`} aria-busy={roadLoading}>
+            <strong><CountKm km={road.distance} /></strong> <span>{fmtDur(road.duration)}</span>
+          </p>
+        ) : roadLoading ? (
+          <p className="stops-wait"><span className="sr-only">{t('routeLoading')}</span><i /><i /></p>
+        ) : (
+          <p className="stops-route plain">Straight line: {roadError || 'no road route found'}</p>
+        )}
       </div>
+
+      {chosen.length > 0 && (
+        <div className="stops-chosen">
+          {chosenPhotos.length > 0 && (
+            <span className="stops-photos" aria-hidden="true">
+              {chosenPhotos.slice(0, 3).map((src) => <img key={src} src={src} alt="" />)}
+            </span>
+          )}
+          <p>
+            <strong>{chosen.length === 1 ? t('placeAddedOne') : t('placesAdded', { n: chosen.length })}</strong>
+            <span>{chosen.map((c) => c.name.replace(/\s*\(.*\)$/, '')).join(', ')}</span>
+          </p>
+        </div>
+      )}
 
       <ol className="stops-order">
         {points.map((p, idx) => {
@@ -294,9 +339,9 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
           return (
             <Fragment key={`${p.name}-${idx}`}>
               <li className={isFrom || isTo ? 'stops-end' : undefined}>
-                {isFrom && <span className="dot" style={{ background: '#16a34a' }} />}
+                {isFrom && <span className="dot" style={{ background: '#1c8a4b' }} />}
                 {stop && <span className="stops-num">{idx}</span>}
-                {isTo && <span className="dot" style={{ background: '#dc2626' }} />} {p.name}
+                {isTo && <span className="dot end" style={{ background: '#cf3327' }} />} {p.name}
                 <button
                   type="button"
                   className={`stops-arrow${openStop === rowKey ? ' open' : ''}`}
@@ -356,7 +401,7 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
                   ))}
                 </li>
               )}
-              {!isTo && (
+              {!isTo && !(roadLoading && !road) && (
                 <li className="stops-leg">
                   ↓ {fmtKm(legKm(idx))}
                   {legs ? ` · ${fmtDur(legs[idx].duration)}` : ' (straight)'}
@@ -367,19 +412,6 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
         })}
       </ol>
 
-      <div className="stops-actions">
-        <button type="button" className="stops-share" onClick={viewImage}>
-          <Icon name="plan" /> View Itinerary
-        </button>
-        <button type="button" className="stops-share" onClick={shareLink}>
-          <Icon name="share" /> {t('shareLink')}
-        </button>
-      </div>
-      {linkText && (
-        <input className="stops-link" readOnly value={linkText} aria-label={t('linkManual')} title={t('linkManual')} onFocus={(e) => e.target.select()} autoFocus />
-      )}
-      {shareError && <div className="stops-error">{shareError}</div>}
-
       <form onSubmit={(e) => e.preventDefault()} className="stops-form">
         <input
           ref={inputRef}
@@ -388,11 +420,12 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
             setText(e.target.value);
             setAskFar(null);
           }}
-          placeholder={t('stopsPlaceholder')}
+          placeholder={t('addStop')}
+          title={t('stopsPlaceholder')}
           aria-label={t('stopsPlaceholder')}
         />
       </form>
-      <p className="stops-hint">{loading ? t('searching') : t('stopsHint', { n: MAX_QUERIES })}</p>
+      <p className={`stops-hint${loading ? ' busy' : ''}`}>{loading ? t('searching') : t('stopsHint', { n: MAX_QUERIES })}</p>
 
       {groups.map((g, gi) => (
         <div key={`${g.query}-${gi}`} className="stops-group">
@@ -457,6 +490,23 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
           )}
         </div>
       ))}
+      <div className="stops-actions">
+        <button type="button" className="stops-share" onClick={viewImage} title={t('planTitle')}>
+          <span className="act"><Icon name="plan" size={20} /></span> {t('actPlan')}
+        </button>
+        <button type="button" className="stops-share" onClick={shareLink} title={t('shareLink')}>
+          <span className="act"><Icon name="share" size={20} /></span> {t('actShare')}
+        </button>
+        <button type="button" className="stops-share near-compare" onClick={() => setComparing(true)} title={t('compareOpen')}>
+          <span className="act"><Icon name="compare" size={20} /></span> {t('actCompare')}
+        </button>
+      </div>
+      {linkText && (
+        <input className="stops-link" readOnly value={linkText} aria-label={t('linkManual')} title={t('linkManual')} onFocus={(e) => e.target.select()} autoFocus />
+      )}
+      {shareError && <div className="stops-error">{shareError}</div>}
+
+      {comparing && <CompareRoutes from={from} to={to} onClose={() => setComparing(false)} />}
       {viewing && (
         <div className="stops-modal" role="dialog" aria-modal="true" aria-label="Itinerary" onClick={closePreview}>
           <div className="stops-modal-card" onClick={(e) => e.stopPropagation()}>

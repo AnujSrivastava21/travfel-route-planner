@@ -51,7 +51,8 @@ src/
   components/        Map, search, route list, saved trips, theme and styles
   services/          Browser client for the API
   utils/             Time, distance, polyline and feedback helpers
-  data/              Transport modes and station list
+  data/              Famous places, towns on the way, photos and their credits
+  redesign.css       The look beside the map; landing.css is the front page, mobile.css is for phones
 ```
 
 ## API
@@ -65,6 +66,10 @@ src/
 | `GET /api/stats` | Cache hit counts |
 
 Responses include an `X-Cache` header: `HIT`, `MISS` or `SHARED`.
+
+## Photos
+
+City and place photos are free photos from Wikimedia Commons. The names of the photographers and the licences are in `src/data/photos.js`, and the app shows them under **Photo credits**. Keep a credit for every photo: the licences ask for it.
 
 ## Notes
 

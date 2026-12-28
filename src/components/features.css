@@ -36,6 +36,6 @@
 }
 
 /* Mobile: the saved panel would cover the map */
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .saved-panel { display: none; }
 }

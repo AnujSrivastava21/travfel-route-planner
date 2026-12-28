@@ -11,14 +11,14 @@ const KIND_OF_TYPE = [
   ['garden', 'garden'], ['park', 'garden'], ['market', 'market'], ['monument', 'monument'], ['historical_landmark', 'monument'],
 ];
 
-/** Up to five famous places of a city: from our own list, or from Google with the most reviewed first. */
+/** Up to seven famous places of a city: from our own list, or from Google with the most reviewed first. */
 export async function loadFamous(cityName) {
   const known = famousIn(cityName);
   if (known) return known;
   const found = await fetchSights(`famous tourist attractions in ${cityName}`, 10, true);
   return found
     .filter((p) => p.lat != null && !p.types?.includes('locality'))
-    .slice(0, 5)
+    .slice(0, 7)
     .map((p) => ({ ...p, kind: KIND_OF_TYPE.find(([type]) => p.types?.includes(type))?.[1] || 'place' }));
 }
 

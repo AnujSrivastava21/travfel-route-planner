@@ -1,3 +1,4 @@
+import { cityTitle } from '../data/famousPlaces.js';
 /**
  * ROUTE SERVICE — live routes only, from our server (Google Routes API).
  *
@@ -66,7 +67,7 @@ export async function lookupPlace(text) {
   const res = await fetch(`/api/places?q=${encodeURIComponent(text)}`);
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(body.error || `server returned ${res.status}`);
-  return body;
+  return { ...body, name: cityTitle(body.name) }; // "delhi" → "Delhi"
 }
 
 /**

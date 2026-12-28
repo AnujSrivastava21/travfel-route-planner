@@ -1,5 +1,6 @@
 import { haversineKm, nearestOnPath } from './geo.js';
 import { encodePolyline } from './polyline.js';
+import { TOWNS } from '../data/towns.js';
 
 // One search per this much road. Google bunches its answers near cities, so longer parts leave big gaps:
 // Prayagraj to Jhansi (420 km) had a gap of 129 km without petrol pumps with 150 km parts, and 42 km with 75 km parts.
@@ -47,10 +48,9 @@ export function routeParts(path) {
 const SNAP_KM = 15; // how far from its expected position on the road a stop is looked for
 
 /**
- * Where the cities of a trip are along its road: [{ name, atKm }]. points are From, the stops and To.
- * Petrol pumps and other places added from the list (poi) are left out: "5 km after IndianOil" helps nobody.
+ * Where the points of a trip are along its road: [{ name, atKm }]. points are From, the stops and To.
  */
-function cityMarks(points, legs, path, at, scale) {
+function pointMarks(points, legs, path, at, scale) {
   let expected = 0;
   return points
     .map((p, i) => {
@@ -64,24 +64,56 @@ function cityMarks(points, legs, path, at, scale) {
         if (off < best.off) best = { off, atKm: at[k] * scale };
       }
       return { ...p, atKm: best.atKm };
+    });
+}
+
+const TOWN_OFF_KM = 15; // a road passes a town when it comes this close to its centre
+const TOWN_GAP_KM = 20; // a town this close to a city of the trip, adds nothing
+
+/**
+ * The road as a line with distances: the cities of the trip (marks) and the towns it passes in between,
+ * each { name, atKm }, the petrol pumps and other places added as stops (added), and the length in km. Null while there is no road.
+ */
+export function routeLine(path, road) {
+  if (path.length < 2 || !road?.points || road.legs?.length !== road.points.length - 1) return null;
+  const at = distances(path);
+  const drawn = at[at.length - 1];
+  const scale = road.distance && drawn ? road.distance / drawn : 1;
+  const all = pointMarks(road.points, road.legs, path, at, scale);
+  // Petrol pumps and other places added from the list (poi) are no cities: "5 km after IndianOil" helps nobody.
+  const marks = all.filter((p) => !p.poi);
+  const added = all.filter((p) => p.poi);
+  const lats = path.map((p) => p[0]);
+  const lngs = path.map((p) => p[1]);
+  const reach = 0.15; // about 15 km, to skip the towns that are nowhere near
+  const south = lats.reduce((x, y) => Math.min(x, y)) - reach;
+  const north = lats.reduce((x, y) => Math.max(x, y)) + reach;
+  const west = lngs.reduce((x, y) => Math.min(x, y)) - reach;
+  const east = lngs.reduce((x, y) => Math.max(x, y)) + reach;
+  const towns = TOWNS.filter(([, lat, lng]) => lat > south && lat < north && lng > west && lng < east)
+    .map(([name, lat, lng]) => {
+      const { offKm, index, t } = nearestOnPath({ lat, lng }, path);
+      return { name, lat, lng, offKm, atKm: (at[index] + t * (at[index + 1] - at[index])) * scale };
     })
-    .filter((p) => !p.poi);
+    .filter((x) => x.offKm <= TOWN_OFF_KM && marks.every((m) => Math.abs(m.atKm - x.atKm) >= TOWN_GAP_KM))
+    .sort((x, y) => x.atKm - y.atKm);
+  return { at, scale, marks, added, towns, km: drawn * scale };
 }
 
 /**
  * Keeps the places close to the route, in driving order, each once. For each place it adds:
  *   offKm   : straight distance from the road
- *   ref     : the city of the trip nearest to it by road
+ *   ref     : the city of the trip, or the town on the way, nearest to it by road
  *   refKm   : road distance from that city, negative before it and positive after it
  *   section : which section of the trip it is in (0 is From → the first city)
  * Returns { items, sections } with the sections named "Prayagraj → Banda".
  * The line on the map is a little shorter than the road, so distances are scaled to the length Google gives.
  */
 export function placesAlong(places, path, road) {
-  if (path.length < 2 || !road.points || road.legs?.length !== road.points.length - 1) return { items: [], sections: [] };
-  const at = distances(path);
-  const scale = road.distance && at[at.length - 1] ? road.distance / at[at.length - 1] : 1;
-  const marks = cityMarks(road.points, road.legs, path, at, scale);
+  const line = routeLine(path, road);
+  if (!line) return { items: [], sections: [] };
+  const { at, scale, marks } = line;
+  const refs = [...marks, ...line.towns];
   const seen = new Set();
   const items = places
     .filter((p) => {
@@ -93,7 +125,7 @@ export function placesAlong(places, path, road) {
     .map((p) => {
       const { offKm, index, t } = nearestOnPath(p, path);
       const atKm = (at[index] + t * (at[index + 1] - at[index])) * scale;
-      const ref = marks.reduce((a, b) => (Math.abs(atKm - b.atKm) < Math.abs(atKm - a.atKm) ? b : a));
+      const ref = refs.reduce((a, b) => (Math.abs(atKm - b.atKm) < Math.abs(atKm - a.atKm) ? b : a));
       const passed = marks.filter((m) => m.atKm <= atKm).length;
       return { ...p, offKm, atKm, ref: ref.name, refKm: atKm - ref.atKm, section: Math.min(Math.max(passed - 1, 0), marks.length - 2) };
     })

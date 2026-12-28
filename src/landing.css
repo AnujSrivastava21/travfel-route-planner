@@ -1,0 +1,211 @@
+/* ===== The front page: a rounded photo with the headline and the search bar on it, popular trips or the places of the
+   chosen city below. The same search card as beside the map, laid out as a page. Loaded last.
+   The map waits behind it until the first trip. ===== */
+.app.landing .map { visibility: hidden; }
+.app.landing .search-card.panel {
+  --edge: max(60px, calc((100% - 1560px) / 2)); --serif: Newsreader, 'Playfair Display', Georgia, serif; --sans: Figtree, Inter, system-ui, sans-serif;
+  inset: 0; z-index: 1000; display: grid; align-content: start; width: auto; max-height: none; padding: 0 0 32px;
+  grid-template-columns: var(--edge) minmax(0, 720px) minmax(0, 1fr) var(--edge); overflow: hidden auto; scrollbar-width: auto;
+  background: #f7f3f0 !important; font-family: var(--sans);
+  border-radius: 0; box-shadow: none !important;
+}
+
+/* Soft clouds behind the part below the photo */
+.app.landing .search-card::after { content: ''; grid-area: 2 / 1 / 3 / -1; background: url('./assets/trips/sky.webp') top / 100% auto no-repeat; }
+
+/* The photo and the headline. The words, the bar and the buttons all stand on its lower edge. */
+.app.landing .city-head { grid-area: 1 / 1 / 2 / -1; height: clamp(480px, 62vh, 660px); border-radius: 0; background: #14263a; }
+.app.landing .city-head img { object-position: 74% var(--y, 60%); }
+/* The road photo is dark on the side of the words by itself. The city photos get a shade there. */
+.app.landing .with-city::after { inset: 0; background: linear-gradient(90deg, rgba(var(--tint, 9, 32, 70), 0.7), rgba(var(--tint, 9, 32, 70), 0.34) 46%, transparent 70%), linear-gradient(rgba(var(--tint, 9, 32, 70), 0.42), transparent 34%); }
+[dir='rtl'] .app.landing .with-city::after { background: linear-gradient(-90deg, rgba(var(--tint, 9, 32, 70), 0.7), rgba(var(--tint, 9, 32, 70), 0.34) 46%, transparent 70%), linear-gradient(rgba(var(--tint, 9, 32, 70), 0.42), transparent 34%); }
+.app.landing .city-head:not(.with-city)::after { inset: 0; background: linear-gradient(90deg, rgba(8, 22, 38, 0.34), transparent 56%); }
+.app.landing .city-head .brand { top: 27px; inset-inline-start: var(--edge); display: flex; align-items: center; gap: 9px; padding: 4px 0; color: #fff; font: 500 20px/1 var(--serif); cursor: default; }
+.app.landing .city-title { top: auto; bottom: 213px; inset-inline: var(--edge); max-width: none; color: #fff; text-shadow: 0 1px 14px rgba(9, 27, 54, 0.4); }
+.app.landing .city-head h1 { max-width: 8.4em; margin: 0; color: #fff; font: 600 clamp(48px, 4.75vw, 72px)/0.96 var(--serif); letter-spacing: -0.018em; text-wrap: wrap; white-space: normal; }
+.marked { position: relative; display: inline-block; font-style: inherit; }
+.marked svg { position: absolute; inset-inline: -7% -28%; top: 91%; width: auto; height: 0.2em; color: #d9a02e; }
+.app.landing .city-title p { margin: 19px 0 0; font-size: 19px; line-height: 1.4; }
+
+/* A chosen city: its name, a line in italics and a tip */
+.app.landing .with-city .city-title { animation: fade-in 0.6s 0.1s ease-out backwards; }
+.app.landing .with-city h1 { max-width: none; font-size: calc(clamp(64px, 6.2vw, 100px) * var(--fit, 1)); line-height: 1; }
+.app.landing .city-title .city-line { max-width: 620px; margin-top: 8px; font: italic 500 clamp(22px, 1.9vw, 29px)/1.3 var(--serif); }
+.app.landing .city-title .city-tip { max-width: 560px; margin-top: 6px; font-size: 16px; font-weight: 500; }
+.app.landing .city-line, .app.landing .city-tip { text-shadow: 0 1px 3px rgba(6, 16, 36, 0.6), 0 2px 14px rgba(6, 16, 36, 0.5); }
+
+/* The glass menu, on the photo: language, light or dark. Recent plans has its own button, once there are any. */
+.landing-nav { position: absolute; top: 17px; inset-inline-end: 29px; z-index: 6; display: flex; align-items: center; gap: 10px; }
+.app.landing .hero-bar, .app.landing .recent-panel { position: static; height: 50px; margin: 0; padding: 0 5px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 25px; background: rgba(76, 94, 122, 0.4); color: #fff; box-shadow: none; -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
+.app.landing .hero-bar { gap: 0; }
+.app.landing .hero-bar .icon { width: 19px; height: 19px; }
+.app.landing .lang-select { height: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-size: 12px; color: #fff; font: 500 16px var(--sans); cursor: pointer; }
+.app.landing .lang-select option { color: #0b1f3a; }
+.app.landing .hero-bar button { position: relative; width: 50px; color: #fff; }
+.app.landing .hero-bar button::before { content: ''; position: absolute; top: 6px; bottom: 6px; inset-inline-start: 0; width: 1px; background: rgba(255, 255, 255, 0.3); }
+.app[data-theme].landing .hero-bar button { background: none; }
+.app.landing .hero-bar button:hover { color: #ffe2a0; }
+.landing-recent { position: relative; }
+.landing-recent:has(.peek) { width: 190px; height: 50px; }
+.app.landing .recent-panel { padding: 0; }
+.app.landing .recent-panel.peek { position: absolute; inset: 0 0 auto auto; height: auto; padding: 0 0 10px; border-color: transparent; background: #fff; color: var(--ink); box-shadow: var(--lift-2); -webkit-backdrop-filter: none; backdrop-filter: none; }
+[dir='rtl'] .app.landing .recent-panel.peek { inset: 0 auto auto 0; }
+.app.landing .recent-fold { height: 48px; padding: 0 16px; }
+.app.landing .recent-panel h3 { font: 500 15px var(--sans); }
+.app.landing .recent-count { background: var(--gold); color: #0b1f3a; }
+.app.landing .recent-arrow { rotate: 180deg; color: inherit; }
+.app.landing .peek .recent-arrow { rotate: 0deg; }
+.app.landing .recent-panel .recent-list { max-height: min(56vh, 400px); }
+
+/* The glass search bar on the photo: From, swap, To, Search */
+.app.landing .search-fields { grid-area: 1 / 2 / 2 / 3; z-index: 3; align-self: end; display: flex; align-items: center; gap: 0; box-sizing: border-box; height: 68px; margin: 0 0 128px; padding: 0 160px 0 14px; border: 1px solid rgba(255, 255, 255, 0.34); border-radius: 34px; background: rgba(120, 124, 127, 0.8); box-shadow: 0 12px 34px rgba(5, 14, 26, 0.24); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+[dir='rtl'] .app.landing .search-fields { padding: 0 14px 0 160px; }
+.app.landing .search-fields::before { display: none; }
+.app.landing .search-fields .field { position: relative; flex: 1; min-width: 0; height: 52px; }
+.app.landing .search-fields .field-label { flex: none; }
+.app.landing .search-fields .field-box { min-width: 0; margin: 0; }
+.app.landing .search-fields .field-input { width: 100%; height: 48px; font: 500 18px var(--sans); }
+.app.landing .search-fields .swap-btn { position: static; flex: none; width: 46px; height: 36px; margin: 0 9px 0 6px; border-inline: 1px solid rgba(255, 255, 255, 0.4); border-radius: 0; background: none; color: #fff; }
+.app.landing .search-fields .swap-btn:hover { rotate: 0deg; color: #ffe2a0; }
+.app.landing .search-fields .suggestions, .app.landing .search-fields .field:first-of-type .suggestions { inset: calc(100% + 14px) 0 auto; margin: 0; }
+.app.landing .search-fields .field:first-of-type .dot, .app.landing .search-fields .field ~ .field .dot { width: 23px; height: 26px; border: 0; border-radius: 0; clip-path: none; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12' fill='%235fb067'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M13 6a5.3 5.3 0 0 1 5.3 5.3C18.3 15.5 13 20.5 13 20.5s-5.3-5-5.3-9.2A5.3 5.3 0 0 1 13 6zm0 3.3a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2z'/%3E%3C/svg%3E") !important; }
+.app.landing .search-fields .field ~ .field .dot { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath fill='%23ea4b2c' fill-rule='evenodd' d='M12 1a11 11 0 0 1 11 11c0 7.5-11 15-11 15S1 19.5 1 12A11 11 0 0 1 12 1zm0 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23fff'/%3E%3C/svg%3E") !important; }
+.app.landing .search-card .search-btn { grid-area: 1 / 2 / 2 / 3; z-index: 4; align-self: end; justify-self: end; gap: 12px; width: 147px; height: 54px; margin: 0 7px 135px; border-radius: 27px; background: #021b31 !important; font: 600 17px var(--sans); box-shadow: none !important; }
+
+/* Popular cities, under the bar */
+.city-chips { grid-area: 1 / 2 / 2 / 4; z-index: 2; align-self: end; display: flex; gap: 8px; margin-bottom: 63px; }
+.city-chips button { display: flex; align-items: center; gap: 8px; flex: none; box-sizing: border-box; height: 49px; padding: 0 20px 0 7px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 25px; background: rgba(15, 27, 38, 0.8); color: #fff; font: 500 15.5px/1 var(--sans); cursor: pointer; transition: background 0.2s; }
+[dir='rtl'] .city-chips button { padding: 0 7px 0 20px; }
+.city-chips img { width: 35px; height: 35px; border-radius: 50%; object-fit: cover; }
+.city-chips button:hover { background: rgba(15, 27, 38, 0.95); }
+.city-chips button[aria-pressed='true'] { border-color: #fff; background: #fff; color: #0b1f3a; }
+
+@media (min-width: 861px) {
+  .app.landing .search-fields .field-input, .app.landing .search-fields .field-input::placeholder { color: #fff; }
+  .app.landing .search-fields .field-input:hover { background: rgba(255, 255, 255, 0.1); }
+  .app.landing .search-fields .field-input:focus { background: rgba(255, 255, 255, 0.14); }
+}
+
+/* Below the photo: popular trips, or the places of the chosen city */
+.app.landing .ideas, .app.landing .famous { grid-area: 2 / 2 / 3 / 4; display: block !important; z-index: 1; min-width: 0; margin: 0 -18px; padding: 40px 0 0; animation: fade-in 0.4s ease backwards; }
+.app.landing .ideas header { display: flex; }
+.app.landing .famous header { display: flex; align-items: center; gap: 14px; min-height: 34px; margin: 0 0 20px; padding: 0 0 0 4px; }
+.app.landing .famous h2 { margin: 0; color: #061f3e; font: 600 clamp(32px, 2.9vw, 42px)/1.15 var(--serif); letter-spacing: -0.012em; font-variant-numeric: lining-nums; }
+.app.landing .credit-link { display: flex; align-items: center; gap: 9px; height: 37px; margin-inline-start: auto; padding: 0 15px 0 13px; border: 1.5px solid #e4e3e8; border-radius: 19px; color: #24365a; font: 500 14.5px var(--sans); }
+.app.landing .famous-count { display: flex; margin-inline-start: auto; font-size: 14px; font-weight: 600; }
+.app.landing .famous-count:not(:empty) { height: 34px; padding: 0 15px; border-radius: 17px; background: #f6edd8; }
+.app.landing .famous-arrows { display: none; }
+.app.landing .famous ul { gap: 12px; padding: 0; overflow: visible; }
+.app.landing .famous li { flex: 1 1 0; min-width: 0; height: clamp(206px, 28vh, 290px); transition: flex-grow 0.45s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.app.landing .famous-row { border-radius: 20px; font-size: 15px; }
+.app.landing .famous-row > svg { width: 64px; height: 64px; }
+.app.landing .famous-text { inset: auto 12px 13px 14px; }
+.app.landing .famous-mark { top: 10px; inset-inline-end: 10px; width: 32px; height: 32px; }
+.app.landing .famous footer { padding: 10px 0 0; }
+
+/* The card under the mouse, or the first one, is open: a bigger name, a note and the button */
+@media (min-width: 861px) {
+  .app.landing .famous li:is(:hover, :focus-within), .app.landing .famous ul:not(:has(li:is(:hover, :focus-within))) li:first-child { flex-grow: 2.3; }
+  .app.landing .famous li:is(:hover, :focus-within) .famous-name, .app.landing .famous ul:not(:has(li:is(:hover, :focus-within))) li:first-child .famous-name { font: 600 26px/1.1 var(--serif); }
+  .app.landing .famous li:is(:hover, :focus-within) .famous-more, .app.landing .famous ul:not(:has(li:is(:hover, :focus-within))) li:first-child .famous-more { display: block; animation: fade-in 0.35s 0.12s ease backwards; }
+  .app.landing .famous li:is(:hover, :focus-within) .famous-mark, .app.landing .famous ul:not(:has(li:is(:hover, :focus-within))) li:first-child .famous-mark { display: none; }
+}
+.app.landing .famous-more > span { display: block; margin-top: 4px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.app.landing .famous-more b { display: inline-flex; align-items: center; gap: 8px; height: 38px; margin-top: 11px; padding: 0 16px; border-radius: 19px; background: #fff; color: #0b1f3a; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.app.landing .famous li.added .famous-more b { background: var(--gold); }
+
+/* A low window: the city buttons go, so the headline keeps its place */
+@media (max-height: 719px) and (min-width: 861px) {
+  .city-chips { display: none; }
+  .app.landing .city-head { height: 400px; }
+  .app.landing .city-title { bottom: 124px; }
+  .app.landing .search-fields { margin-bottom: 38px; }
+  .app.landing .search-card .search-btn { margin-bottom: 45px; }
+  .app.landing .with-city h1 { font-size: calc(clamp(56px, 5.6vw, 80px) * var(--fit, 1)); }
+  .app.landing .city-tip { max-width: 600px; }
+}
+@media (max-width: 1100px) and (min-width: 861px) {
+  .app.landing .search-card.panel { --edge: 44px; }
+  .app.landing .famous li { height: 200px; }
+  .app.landing .famous-row { font-size: 13px; }
+  .app.landing .famous-text { inset-inline: 11px 7px; }
+}
+
+/* A text that is still in English, in a right-to-left language */
+[dir='rtl'] :is(.famous h2, .ideas h2, .city-title h1, .city-title p, .ideas-text) { text-align: right; unicode-bidi: plaintext; }
+/* The words stand on the right there, so the man walks on the left */
+[dir='rtl'] .app.landing .city-head:not(.with-city) img { transform: scaleX(-1); }
+[dir='rtl'] .app.landing .city-head:not(.with-city)::after { transform: scaleX(-1); }
+/* Indian scripts are taller */
+html:not([lang='en']) .app.landing .city-head h1 { line-height: 1.18; }
+html:not([lang='en']) .marked svg { top: 98%; }
+html[lang='hi'] .city-title h1 .marked svg { display: none; } /* it would cross the second line */
+
+/* The fade between the front page and the map */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
+
+@media (max-width: 860px) {
+  .app.landing .search-card.panel { --edge: 18px; grid-template-columns: 18px minmax(0, 1fr) 18px; padding-bottom: 28px; }
+  .app.landing .city-head { height: clamp(340px, 56vh, 480px); }
+  .app.landing .city-head img { object-position: var(--x, 81%) 60%; }
+  .app.landing .with-city img { object-position: var(--x, 62%) 0; }
+  /* The words stand over the sky here, so the shade comes from the top, and the tip leaves room for the photo */
+  .app.landing .city-head::after, .app.landing .city-head:not(.with-city)::after, [dir='rtl'] .app.landing .with-city::after { background: linear-gradient(rgba(var(--tint, 9, 32, 70), 0.68), rgba(var(--tint, 9, 32, 70), 0.36) 42%, transparent 66%); }
+  .app.landing .city-head .brand { top: 21px; inset-inline-start: 18px; font-size: 17px; }
+  .app.landing .city-title { top: 76px; bottom: auto; inset-inline: 18px; }
+  .app.landing .city-head h1 { font-size: clamp(32px, 10.4vw, 48px); }
+  .app.landing .city-title p { margin-top: 12px; font-size: 15.5px; line-height: 1.45; }
+  .app.landing .with-city .city-title { top: 70px; }
+  .app.landing .search-card::after { content: none; }
+  .app.landing .with-city h1 { font-size: min(clamp(50px, 15.5vw, 64px), (100vw - 48px) / var(--letters, 5) / 0.56); }
+  .app.landing .city-line { margin-top: 2px; font-size: clamp(16px, 5.1vw, 21px); }
+  .app.landing .city-tip { display: none; }
+  .landing-nav { top: 13px; inset-inline-end: 12px; gap: 6px; }
+  .app.landing .hero-bar, .app.landing .recent-panel:not(.peek) { height: 42px; padding: 0 2px; }
+  .app.landing .hero-lang { padding: 0; }
+  .app.landing .hero-lang .icon { display: none; }
+  .app.landing .lang-select { max-width: 80px; height: 38px; padding-inline-start: 6px; font-size: 14px; }
+  .app.landing .hero-bar button { width: 38px; height: 38px; }
+  /* Recent plans is a clock with its number here. The open list hangs under the menu. */
+  .landing-recent { position: static; }
+  .landing-recent:has(.peek) { width: 54px; height: 42px; }
+  .app.landing .recent-panel:not(.peek) .recent-name, .app.landing .recent-panel:not(.peek) .recent-arrow { display: none; }
+  .app.landing .recent-panel:not(.peek) .recent-fold { height: 42px; padding: 0 6px 0 10px; gap: 5px; }
+  .app.landing .recent-panel.peek { position: fixed; inset: 66px 18px auto; width: auto; }
+
+  /* One white card over the lower edge of the photo: From, To, Search */
+  .app.landing .search-card::before { content: ''; grid-area: 2 / 2 / 4 / 3; z-index: 1; margin-top: -84px; border-radius: 26px; background: #fff; box-shadow: 0 1px 3px rgba(11, 31, 58, 0.12), 0 16px 40px rgba(11, 31, 58, 0.18); }
+  .app.landing .search-fields, [dir='rtl'] .app.landing .search-fields { grid-area: 2 / 2 / 3 / 3; display: block; height: auto; margin: -84px 0 0; padding: 8px 10px 0; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .app.landing .ideas, .app.landing .famous { margin: 0; }
+  .app.landing .search-fields .field { height: 50px; }
+  .app.landing .search-fields .field-input { height: 46px; }
+  .app.landing .search-fields .field-box { margin-inline-end: 58px; }
+  .app.landing .search-fields .swap-btn { position: absolute; top: 35px; inset-inline-end: 14px; width: 46px; height: 46px; margin: 0; }
+  /* Above the box, so the Search button stays free */
+  .app.landing .search-fields .suggestions, .app.landing .search-fields .field:first-of-type .suggestions { inset: auto 0 calc(100% + 2px); }
+  .app.landing .search-card .search-btn { grid-area: 3 / 2 / 4 / 3; z-index: 2; justify-self: stretch; width: auto; height: 52px; margin: 8px; }
+  .city-chips { grid-area: 4 / 1 / 5 / -1; min-height: 40px; margin: 18px 0 0; padding: 0 18px; overflow-x: auto; scrollbar-width: none; }
+  .city-chips::-webkit-scrollbar { display: none; }
+  .city-chips button { border-color: transparent; background: var(--mist); color: var(--ink); }
+  .city-chips button:hover { background: var(--mist); }
+  .city-chips button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+
+  .app.landing .ideas { grid-area: 5 / 2 / 6 / 3; }
+  .app.landing .famous h2 { font-size: 25px; }
+  /* The places come first here, and the row runs to the edges of the screen */
+  .app.landing .famous { grid-area: 4 / 1 / 5 / -1; padding-top: 18px; }
+  .app.landing:has(.famous) .city-chips { grid-row: 5 / 6; }
+  .app.landing .famous header { padding: 0 18px; }
+  .famous-count span { display: none; } /* only the tick and the number */
+  .app.landing .famous-count:not(:empty) { height: 30px; padding: 0 12px; border-radius: 15px; font-size: 13px; white-space: nowrap; }
+  .app.landing .famous ul { padding: 4px 18px 8px; overflow-x: auto; }
+  .app.landing .famous li { flex: 0 0 min(200px, 56vw); height: 222px; transition: none; }
+  .app.landing .famous li .famous-name { font: 600 21px/1.15 var(--serif); }
+  .app.landing .famous .famous-more { display: block; }
+  .app.landing .famous footer { padding: 2px 18px 0; }
+}
+@media (max-width: 359px) {
+  .app.landing .city-head .brand { font-size: 15px; }
+  .app.landing .lang-select { max-width: 58px; }
+  .app.landing .hero-bar button { width: 30px; }
+}
