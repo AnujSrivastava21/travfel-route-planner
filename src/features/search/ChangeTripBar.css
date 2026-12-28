@@ -1,0 +1,10 @@
+/* Phones only: the bar over the map with "From → To". It opens the search card again. */
+.trip-change { display: none; }
+
+@media (max-width: 860px) {
+  .trip-change { position: absolute; inset: 14px 14px auto; z-index: 1000; display: flex; align-items: center; gap: 11px; height: 60px; padding: 0 8px 0 22px; border: 0; border-radius: 30px; background: var(--paper); color: var(--ink); font: 700 18px var(--font-title); box-shadow: var(--lift-1); cursor: pointer; }
+  .trip-change span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .trip-change svg { flex: none; }
+  .trip-change i { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-inline-start: auto; border-radius: 50%; background: var(--mist); }
+  [dir='rtl'] .trip-arrow { scale: -1 1; }
+}

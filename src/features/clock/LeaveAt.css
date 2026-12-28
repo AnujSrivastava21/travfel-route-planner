@@ -1,0 +1,8 @@
+/* The day and the time you leave. */
+.leave-at { display: inline-flex; gap: 4px; }
+.pick.leave-day { position: relative; padding-right: 7px; background-image: none; }
+.leave-day input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+
+@media (max-width: 860px) {
+  .pick.leave-day { padding-right: 12px; }
+}

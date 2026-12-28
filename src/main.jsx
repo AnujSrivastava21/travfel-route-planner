@@ -1,15 +1,10 @@
-import './tailwind.css';
+import '@/styles/index.css'; // first, so the style of a card can change it
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import 'leaflet/dist/leaflet.css';
-import './index.css';
-import App from './App.jsx';
-import ErrorBoundary from './components/ErrorBoundary.jsx';
-import { LangProvider } from './i18n/I18n.jsx';
-import AutoTranslate from './i18n/AutoTranslate.jsx';
-import './redesign.css';
-import './mobile.css';
-import './dark.css';
+import App from '@/app/App.jsx';
+import ErrorBoundary from '@/shared/components/ErrorBoundary.jsx';
+import { LangProvider } from '@/i18n/I18n.jsx';
+import AutoTranslate from '@/i18n/AutoTranslate.jsx';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

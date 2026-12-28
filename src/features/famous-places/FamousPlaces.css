@@ -1,0 +1,37 @@
+/* Phones only: the famous places of the destination, as a slider of photo cards under the search fields. */
+.famous { display: none; }
+
+@media (max-width: 860px) {
+  .famous { display: block; padding: 18px 0 0; }
+  .famous header { display: flex; align-items: center; gap: 8px; padding: 6px 16px 12px 20px; }
+  .famous h2 { margin: 0; font: 700 20px/1.2 var(--font-title); font-variant-numeric: lining-nums; }
+  .famous-count, .famous-more { display: none; }
+
+  .famous-arrows { display: flex; flex: none; gap: 7px; margin-inline-start: auto; }
+  .famous-arrows button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--button); color: var(--button-text); cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .famous-arrows button:disabled { background: var(--mist); color: var(--button-off); cursor: default; }
+  .famous-arrows button:first-child .icon, [dir='rtl'] .famous-arrows .icon { rotate: 180deg; }
+  [dir='rtl'] .famous-arrows button:first-child .icon { rotate: 0deg; }
+
+  .famous ul { display: flex; gap: 10px; margin: 0; padding: 4px 20px 6px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 20px; scrollbar-width: none; list-style: none; }
+  .famous ul::-webkit-scrollbar { display: none; }
+  .famous li { position: relative; flex: 0 0 128px; height: 164px; scroll-snap-align: start; }
+
+  /* A card: the photo (or a drawing), a shade below, and the name on it */
+  .famous-row { position: relative; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; border-radius: 16px; background: linear-gradient(160deg, #35608f, #12305a); color: #fff; font: 600 14px/1.25 var(--font-text); text-align: start; cursor: pointer; }
+  .famous-row > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at); transition: scale 0.5s ease; }
+  .famous-row:hover > img { scale: 1.05; }
+  .famous-row > svg { position: absolute; top: 17%; left: 50%; width: 46px; height: 46px; translate: -50% 0; opacity: 0.92; }
+  .famous-row::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 38%, rgba(8, 22, 44, 0.86)); }
+  .famous-text { position: absolute; inset: auto 6px 9px 9px; z-index: 1; }
+  .famous-name { display: block; overflow-wrap: break-word; hyphens: manual; text-shadow: 0 1px 6px rgba(8, 22, 44, 0.55); }
+
+  /* The round mark: +, a turning ring while it is looked up, or a tick when it is added */
+  .famous-mark { position: absolute; top: 7px; inset-inline-end: 7px; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid transparent; border-radius: 50%; background: rgba(255, 255, 255, 0.94); color: var(--navy); }
+  .famous-row[aria-busy='true'] .famous-mark { border-color: rgba(11, 31, 58, 0.2); border-top-color: var(--navy); animation: spin 0.7s linear infinite; }
+  .famous-row[aria-busy='true'] .famous-mark svg { visibility: hidden; }
+  .famous-row[aria-pressed='true'] .famous-mark { background: var(--gold); animation: pop 0.4s var(--spring); }
+  .famous li.added .famous-row { outline: 2.5px solid var(--gold); outline-offset: 1.5px; }
+
+  .famous footer { display: flex; justify-content: flex-end; padding: 4px 20px 0; }
+}

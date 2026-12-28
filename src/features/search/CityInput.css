@@ -1,0 +1,31 @@
+/* One box to type a city, with the list of cities that match. */
+.field { display: flex; align-items: center; height: 38px; }
+.field-label { display: flex; align-items: center; justify-content: center; gap: 8px; width: 30px; font-size: 0; } /* only the pin is shown */
+.field .dot { width: 18px; height: 22px; background: var(--from); clip-path: path(evenodd, 'M9 0a9 9 0 0 1 9 9c0 6-9 13-9 13S0 15 0 9a9 9 0 0 1 9-9zM9 5.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z'); }
+.field .dot.end { background: var(--to); }
+.field-box { flex: 1; margin-inline-end: 50px; }
+
+.field-input { width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 12px; outline: none; background: none; color: var(--ink); font-size: 15.5px; font-weight: 600; text-overflow: ellipsis; transition: box-shadow 0.25s, background 0.25s; }
+.field-input::placeholder { color: var(--soft); font-weight: 500; opacity: 1; }
+.field-input:hover { background: var(--mist); }
+.field-input:focus { background: var(--mist); box-shadow: 0 0 0 2px var(--gold); }
+
+/* The list stands beside the card, so the Search button stays free */
+.suggestions { position: absolute; top: 0; left: calc(100% + 20px); z-index: 5; width: 270px; max-height: 230px; margin: 6px 0 0; padding: 8px; overflow: auto; border-radius: 20px; background: var(--raised); box-shadow: var(--lift-2); list-style: none; animation: pop-down 0.25s ease-out both; }
+.suggestions.up { margin: 0 0 6px; }
+.suggestions li { padding: 8px 12px; border-radius: 13px; font-size: 15px; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+.suggestions small { display: block; margin-top: 1px; color: var(--soft); font-size: 12px; font-weight: 400; } /* the state */
+.suggestions li.suggestions-note { background: none; color: var(--soft); font-size: 13px; cursor: default; }
+.suggestions li:hover { background: var(--raised-hover); }
+.suggestions li.active { background: var(--raised-soft); }
+@keyframes pop-down { from { opacity: 0; transform: translateY(-6px); } }
+
+/* On phones it opens over the card */
+@media (max-width: 860px) {
+  .field { height: 46px; }
+  .field-box { margin-inline-end: 60px; }
+  .field-input { height: 40px; font-size: 18px; }
+  .suggestions { inset: calc(100% - 46px) 0 auto; width: auto; max-height: 190px; }
+  .suggestions.up { inset: auto 0 52px; }
+  .field:first-of-type .suggestions.up { bottom: 98px; }
+}

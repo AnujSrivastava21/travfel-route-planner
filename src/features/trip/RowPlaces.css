@@ -1,0 +1,10 @@
+/* Under an open city: its added places, and places to add. */
+.stops-order .stops-dropdown { flex-direction: column; }
+.stops-dropdown .stops-pick { width: 100%; }
+.stops-dropdown .stops-local { width: 100%; padding: 2px 0 2px 30px; font-size: 13px; }
+
+/* One added place with its distance from the city */
+.stops-local { display: flex; align-items: center; gap: 8px; color: var(--soft-strong); }
+.stops-local-km { margin-left: auto; color: var(--soft); font-size: 12px; }
+.stops-dropdown .stops-local > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stops-dropdown .stops-local-km { margin-left: 0; white-space: nowrap; }

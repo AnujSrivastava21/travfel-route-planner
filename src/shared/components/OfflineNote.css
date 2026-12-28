@@ -1,0 +1,6 @@
+/* Shown while there is no internet connection. */
+.offline-note { position: fixed; top: 30px; left: 50%; z-index: 1100; padding: 7px 16px; border-radius: 999px; background: var(--note); color: #fff; font-size: 12px; white-space: nowrap; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); transform: translateX(-50%); }
+
+@media (max-width: 860px) {
+  .offline-note { top: 84px; width: max-content; max-width: calc(100vw - 32px); text-align: center; white-space: normal; }
+}

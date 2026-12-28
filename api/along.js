@@ -1,10 +1,5 @@
 /** Vercel function: GET /api/along?kind=petrol|food|hotels|ev&line=<encoded polyline> */
-import { handleAlong } from '../lib/handlers.mjs';
-import { sendResult } from '../lib/send.mjs';
-import { rateLimit, clientIp, rateLimitedResult } from '../lib/rateLimit.mjs';
+import { alongController } from '../server/controllers/along.controller.js';
+import { toVercel } from '../server/http/vercel.js';
 
-export default async function handler(req, res) {
-  const limit = rateLimit(clientIp(req));
-  if (!limit.ok) return sendResult(res, rateLimitedResult(limit.retryAfter));
-  sendResult(res, await handleAlong(new URL(req.url, 'http://localhost').searchParams));
-}
+export default toVercel(alongController);

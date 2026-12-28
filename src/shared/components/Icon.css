@@ -1,0 +1,2 @@
+/* Icons sit on the line of the text beside them. */
+.icon { display: inline-block; flex: none; vertical-align: -0.16em; }

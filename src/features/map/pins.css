@@ -1,0 +1,34 @@
+/* Everything that stands on the map: pins, stops, and the label with km and time. They are made in mapIcons.js.
+   Movements use the `scale` property, not `transform`, because Leaflet places the markers with `transform`. */
+
+/* From and To: a drop with a white dot, and the name below */
+.pin { position: relative; width: 26px; height: 26px; border: 3px solid #fff; border-radius: 50% 50% 50% 0; box-shadow: -3px 3px 7px rgba(11, 31, 58, 0.35); transform: rotate(-45deg); }
+.pin::before { content: ''; position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); }
+.pin-bounce { animation: drop 0.7s cubic-bezier(0.3, 1.5, 0.6, 1) both; }
+@keyframes drop {
+  0% { transform: translateY(-60px) rotate(-45deg); opacity: 0; }
+  70% { transform: translateY(6px) rotate(-45deg); opacity: 1; }
+  100% { transform: rotate(-45deg); opacity: 1; }
+}
+.pin-label { position: absolute; top: 32px; left: 13px; translate: -50% 0; padding: 5px 12px; border-radius: 14px; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: var(--lift-1); }
+
+/* A stop: its number and name */
+.sight-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: #0b1f3a; color: #fff; font: 600 11px var(--font-text); white-space: nowrap; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); }
+.sight-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+
+/* The km and time on the route */
+.route-badge { display: flex; align-items: center; gap: 7px; width: max-content; padding: 9px 16px 9px 12px; border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: var(--lift-1); transform: translate(-50%, -50%); animation: badge-pop 0.4s cubic-bezier(0.3, 1.4, 0.6, 1) both; }
+.route-badge .icon { color: var(--gold-icon); }
+@keyframes badge-pop { from { scale: 0.2; opacity: 0; } }
+
+/* The point that travels ahead of the line while a new route is drawn */
+.route-head { fill: #0b1f3a; stroke: #ffffff; stroke-width: 3; }
+
+/* A petrol pump, restaurant, hotel or charger, and the label of the chosen one */
+.near-pin { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid #fff; border-radius: 50%; background: var(--c); color: #fff; line-height: 1; box-shadow: 0 3px 8px rgba(11, 31, 58, 0.35); transition: scale 0.35s var(--spring), box-shadow 0.2s; }
+.near-on .near-pin { scale: 1.45; box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 28%, transparent), 0 4px 10px rgba(11, 31, 58, 0.4); }
+.leaflet-popup:has(.near-popup) .leaflet-popup-content-wrapper { border-radius: 14px; background: var(--note); color: #fff; box-shadow: 0 8px 18px rgba(11, 31, 58, 0.3); }
+.leaflet-popup:has(.near-popup) .leaflet-popup-tip { background: var(--note); box-shadow: none; }
+.leaflet-popup:has(.near-popup) .leaflet-popup-content { width: max-content !important; max-width: 220px; margin: 9px 14px; line-height: 1.35; } /* !important: Leaflet writes a width into the element */
+.near-popup strong { display: block; font-size: 13px; }
+.near-popup span { color: #c9d6e6; font-size: 12px; }

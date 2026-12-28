@@ -1,0 +1,11 @@
+/* The movements that more than one card uses. */
+@keyframes pop { from { scale: 0.3; opacity: 0; } }
+@keyframes rise-in { from { translate: 0 18px; opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes breathe { 50% { opacity: 0.45; } }
+@keyframes spin { to { rotate: 360deg; } }
+
+/* For people who asked their computer or phone for less movement */
+@media (prefers-reduced-motion: reduce) {
+  .app *, .app *::before, .app *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

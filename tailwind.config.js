@@ -7,16 +7,12 @@ export default {
   corePlugins: { preflight: false },
   theme: {
     extend: {
-      colors: {
-        navy: { DEFAULT: '#0b1f3a', 2: '#1e3a5f' },
-        gold: { DEFAULT: '#c9a24a', deep: '#9a7524', soft: '#e9d6a4' },
-        paper: '#faf9f6',
-      },
+      // The colours come from src/styles/themes, so they follow light and dark.
+      colors: { ink: 'var(--ink)', soft: 'var(--soft)', paper: 'var(--paper)', mist: 'var(--mist)', gold: 'var(--gold)', navy: 'var(--navy)' },
       fontFamily: {
         serif: ['"Playfair Display"', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
-      backdropBlur: { glass: '18px' },
     },
   },
   plugins: [],

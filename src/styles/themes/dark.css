@@ -1,0 +1,96 @@
+/* The DARK theme: navy cards on a dark map, light words, gold for the main buttons.
+   The same names as in light.css. A name that is missing here keeps its light value. */
+.app[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Cards and boxes */
+  --page: #101a29;
+  --paper: #14233a;
+  --raised: #1a2c46;
+  --raised-soft: #2b4160;
+  --raised-hover: #2b4160;
+  --mist: #243750;
+  --box: #243750;
+  --window: #14233a;
+  --note: #2b4160;
+  --highlight: #33331f;
+  --highlight-strong: #474121;
+  --wait: #2b3f5a;
+
+  /* Words */
+  --ink: #edf2f9;
+  --soft: #a9b8cb;
+  --soft-strong: #a9b8cb;
+  --faint: #8595ab;
+
+  /* Lines */
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.1);
+  --faint-line: #64768f;
+  --handle: #56698a;
+  --photo-ring: #33331f;
+
+  /* Main buttons: gold with navy words */
+  --button: #c9a24a;
+  --button-hover: #d9b661;
+  --button-text: #0b1f3a;
+  --button-shadow: none;
+  --spark: #0b1f3a;
+
+  /* Gold */
+  --gold-text: #e6c67a;
+  --gold-icon: #e0bb66;
+
+  /* The road that is driven in the dark */
+  --night: #8b9cf0;
+  --night-text: #0b1f3a;
+  --night-box: #232f59;
+
+  /* From and To */
+  --from: #35ab6c;
+  --to: #e5503f;
+
+  /* Messages */
+  --warn: #f5b26b;
+  --warn-box: #35290f;
+  --warn-line: #7a5a24;
+  --warn-text: #f5d79b;
+  --warn-strong: #6b4a13;
+  --danger: #ff8f8f;
+
+  /* Kinds of places */
+  --petrol: #ba540d;
+  --food: #b63a69;
+  --hotels: #2e70be;
+  --ev: #7d54c8;
+  --kind-ring: 50%;
+
+  /* The photo at the top of the search card: a night shade */
+  --photo-wait: #1a2c46;
+  --photo-text: #d5deea;
+  --photo-shade: rgba(10, 21, 38, 0.86);
+  --photo-shade-mid: rgba(10, 21, 38, 0.62);
+  --photo-shade-end: rgba(10, 21, 38, 0.18);
+  --photo-fade: 50%;
+  --pill: rgba(13, 26, 45, 0.7);
+  --pill-line: rgba(255, 255, 255, 0.25);
+
+  /* The map */
+  --map: #1c232d;
+  --map-filter: grayscale(1) invert(0.92) brightness(0.92) contrast(0.92);
+  --map-credit: rgba(20, 35, 58, 0.85);
+  --map-credit-text: #a9b8cb;
+  --map-credit-link: #9cc3f5;
+
+  /* Shadows */
+  --lift-1: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.45);
+  --lift-2: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 14px 40px rgba(0, 0, 0, 0.55);
+
+  /* Behind an open window */
+  --shade: rgba(4, 9, 17, 0.7);
+  --shade-soft: rgba(4, 9, 17, 0.6);
+
+  /* The small gold arrow of a list */
+  --arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e6c67a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 5l4-4 4 4' fill='none' stroke='%23e6c67a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}

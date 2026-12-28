@@ -1,0 +1,29 @@
+/* The photo at the top of the search card, with the app name and the headline. */
+.city-head { --side: 90deg; position: relative; height: 206px; overflow: hidden; border-radius: inherit; border-end-start-radius: 0; border-end-end-radius: 0; background: var(--photo-wait); }
+[dir='rtl'] .city-head { --side: -90deg; }
+
+.city-pic { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; animation: city-in 0.9s ease both; }
+@keyframes city-in { from { opacity: 0; scale: 1.04; } }
+
+/* A soft shade behind the words, and a fade into the card */
+.city-head::after {
+  --words: linear-gradient(var(--side), var(--photo-shade), var(--photo-shade-mid) 46%, var(--photo-shade-end) 80%);
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(transparent var(--photo-fade), var(--paper)), var(--words);
+}
+/* The city photos have their subject at the bottom, so they end where the From box begins */
+.plain-photo .city-pic { height: 164px; object-position: 50% 100%; }
+.plain-photo::after { background: linear-gradient(transparent calc(var(--photo-fade) - 4%), var(--paper) 79%), var(--words); }
+
+.brand { position: absolute; top: 14px; inset-inline-start: 14px; z-index: 1; display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 9px; border: 1px solid var(--pill-line); border-radius: 14px; background: var(--pill); color: var(--ink); font: 500 12.5px var(--font-text); --spark: #f0a818; cursor: pointer; }
+
+.city-title { position: absolute; top: 52px; inset-inline-start: 18px; z-index: 1; max-width: calc(100% - 40px); }
+.city-title h1 { max-width: 7.6em; margin: 0; margin-inline-start: -2px; color: var(--ink); font: 700 25px/1.12 var(--font-title); letter-spacing: -0.01em; text-wrap: balance; }
+.city-title p { margin: 7px 0 0; color: var(--photo-text); font-size: 12.5px; }
+.city-title .strokes { width: 50px; height: 9px; color: #eba91c; }
+
+@media (max-width: 860px) {
+  .city-head { height: 232px; }
+  .city-pic, .plain-photo .city-pic { height: 100%; object-position: 50% 100%; }
+  .city-head::after, .plain-photo::after { background: var(--words); }
+}

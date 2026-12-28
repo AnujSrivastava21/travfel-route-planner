@@ -1,0 +1,20 @@
+/* The map: its grey look, the zoom buttons and the credit line. The pins are in pins.css. */
+.map { position: absolute; inset: 0; }
+.map.leaflet-container { background: var(--map); }
+.muted-tiles { filter: var(--map-filter); }
+
+.night-road { stroke: var(--night); } /* the part that is driven in the dark */
+
+.map .leaflet-control-zoom { margin: 0 24px 70px; overflow: hidden; border: 0; border-radius: 22px; box-shadow: var(--lift-1); } /* over the Recent plans button */
+.map .leaflet-control-zoom a { width: 42px; height: 42px; border: 0; background: var(--paper); color: var(--ink); font: 600 20px/42px var(--font-text); }
+.map .leaflet-control-zoom a:hover { background: var(--mist); }
+.map .leaflet-control-scale { display: none; }
+.map .leaflet-control-attribution { padding: 1px 7px; border-radius: 8px 0 0; background: var(--map-credit); color: var(--map-credit-text); }
+.map .leaflet-control-attribution a { color: var(--map-credit-link); }
+
+/* On phones the credit line stays above the trip panel */
+@media (max-width: 860px) {
+  .app:has(.sheet-small):not(.changing-trip) .leaflet-bottom { bottom: 250px; }
+  .app:has(.sheet-half):not(.changing-trip) .leaflet-bottom { bottom: min(56vh, 480px); }
+  .app:has(.sheet-full):not(.changing-trip) .leaflet-bottom { bottom: calc(100% - 96px); }
+}

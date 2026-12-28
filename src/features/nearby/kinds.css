@@ -1,0 +1,5 @@
+/* --c: the colour of petrol, food, hotels or charging. The colours themselves are in styles/themes. */
+.kind-petrol { --c: var(--petrol); }
+.kind-food { --c: var(--food); }
+.kind-hotels { --c: var(--hotels); }
+.kind-ev { --c: var(--ev); }

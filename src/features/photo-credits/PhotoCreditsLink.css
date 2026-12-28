@@ -1,0 +1,7 @@
+/* The small link to the names of the photographers. */
+.credit-link { flex: none; padding: 4px 0; border: 0; background: none; color: var(--soft); font: 500 12px var(--font-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.credit-link:hover { color: var(--ink); }
+
+/* Under the map. On phones the link stands under the famous places instead. */
+.map-credits { position: fixed; bottom: 1px; left: 34px; z-index: 500; font-size: 11px; }
+@media (max-width: 860px) { .map-credits { display: none; } }

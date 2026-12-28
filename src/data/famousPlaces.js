@@ -91,6 +91,6 @@ export function famousIn(name) {
 /** "agra" → "Agra": a city name is often typed in small letters. */
 export const cityTitle = (name) => (name === name.toLowerCase() ? name.replace(/(^|\s)\S/g, (c) => c.toUpperCase()) : name);
 
-/** Something to know before you go: a text of i18n/strings.js. Opening days change, so check them now and then (checked December 2026). */
+/** Something to know before you go: a text of i18n/locales. Opening days change, so check them now and then (checked December 2026). */
 const NOTES = { 'Taj Mahal': 'closedFriday', 'Lotus Temple': 'closedMonday', 'Elephanta Caves': 'closedMonday', 'Fatehpur Sikri': 'outsideCity' };
 export const placeNote = (name) => (Object.hasOwn(NOTES, name) ? NOTES[name] : null);

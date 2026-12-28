@@ -1,0 +1,17 @@
+/* The big kilometres and the time. */
+.stops-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; padding: 16px 18px 4px; }
+.stops-route { display: flex; align-items: baseline; gap: 10px; margin: 0; color: var(--soft); font: 600 14.5px/1 var(--font-text); white-space: nowrap; transition: opacity 0.2s; }
+.stops-route strong { color: var(--ink); font: 700 38px/1 var(--font-title); font-variant-numeric: lining-nums; }
+.stops-route.old { opacity: 0.45; } /* the old figures, until the new ones come */
+.stops-route.plain { display: block; font: 500 14px/1.45 var(--font-text); white-space: normal; } /* no road was found */
+
+/* Grey shapes while the first road is looked up */
+.stops-wait { display: flex; align-items: flex-end; gap: 14px; margin: 0; }
+.stops-wait i { width: 150px; height: 36px; border-radius: 12px; background: var(--wait); animation: breathe 1.4s ease-in-out infinite; }
+.stops-wait i + i { width: 86px; height: 20px; }
+
+@media (max-width: 860px) {
+  .stops-head { padding: 6px 24px 0; touch-action: none; cursor: grab; } /* the panel can be pulled here too */
+  .stops-route { display: block; font-size: 16px; }
+  .stops-route strong { margin-inline-end: 10px; font-size: 40px; }
+}

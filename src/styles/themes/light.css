@@ -1,0 +1,104 @@
+/* The LIGHT theme. Change a colour here and it changes everywhere in the app.
+   dark.css has the same names with the dark values.
+   The plan (Itinerary) is a picture to send or print, so it is always light. */
+:root,
+.stops-itinerary {
+  color-scheme: light;
+
+  /* Cards and boxes */
+  --page: #ffffff; /* behind everything */
+  --paper: #ffffff; /* cards */
+  --raised: #ffffff; /* a card on a card: From and To, and the list of cities */
+  --raised-soft: #eaf1ef; /* the swap button and the chosen city in the list */
+  --raised-hover: rgba(201, 162, 74, 0.14);
+  --mist: #eaf1ef; /* round buttons and boxes on a card */
+  --box: #ffffff; /* white boxes and second buttons */
+  --window: linear-gradient(160deg, rgba(255, 255, 255, 0.97), rgba(243, 244, 247, 0.96)); /* around the plan */
+  --note: #0b1f3a; /* short messages and map labels, with white words */
+  --highlight: #f8f2e3; /* the places to visit, the best route */
+  --highlight-strong: #f3e9d2;
+  --wait: #e3e9ec; /* grey shapes while loading */
+
+  /* Words */
+  --ink: #0b1f3a;
+  --soft: #56667b; /* small words */
+  --soft-strong: #475569; /* longer texts */
+  --faint: #98a3b0; /* places that are only passed */
+
+  /* Lines */
+  --line: rgba(11, 31, 58, 0.09);
+  --line-strong: rgba(15, 23, 42, 0.16);
+  --faint-line: #b4bdc8;
+  --handle: #aebcc7; /* the grip of the phone panel */
+  --photo-ring: #ffffff; /* around the small round photos */
+
+  /* Main buttons */
+  --button: #0b1f3a;
+  --button-hover: #16335c;
+  --button-text: #ffffff;
+  --button-shadow: 0 10px 22px rgba(11, 31, 58, 0.28);
+  --button-off: #8b99a8; /* the arrow of a button that cannot be used now */
+  --spark: #f0a818; /* the star on the Search button */
+
+  /* Gold */
+  --gold: #c9a24a;
+  --gold-text: #7c5a14;
+  --gold-icon: #a57f2c;
+  --navy: #0b1f3a; /* words on gold */
+
+  /* The road that is driven in the dark */
+  --night: #2c3f8f;
+  --night-text: #ffffff;
+  --night-box: #e9edf9;
+
+  /* From and To */
+  --from: #0c8048;
+  --to: #cf3327;
+
+  /* Messages */
+  --warn: #b45309;
+  --warn-box: #fff7e8;
+  --warn-line: #f0c98a;
+  --warn-text: #7c3f06;
+  --warn-strong: #f6d9a8;
+  --danger: #dc2626;
+
+  /* One colour per kind of place, the same in the buttons, the trip line and on the map */
+  --petrol: #c2570c;
+  --food: #a62f5b;
+  --hotels: #1f5fa8;
+  --ev: #6a3fb5;
+  --kind-ring: 30%; /* how strong the ring around a chosen label is */
+
+  /* The photo at the top of the search card */
+  --photo-wait: #7f9cc0;
+  --photo-text: #2f4259;
+  --photo-shade: rgba(255, 240, 222, 0.9); /* behind the words, from strong to nothing */
+  --photo-shade-mid: rgba(255, 240, 222, 0.62);
+  --photo-shade-end: rgba(255, 240, 222, 0);
+  --photo-fade: 62%; /* where the photo begins to fade into the card */
+  --pill: rgba(255, 248, 238, 0.66); /* the app name */
+  --pill-line: rgba(255, 255, 255, 0.85);
+
+  /* The map */
+  --map: #dddddd;
+  --map-filter: grayscale(1) contrast(1.05) brightness(1.04);
+  --map-credit: rgba(255, 255, 255, 0.8);
+  --map-credit-text: #333333;
+  --map-credit-link: #0078a8;
+
+  /* Shadows, from low to high */
+  --lift-0: 0 2px 10px rgba(11, 31, 58, 0.14);
+  --lift-1: 0 1px 2px rgba(11, 31, 58, 0.1), 0 8px 24px rgba(11, 31, 58, 0.14);
+  --lift-2: 0 1px 2px rgba(11, 31, 58, 0.1), 0 10px 22px rgba(11, 31, 58, 0.1), 0 34px 64px rgba(11, 31, 58, 0.2);
+  --lift-sheet: 0 -10px 34px rgba(11, 31, 58, 0.22); /* the phone panel */
+  --lift-window: 0 30px 80px rgba(15, 23, 42, 0.35);
+
+  /* Behind an open window */
+  --shade: rgba(15, 23, 42, 0.5);
+  --shade-soft: rgba(15, 23, 42, 0.35);
+
+  /* The small gold arrow of a list */
+  --arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239a7524' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 5l4-4 4 4' fill='none' stroke='%239a7524' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}

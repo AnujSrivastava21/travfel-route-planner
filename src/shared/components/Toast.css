@@ -1,0 +1,11 @@
+/* The short message at the bottom, with Undo. */
+.toast { position: absolute; bottom: 40px; left: 50%; z-index: 1100; display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 18px; background: var(--note); color: #fff; font-size: 13px; font-weight: 600; box-shadow: var(--lift-2); transform: translateX(-50%); animation: toast-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.app:has(.strip) .toast { bottom: 166px; } /* above the trip line */
+.toast button { padding: 5px 12px; border: 0; border-radius: 999px; background: linear-gradient(90deg, #8b5cf6, #ec4899); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+.toast-tick { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: var(--navy); animation: pop 0.5s 0.15s var(--spring) backwards; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 16px); } }
+
+/* On phones it comes at the top, away from the trip panel */
+@media (max-width: 860px) {
+  .toast, .app:has(.strip) .toast { top: 88px; bottom: auto; width: max-content; max-width: calc(100vw - 32px); }
+}

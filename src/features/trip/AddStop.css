@@ -1,0 +1,20 @@
+/* The box to add a stop, and the results of the search. */
+.stops-form { display: flex; margin: 4px 18px 0; }
+.stops-form input { flex: 1; min-width: 0; height: 42px; padding: 0 18px; border: 0; border-radius: 21px; background: var(--mist); color: var(--ink); font-size: 14px; }
+.stops-form input::placeholder { color: var(--soft); opacity: 1; }
+.stops-form input:focus { outline: 2px solid var(--gold); }
+
+/* The hint is for screen readers. On screen it only says that a search is running: a line that comes and goes with
+   the focus would move the results away from under the mouse. */
+.stops-hint { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); font-size: 11px; }
+.stops-hint.busy { position: static; width: auto; height: auto; margin: 8px 26px 0; clip-path: none; color: var(--soft); }
+
+.stops-group { margin: 10px 20px 0; }
+.stops-group ul { margin: 0; padding: 0; list-style: none; }
+.stops-query { margin-bottom: 4px; font-size: 12px; font-weight: 600; text-transform: capitalize; }
+
+@media (max-width: 860px) {
+  .stops-form { margin: 10px 24px 0; }
+  .stops-form input { height: 46px; border-radius: 23px; }
+  .stops-group { margin-inline: 26px; }
+}

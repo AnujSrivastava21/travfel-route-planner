@@ -1,0 +1,15 @@
+/* Top right: language, light or dark, tour. */
+.hero-bar { position: absolute; top: 24px; right: 24px; z-index: 1050; display: flex; align-items: center; gap: 2px; height: 50px; padding: 5px; border-radius: 25px; background: var(--paper); box-shadow: var(--lift-1); }
+.hero-bar button { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); font: 700 18px var(--font-title); cursor: pointer; transition: background 0.2s; }
+.hero-bar button:hover { background: var(--mist); }
+
+.hero-lang { display: flex; align-items: center; padding-inline-start: 12px; }
+.lang-select { appearance: none; height: 40px; max-width: 124px; padding: 0 24px 0 8px; border: 0; border-radius: 999px; background: var(--arrow-down) no-repeat right 11px center; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
+.lang-select:focus { outline: none; }
+.lang-select:focus-visible { outline: 3px solid var(--gold); }
+.lang-select option { background: var(--paper); color: var(--ink); }
+
+@media (max-width: 860px) {
+  .hero-bar { top: 14px; right: 14px; height: 46px; padding: 3px; background: color-mix(in srgb, var(--paper) 90%, transparent); }
+  .lang-select { max-width: 92px; }
+}

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useI18n } from './I18n.jsx';
-import { LANGUAGES } from './strings.js';
-import { translateTexts } from '../services/translateApi.js';
+import { LANGUAGES } from './languages.js';
+import { translateTexts } from '@/services/translate.service.js';
 
 /**
  * Live translation for languages without a built-in text table (for example Chinese).

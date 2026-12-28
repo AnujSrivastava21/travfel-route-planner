@@ -1,0 +1,18 @@
+/* The trip card, and the small things that several of its parts use. */
+.stops-panel { color: var(--ink); font-size: 13px; }
+
+/* The cross that removes a place */
+.stops-x { display: grid; place-items: center; width: 28px; height: 28px; margin-left: auto; padding: 0; border: 0; background: none; color: inherit; opacity: 0.75; cursor: pointer; }
+
+/* A place that can be added, as a gold link */
+.stops-pick { min-height: 30px; padding: 2px 0; border: 0; background: none; color: var(--gold-text); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.stops-pick:hover { text-decoration: underline; }
+.stops-pick.on { color: var(--ink); }
+
+.stops-error { color: var(--warn); font-size: 12px; }
+.stops-panel > .stops-error { margin: 10px 20px 0; }
+.stops-empty { font-size: 12px; opacity: 0.6; }
+
+@media (max-width: 860px) {
+  .stops-panel > .stops-error { margin-inline: 26px; }
+}

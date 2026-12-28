@@ -1,0 +1,62 @@
+/* The trip line: the road from left to right with its towns, and labels for the pumps, food, hotels and chargers.
+   On wide screens it is a small card at the bottom of the map. On smaller screens it is a part of the trip panel. */
+.strip { position: relative; padding: 14px 46px 10px 42px; }
+.strip-line { position: relative; height: 98px; }
+.strip-line::before { content: ''; position: absolute; inset-inline: 0; top: 41px; height: 5px; border-radius: 3px; background: var(--gold); transform-origin: 0 50%; animation: strip-draw 0.9s ease-out both; }
+/* The part that is driven in the dark */
+.strip-night { position: absolute; top: 41px; height: 5px; border-radius: 3px; background: var(--night); animation: fade-in 0.5s 0.7s ease backwards; }
+@keyframes strip-draw { from { transform: scaleX(0); } }
+
+/* A town: a ring on the line, the name and the km below. .stop = a stop of the trip */
+.strip-town { position: absolute; top: 36px; width: 0; }
+.strip-town i { position: absolute; left: -7.5px; width: 15px; height: 15px; border: 4px solid var(--ink); border-radius: 50%; background: var(--paper); }
+.strip-town.stop i { background: var(--gold); }
+.strip-town span { position: absolute; top: 21px; left: 0; translate: -50% 0; max-width: 92px; overflow: hidden; font-size: 13px; font-weight: 600; line-height: 1.25; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.strip-town small { display: block; color: var(--soft); font-size: 11.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.strip-town .strip-time { color: var(--ink); } /* when you are there */
+/* .mid = only passed on the way. They stay light, so From, To and the stops stand out */
+.strip-town.mid i { top: 2px; left: -5.5px; width: 11px; height: 11px; border: 2.5px solid var(--faint-line); }
+.strip-town.mid :is(span, small, .strip-time) { color: var(--faint); font-weight: 500; }
+
+/* A label above the line. --tip: where its pointer stands (packLabels.js) */
+.strip-place { position: absolute; top: 0; display: flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0; border: 0; border-radius: 14px; background: var(--c); color: #fff; font: 500 12.5px/1.2 var(--font-text); white-space: nowrap; cursor: pointer; animation: pop 0.45s var(--spring) both; }
+.strip-place :is(.icon, span) { flex: none; }
+.strip-place b { min-width: 0; overflow: hidden; font-weight: 600; text-overflow: ellipsis; }
+.strip-place.named { padding-inline: 9px 30px; }
+.strip-place::after { content: ''; position: absolute; top: 27px; inset-inline-start: var(--tip); width: 3px; height: 14px; margin-inline-start: -1.5px; border-radius: 0 0 2px 2px; background: var(--c); }
+.strip-place::before { content: ''; position: absolute; inset: -8px -2px; } /* a bigger area for the finger */
+.strip-place:hover { filter: brightness(1.12); }
+.strip-place.on { z-index: 2; outline: 3px solid color-mix(in srgb, var(--c) var(--kind-ring), var(--paper)); }
+
+/* The cross at the end of a label */
+.strip-x { position: absolute; top: 4px; z-index: 3; display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.26); color: #fff; cursor: pointer; animation: fade-in 0.4s 0.2s ease backwards; }
+.strip-x::before { content: ''; position: absolute; inset: -9px -8px; } /* a bigger area for the finger */
+.strip-x:hover { background: #fff; color: var(--navy); }
+
+.strip-hint { position: absolute; inset-inline: -20px; top: 8px; margin: 0; color: var(--soft); font-size: 12px; text-align: center; }
+
+/* Grey shapes while the road is looked up */
+.loading .strip-line::before { background: var(--wait); animation: none; }
+.strip-wait { animation: breathe 1.4s ease-in-out infinite; }
+.strip-wait span { position: absolute; top: 31px; width: 22px; height: 22px; margin-inline-start: -13px; border: 3px solid var(--paper); border-radius: 50%; background: var(--wait); }
+.strip-wait span::after { content: ''; position: absolute; top: 34px; left: -12px; width: 46px; height: 10px; border-radius: 5px; background: var(--wait); }
+
+@media (min-width: 1000px) {
+  .strip { position: fixed; right: 249px; bottom: 24px; left: 348px; max-width: 660px; margin-inline: auto; padding: 11px 48px 8px; border-radius: 22px; background: var(--paper); box-shadow: var(--lift-1); animation: rise-in 0.5s var(--spring) both; }
+  .strip-line { height: 83px; }
+  .strip-line::before, .strip-night { top: 33px; height: 4px; }
+  .strip-town { top: 28.5px; }
+  .strip-town i { left: -6.5px; width: 13px; height: 13px; border-width: 3.5px; }
+  .strip-town.mid i { left: -4.5px; width: 9px; height: 9px; border-width: 2px; }
+  .strip-town span { top: 16px; font-size: 12px; }
+  .strip-town small { font-size: 10.5px; }
+  .strip-place { gap: 5px; height: 23px; font-size: 11.5px; }
+  .strip-place .icon { width: 12px; height: 12px; }
+  .strip-place::after { top: 22px; height: 11px; }
+  .strip-x { top: 3px; width: 17px; height: 17px; }
+  .strip-x .icon { width: 8px; height: 8px; }
+  .strip-hint { top: 5px; font-size: 11.5px; }
+}
+@media (max-width: 860px) {
+  .strip { padding-inline: 46px 40px; }
+}

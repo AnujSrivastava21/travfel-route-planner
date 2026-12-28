@@ -1,0 +1,44 @@
+/* Recent plans: a small button at the bottom that opens into a list. .peek = the list is open. */
+.recent-panel { position: fixed; right: 24px; bottom: 24px; z-index: 1010; border-radius: 25px; background: var(--paper); color: var(--ink); font-size: 13px; box-shadow: var(--lift-1); }
+.recent-panel.peek { width: 336px; padding-bottom: 10px; border-radius: 28px; box-shadow: var(--lift-2); }
+
+/* The button */
+.recent-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.recent-head h3 { margin: 0; font: 600 14px var(--font-text); }
+.recent-fold { display: flex; align-items: center; gap: 9px; height: 50px; padding: 0 18px; border: 0; border-radius: 25px; background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
+.recent-count { min-width: 22px; padding: 0 6px; border-radius: 11px; background: var(--mist); font-size: 12px; line-height: 22px; text-align: center; }
+.full .recent-count { background: var(--warn-strong); color: var(--warn-text); }
+.recent-arrow { flex: none; margin-inline-start: 2px; color: var(--soft); transition: rotate 0.25s; }
+.peek .recent-arrow { rotate: 180deg; }
+.recent-hint { padding-inline-end: 22px; color: var(--soft); font-size: 14.5px; font-weight: 500; white-space: nowrap; }
+.recent-warning { margin: 0 18px 8px; padding: 7px 10px; border-radius: 8px; background: var(--warn-box); color: var(--warn-text); font-size: 12px; line-height: 1.4; }
+
+/* The list. --room: the height that is left under the search card (RecentPlans.jsx) */
+.recent-list { max-height: var(--room, 300px); margin: 0; padding: 0 20px; overflow: auto; list-style: none; animation: fade-in 0.25s ease; }
+.full .recent-list { max-height: calc(var(--room, 300px) - 60px); }
+.recent-list li { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); }
+.recent-open { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.recent-open:hover .recent-route { text-decoration: underline; }
+.recent-route { font-weight: 600; }
+.recent-meta { color: var(--soft); font-size: 12px; }
+
+/* Rename, star, delete */
+.recent-edit, .recent-star, .recent-delete { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; background: none; color: var(--soft); cursor: pointer; }
+.recent-star { color: var(--faint); }
+.recent-star:hover, .recent-star.on { color: var(--gold); }
+.recent-delete { margin-left: auto; color: var(--danger); opacity: 0.75; }
+.recent-rename { width: 100%; margin: 4px 0; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--box); color: var(--ink); font: inherit; }
+
+/* A trip was saved: its card has flown in (flyInto.js), the clock turns into a tick and the button gives a little jump */
+.recent-fly { position: fixed; top: 0; left: 0; z-index: 1200; padding: 11px 20px; border-radius: 22px; background: var(--gold); color: var(--navy); font: 700 14px var(--font-text); white-space: nowrap; box-shadow: var(--lift-2); pointer-events: none; will-change: transform; }
+.recent-panel.ticked { box-shadow: 0 0 0 3px var(--gold), var(--lift-1); animation: recent-got 0.6s var(--spring); }
+.ticked .recent-fold > .icon { box-sizing: content-box; width: 12px; height: 12px; margin: -3px; padding: 5px; border-radius: 50%; background: var(--gold); color: var(--navy); animation: pop 0.45s var(--spring); }
+.ticked .recent-count { background: var(--gold); color: var(--navy); animation: pop 0.5s var(--spring); }
+@keyframes recent-got { 30% { scale: 1.12; } 60% { scale: 0.97; } }
+
+@media (max-width: 860px) {
+  .recent-panel { right: auto; bottom: 16px; left: 16px; }
+  .recent-panel.peek { right: 16px; width: auto; }
+  .recent-hint { font-size: 12px; }
+}
+@media (max-width: 370px) { .recent-hint { display: none; } }

@@ -1,0 +1,6 @@
+/* The plan: every place under its city. It is also drawn as the picture to share, so it always has the light colours
+   (themes/light.css). Its rows are the ones of TripRows.css. */
+.stops-itinerary { max-height: 60vh; padding: 14px 16px; overflow: auto; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px; background: var(--paper); color: var(--ink); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); }
+.stops-modal-card .stops-itinerary { border-color: transparent; border-radius: 28px; }
+.itinerary-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; padding-bottom: 10px; border-bottom: 1px solid rgba(15, 23, 42, 0.08); font-family: Georgia, serif; font-size: 15px; font-weight: 700; }
+.itinerary-total { color: var(--soft); font-size: 12px; font-weight: 500; white-space: nowrap; }

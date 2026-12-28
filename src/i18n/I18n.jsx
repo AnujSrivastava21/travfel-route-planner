@@ -1,16 +1,14 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { load, save } from '../utils/storage.js';
-import { LANGUAGES, STRINGS } from './strings.js';
-import './i18n.css';
+import { STORAGE } from '@/config/storageKeys.js';
+import { load, save } from '@/shared/lib/storage.js';
+import { LANGUAGES, RIGHT_TO_LEFT, STRINGS } from './languages.js';
 
-const KEY_LANG = 'trp.lang'; // the language the user chose, kept on this device
-const RIGHT_TO_LEFT = new Set(['ur']);
 const I18nContext = createContext(null);
 
 /** Holds the chosen language and gives every component t('key') for its text. */
 export function LangProvider({ children }) {
   const [lang, setLangState] = useState(() => {
-    const saved = load(KEY_LANG, 'en');
+    const saved = load(STORAGE.language, 'en');
     return LANGUAGES.some((l) => l.code === saved) ? saved : 'en';
   });
 
@@ -21,7 +19,7 @@ export function LangProvider({ children }) {
 
   function setLang(code) {
     setLangState(code);
-    save(KEY_LANG, code);
+    save(STORAGE.language, code);
   }
 
   // Looks up the text in the chosen language, falls back to English, then fills in {n} / {road}.

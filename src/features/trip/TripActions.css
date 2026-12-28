@@ -1,0 +1,15 @@
+/* Plan, Share, Compare: a round button with its name below. */
+.stops-actions { display: flex; justify-content: space-around; padding: 12px 10px 14px; }
+.stops-share { display: block; flex: none; width: 82px; padding: 0; border: 0; border-radius: 16px; background: none; color: var(--ink); font: 500 12.5px var(--font-text); letter-spacing: 0.2px; text-align: center; white-space: nowrap; cursor: pointer; }
+.stops-share .act { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 5px; border-radius: 50%; background: var(--mist); transition: scale 0.3s var(--spring); }
+.stops-share:hover .act { scale: 1.08; }
+.stops-share:active .act { scale: 0.94; }
+
+/* The link to copy by hand, when the browser blocks copying */
+.stops-link { width: calc(100% - 36px); margin: 0 18px 14px; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--box); color: var(--ink); font-size: 12px; }
+
+@media (max-width: 860px) {
+  .stops-actions { padding: 16px 18px 20px; }
+  .stops-share .act { width: 50px; height: 50px; margin-bottom: 6px; }
+  .stops-link { width: calc(100% - 48px); margin-inline: 24px; }
+}

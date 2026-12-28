@@ -1,0 +1,21 @@
+/* The line with the time under a place, and the small buttons in it. */
+.stops-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.row-time { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; min-height: 22px; margin-top: 2px; color: var(--soft); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.row-time b { color: var(--ink); font-weight: 600; }
+
+/* A choice that looks like a small button: the day, the time, the stay */
+.pick { appearance: none; height: 22px; padding: 0 17px 0 7px; border: 0; border-radius: 11px; background: var(--mist) var(--arrow-down) no-repeat right 6px center; color: var(--ink); font: 600 12px/22px var(--font-text); white-space: nowrap; cursor: pointer; }
+.pick:hover { background-color: var(--highlight-strong); }
+.pick:is(:focus-visible, :focus-within) { outline: 2px solid var(--gold); }
+.pick option { background: var(--paper); color: var(--ink); }
+
+@media (min-width: 861px) {
+  .row-time { margin-inline-end: -4px; }
+  .pick { padding: 0 17px 0 6px; background-position-x: right 5px; }
+  .leave-at .pick { padding: 0 6px; background-image: none; } /* no room for its arrow beside the round one */
+  .reach-word { display: none; } /* beside the stay there is no room for the word */
+}
+@media (max-width: 860px) {
+  .row-time { gap: 4px 6px; font-size: 13px; }
+  .pick { height: 30px; padding-inline: 12px 22px; border-radius: 15px; font-size: 13px; line-height: 30px; }
+}

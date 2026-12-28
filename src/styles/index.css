@@ -1,0 +1,8 @@
+/* The styles of the whole app. The style of a card is beside the card, with the same name:
+   src/features/trip/TripTotals.jsx → src/features/trip/TripTotals.css */
+@import './tailwind.css';
+@import 'leaflet/dist/leaflet.css';
+@import './themes/light.css';
+@import './themes/dark.css';
+@import './base.css';
+@import './animations.css';

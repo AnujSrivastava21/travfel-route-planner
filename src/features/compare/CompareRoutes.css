@@ -1,0 +1,30 @@
+/* Compare routes: a window with a table, one column per route. */
+.compare { width: min(720px, calc(100vw - 20px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 28px; background: var(--paper); color: var(--ink); box-shadow: var(--lift-window); }
+.compare::backdrop { background: var(--shade); }
+.compare-card { padding: 19px; font-size: 14px; }
+.compare-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.compare-head h3 { margin: 0; font-family: var(--font-title); font-size: 20px; font-weight: 600; }
+.compare-route { color: var(--soft-strong); font-size: 13px; }
+.compare-card button { flex: none; min-height: 40px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--mist); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.compare-status { margin: 22px 0 12px; }
+.compare-error { color: var(--warn); }
+
+.compare-table { width: 100%; margin-top: 16px; border-collapse: collapse; table-layout: fixed; }
+.compare-table thead td { width: 84px; }
+.compare-table :is(th, td) { padding: 10px 8px; text-align: center; vertical-align: top; overflow-wrap: anywhere; }
+.compare-table tbody tr { border-top: 1px solid var(--line); }
+.compare-table tbody th { padding-inline-start: 0; color: var(--soft-strong); font-weight: 500; text-align: start; }
+.compare-table tbody td { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.compare-table td.best { background: var(--highlight); }
+.compare-via { display: block; margin-top: 3px; color: var(--soft-strong); font-size: 12px; font-weight: 400; line-height: 1.35; }
+.compare-tag { display: block; margin-top: 2px; color: var(--gold-text); font-size: 11.5px; font-weight: 600; }
+.compare-note { margin: 14px 0 0; color: var(--soft-strong); font-size: 12px; line-height: 1.45; }
+
+@media (max-width: 480px) {
+  .compare-card { padding: 15px 13px; }
+  .compare-table thead td { width: 62px; }
+  .compare-table :is(th, td) { padding: 9px 4px; }
+  .compare-table tbody th { padding-inline-start: 0; font-size: 12.5px; }
+  .compare-table tbody td { font-size: 14px; }
+  .compare-via { font-size: 11px; }
+}

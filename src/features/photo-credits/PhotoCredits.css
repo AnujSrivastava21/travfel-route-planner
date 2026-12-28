@@ -1,0 +1,12 @@
+/* The window with the names of the photographers. */
+.credits { width: min(460px, calc(100vw - 24px)); max-height: min(640px, calc(100dvh - 40px)); margin: auto; padding: 0; border: 0; border-radius: 28px; background: var(--paper); color: var(--ink); box-shadow: var(--lift-window); }
+.credits::backdrop { background: var(--shade); }
+.credits > div { padding: 24px; }
+.credits header { display: flex; justify-content: space-between; align-items: center; }
+.credits h2 { margin: 0; font: 700 24px var(--font-title); }
+.credits header button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--mist); color: inherit; cursor: pointer; }
+.credits p { margin: 8px 0 12px; color: var(--soft); font-size: 13px; line-height: 1.5; }
+.credits ul { margin: 0; padding: 0; list-style: none; }
+.credits li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.credits li span { display: block; margin-top: 2px; color: var(--soft); font-size: 12px; }
+.credits a { color: inherit; font-weight: 600; text-underline-offset: 3px; }

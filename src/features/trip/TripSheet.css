@@ -1,0 +1,30 @@
+/* The box around the trip. Beside the map: a card at the left, under the search card.
+   On phones: a panel that is pulled up over the map, with three heights (sheet-small, sheet-half, sheet-full). */
+.results-wrap { position: absolute; top: 325px; left: 24px; z-index: 600; display: flex; flex-direction: column; width: 300px; max-height: calc(100vh - 349px); border-radius: 24px; background: var(--paper); box-shadow: var(--lift-2); overflow-y: auto; scrollbar-width: none; animation: fade-in 0.4s ease backwards; } /* no transform here: the trip line inside it is fixed to the window */
+.results-wrap > * { flex: none; }
+.sheet-grab { display: none; }
+
+@media (max-width: 860px) {
+  /* --sheet: the height, set by TripSheet.jsx */
+  .results-wrap { inset: auto 0 0; width: auto; height: var(--sheet); max-height: none; padding-bottom: 24px; border-radius: 30px 30px 0 0; box-shadow: var(--lift-sheet); overscroll-behavior: contain; scroll-padding: 34px 0 20px; transition: height 0.4s cubic-bezier(0.25, 1.15, 0.5, 1); }
+  .results-wrap.dragging { transition: none; }
+  .results-wrap.sheet-small, .results-wrap.dragging { overflow: hidden; }
+
+  /* The grip at the top */
+  .sheet-grab { position: sticky; top: 0; z-index: 3; display: block; width: 100%; height: 26px; padding: 0; border: 0; border-radius: 30px 30px 0 0; background: var(--paper); touch-action: none; cursor: grab; }
+  .sheet-grab::before { content: ''; display: block; width: 46px; height: 5px; margin: 1px auto 0; border-radius: 3px; background: var(--handle); }
+
+  /* The parts of the cards form one list, in the order that helps on the road. Change the numbers to change the order. */
+  .results-wrap > :is(.stops-panel, .trip-tools) { display: contents; }
+  :is(.stops-panel, .trip-tools) > * { flex: none; }
+  .sheet-grab { order: -3; }
+  .shared-note { order: -2; }
+  .stops-head { order: -1; } /* km and time */
+  .strip { order: 0; } /* the trip line */
+  .trip-tools > div { order: 2; } /* the list of pumps, food, hotels or chargers */
+  .stops-chosen, .stops-form { order: 3; }
+  .stops-hint, .stops-panel > .stops-group { order: 4; }
+  .stops-actions { order: 5; }
+  .stops-link, .stops-panel > .stops-error { order: 6; }
+  .stops-panel > .stops-order { order: 7; }
+}

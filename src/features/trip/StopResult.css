@@ -1,0 +1,14 @@
+/* One place that was found: its name, a link to Google Maps and the address. */
+.stops-group li { display: flex; flex-direction: column; padding: 4px 0; border-top: 1px solid var(--line); }
+.stops-row { display: flex; align-items: center; gap: 6px; }
+.stops-maps { color: var(--gold-text); font-size: 13px; font-weight: 600; text-decoration: none; opacity: 0.6; }
+.stops-maps:hover { text-decoration: underline; opacity: 1; }
+.stops-addr { font-size: 11px; opacity: 0.7; }
+
+/* It is far from the route: a short note, then the question once it is clicked */
+.stops-far-tag { display: block; margin-top: 2px; color: var(--warn); font-size: 12px; }
+.stops-far { margin-top: 6px; padding: 10px; border: 1px solid var(--warn-line); border-radius: 10px; background: var(--warn-box); color: var(--warn-text); }
+.stops-far p { margin: 0 0 8px; font-size: 13px; line-height: 1.4; }
+.stops-far-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.stops-far-actions button { flex: 1; padding: 8px 10px; border: 1px solid var(--button); border-radius: 8px; background: var(--button); color: var(--button-text); font: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.stops-far-actions button.ghost { background: var(--box); color: var(--ink); }

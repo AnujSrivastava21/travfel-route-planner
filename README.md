@@ -1,79 +1,135 @@
-# Travel Route Planner (India)
+# The Local Route: road trip planner for India
 
-A map-based planner for train and bus travel in India. It shows live transit routes, estimated or real fares, stations and bus stands, and a road estimate, with a timeline for each option.
+Choose From and To, see the road on the map, add stops, and find petrol, food, hotels and EV charging on the way. Works on computers and phones, in 12 languages, in a light and a dark theme.
 
-## Features
+## Start it on your computer
 
-- Live transit routes from Google Routes API, with fares where Google gives them
-- Bus fares estimated from distance (clearly marked as estimates)
-- Filter by All, Train or Bus, sort by fastest, cheapest or fewest changes (API)
-- Animated journey on the map, with play, pause and speed controls
-- Stop-by-stop reveal of each timeline
-- Hover a route to see its stations and stops; focus mode shows only that route
-- Saved trips with notes, price history per route, and offline use of saved results
-- Light and dark themes, reduce-motion setting, optional sound and vibration
-
-## Quick start
-
-Requirements: Node.js 18 or newer.
+You need Node.js 22.9 or newer.
 
 ```bash
 npm install
-cp .env.example .env      # then paste your keys into .env
-npm run server            # API on http://localhost:8787 (keep it running)
-npm run dev               # app on http://localhost:5173 (in a second terminal)
+cp .env.example .env      # then put your keys into .env
+npm run server            # terminal 1: the API, http://localhost:8787
+npm run dev               # terminal 2: the app, http://localhost:5173
 ```
 
-Keys are read from `.env` (see `.env.example`). Never commit `.env`.
+| Command | What it does |
+|---|---|
+| `npm run dev` | The app. Changes in `src/` show at once |
+| `npm run server` | The API. **Restart it after a change in `server/`** |
+| `npm test` | Checks the most important rules (about a second, never calls Google) |
+| `npm run build` | Makes the finished app in `dist/` |
 
-## Deploy to Vercel
+## Where do I change what?
 
-1. Push this project to GitHub (`.env` is ignored, so keys stay out of the repository).
-2. In Vercel, choose **Add New → Project** and import the repository. The framework is detected as Vite.
-3. In **Project Settings → Environment Variables**, add:
-   - `GOOGLE_MAPS_API_KEY`: Routes API and Geocoding API must be enabled for it
-   - `PLACES_API_KEY`: Places API (New) must be enabled for it
-   - `BUS_FARE_PER_KM` (optional, default 1.2)
-4. Deploy. The app is served from Vercel, and the API runs as functions in `api/`.
+The style of a card is always beside the card and has the same name: `TripTotals.jsx` → `TripTotals.css`.
 
-## Project structure
+| I want to change… | File |
+|---|---|
+| **A colour, in the light theme** | `src/styles/themes/light.css` |
+| **A colour, in the dark theme** | `src/styles/themes/dark.css` |
+| Fonts | `src/styles/base.css` (and the font link in `index.html`) |
+| Words, in any language | `src/i18n/locales/en.js`, `hi.js`, … |
+| Search card (size, Search button) | `src/features/search/SearchCard` |
+| Photo and headline on it | `src/features/search/CityHeader` |
+| From and To boxes, list of cities | `src/features/search/CityInput` (how soon Google is asked: `useCitySearch.js`) |
+| Big km and time | `src/features/trip/TripTotals` |
+| List of cities of the trip | `src/features/trip/TripRows` |
+| Times: when you leave, reach and how long you stay | `src/features/clock` (the rules are in `tripClock.js`) |
+| Driving in the dark: note, colour, tip | `src/features/day-night` (colour: `--night` in the themes) |
+| Places under a city | `src/features/trip/RowPlaces` |
+| "Add a stop" and its results | `src/features/trip/AddStop`, `StopResult` |
+| Plan, Share, Compare buttons | `src/features/trip/TripActions` |
+| The plan window | `src/features/trip/ItineraryWindow`, `Itinerary` |
+| Position and size of the trip card, order of its parts on phones | `src/features/trip/TripSheet.css` |
+| Card at the bottom of the map | `src/features/trip-line/TripLine` |
+| Petrol, Food, Hotels, EV buttons | `src/features/nearby/NearbyButtons` |
+| List of petrol pumps, food… | `src/features/nearby/NearbyList` |
+| Map, zoom buttons | `src/features/map/RouteMap`, and `src/config/map.js` for the start position |
+| Pins and labels on the map | `src/features/map/mapIcons.js` and `pins.css` |
+| Recent plans | `src/features/recent-plans/RecentPlans` (rules like "at most 5" are in `recentPlans.js`) |
+| Language, theme and ? buttons | `src/features/top-bar/TopBar` |
+| Compare window, welcome tour, photo credits | `src/features/compare`, `tour`, `photo-credits` |
+| Famous places and their photos | `src/data/famousPlaces.js`, `photos.js`, pictures in `src/assets/places` |
+| Which cards are on the screen | `src/app/App.jsx` |
+| What the app asks the API | `src/services/` |
+| What the API asks Google | `server/services/google/` |
+| Request limit, bus fare, port | `.env` (all names are in `server/config/env.js`) |
+
+## Folders
 
 ```
-api/                 Vercel functions: /api/routes, /api/places, /api/stations, /api/stats
-lib/
-  google.mjs         Google Routes, Geocoding and Places calls, filters, departure buckets
-  handlers.mjs       Request handlers shared by the local server and Vercel
-  cache.mjs          In-memory cache: expiry, least-recently-used removal, shared requests
-  send.mjs           Writes a result to a Vercel response
-server/index.mjs     Local development server (same handlers as api/)
-src/
-  App.jsx            Main app state and layout
-  components/        Map, search, route list, saved trips, theme and styles
-  services/          Browser client for the API
-  utils/             Time, distance, polyline and feedback helpers
-  data/              Famous places, towns on the way, photos and their credits
-  redesign.css       The look beside the map; landing.css is the front page, mobile.css is for phones
+src/                     THE APP
+  main.jsx               Starts the app
+  app/                   The screen: puts the cards together, and holds the trip
+    App.jsx
+    hooks/               useTrip (from, to, stops), useRoad (the road), useChosenPlace, useKnownPlaces
+  features/              One folder per part of the screen, with its cards, styles and logic
+    search/  trip/  clock/  day-night/  trip-line/  nearby/  map/  recent-plans/
+    famous-places/  compare/  tour/  top-bar/  photo-credits/
+  shared/                Used by several features
+    components/          Icon, Toast, OfflineNote, ErrorBoundary
+    hooks/               useTheme, useOnline, useToast
+    lib/                 Distances, formats, share link, storage
+  services/              Every call to the API, one file per subject
+  config/                Map settings, screen sizes, names in the browser's storage
+  i18n/                  Languages, one file each in locales/
+  styles/                Themes (light.css, dark.css), fonts, shared movements
+  data/                  Famous places, towns, photos and their credits
+  assets/                Pictures
+
+server/                  THE API
+  index.js               The local server
+  routes.js              Every address and the controller that answers it
+  controllers/           Reads and checks a request, and answers it. One file per address
+  services/google/       The calls to Google
+  services/cache/        Remembers answers, so Google is asked (and paid) less often
+  middleware/            The limit of requests per minute
+  http/  utils/          Answers, units, times
+  config/env.js          Reads .env
+
+api/                     The same addresses for Vercel. Each file only points to its controller
+tests/                   npm test
 ```
+
+`@/` in an import means `src/`: `@/shared/components/Icon.jsx` is `src/shared/components/Icon.jsx`.
+
+## How to…
+
+**Change a colour.** Open `light.css`, change the value beside its name, and save. Do the same in `dark.css`. A card uses the name, for example `background: var(--paper)`.
+
+**Add a card.** Make `MyCard.jsx` and `MyCard.css` in a folder of `src/features`, write `import './MyCard.css'` in the first, and put `<MyCard />` into `src/app/App.jsx`. Use the colour names of the themes, and it works in light and dark.
+
+**Add an API address.** 1. A controller in `server/controllers/`. 2. A line in `server/routes.js`. 3. A file with the same name in `api/` (copy `api/road.js`). 4. A function in `src/services/` for the app. `npm test` tells you when step 2 or 3 is missing.
+
+**Add a language.** Copy `src/i18n/locales/en.js`, translate it, and add it twice in `src/i18n/languages.js`.
+
+Screen sizes: phones are up to 860px, and the trip line has its own card from 1000px. The numbers are in the `@media` lines of the style files and in `src/config/screen.js`.
 
 ## API
 
-| Endpoint | Purpose |
+| Address | Answer |
 |---|---|
-| `GET /api/routes?from&to&fromLat&fromLng&toLat&toLng&departAt` | Transit options and road estimate. Optional: `modes=train,bus`, `maxChanges=1`, `sort=fastest\|cheapest\|fewest` |
-| `GET /api/places?q=Delhi` | Find any place in India |
-| `GET /api/stations?city=Gaya&kind=train\|bus` | First railway station or bus stand in a city |
-| `GET /api/along?kind=petrol\|food\|hotels\|ev&line=…` | Places near one part of a route (an encoded polyline) |
-| `GET /api/stats` | Cache hit counts |
+| `GET /api/road?points=lat,lng;lat,lng` | The road through 2 to 27 points: km, time and line. `&alternatives=1` gives up to 3 routes, with tolls |
+| `GET /api/cities?q=Agr` | Cities that begin with these letters, with their state: the list under From and To |
+| `GET /api/places?q=Delhi` | One place in India, with its position. `&id=…` for a city from `/api/cities` |
+| `GET /api/sights?q=Agra&max=5` | Places for a search text. `&famous=1` for sights |
+| `GET /api/along?kind=petrol\|food\|hotels\|ev&line=…` | Places near a part of the road |
+| `GET /api/translate?to=zh&q=…` | Translated texts |
+| `GET /api/stats` | How often the cache helped |
+| `GET /api/routes`, `GET /api/stations` | Trains and buses. They work, but the app does not use them now |
 
-Responses include an `X-Cache` header: `HIT`, `MISS` or `SHARED`.
+Answers have an `X-Cache` header: `HIT`, `MISS` or `SHARED`.
+
+## Put it online with Vercel
+
+1. Push the project to GitHub. `.env` is ignored, so your keys stay on your computer.
+2. In Vercel: **Add New → Project**, and import it. Vite is found by itself.
+3. **Project Settings → Environment Variables**: `GOOGLE_MAPS_API_KEY` (Routes API and Geocoding API) and `PLACES_API_KEY` (Places API New).
+4. Deploy.
+
+Google charges per request. Set a budget alert and daily limits for your keys in the Google Cloud Console.
 
 ## Photos
 
-City and place photos are free photos from Wikimedia Commons. The names of the photographers and the licences are in `src/data/photos.js`, and the app shows them under **Photo credits**. Keep a credit for every photo: the licences ask for it.
-
-## Notes
-
-- Bus fares are estimates. Google does not give fares for most Indian bus routes.
-- Each Vercel function instance keeps its own cache. Results are still cached for repeat searches on that instance.
-- Google charges per request. Set budget alerts and daily quotas on your keys in Google Cloud Console.
-- IRCTC and RedBus have no open public APIs, so their live data is not included.
+The photos are free photos from Wikimedia Commons. Names and licences are in `src/data/photos.js`, and the app shows them under **Photo credits**. Keep a credit for every photo: the licences ask for it.

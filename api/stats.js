@@ -1,7 +1,5 @@
-/** Vercel function: GET /api/stats (cache hit counts). */
-import { handleStats } from '../lib/handlers.mjs';
-import { sendResult } from '../lib/send.mjs';
+/** Vercel function: GET /api/stats (cache hit counts) */
+import { statsController } from '../server/controllers/stats.controller.js';
+import { toVercel } from '../server/http/vercel.js';
 
-export default function handler(req, res) {
-  sendResult(res, handleStats());
-}
+export default toVercel(statsController, { limited: false });
