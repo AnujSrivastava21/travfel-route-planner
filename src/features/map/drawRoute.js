@@ -9,11 +9,12 @@ export const canAnimate = () => !document.hidden && !wantsCalm();
 /**
  * Draws a route from start to end, after the map has finished flying to it.
  *   lines  : the SVG paths of the route, the coloured one last
+ *   onStart: called once, when the map has stopped and the drawing starts
  *   onStep : called with the share of the route drawn so far (0 to 1)
  *   onEnd  : called once, when the route is complete or the drawing is stopped
  * Returns a function that stops it and shows the whole route.
  */
-export function drawRoute({ map, lines, onStep, onEnd }) {
+export function drawRoute({ map, lines, onStart, onStep, onEnd }) {
   let frame = 0;
   let ended = false;
   const line = lines[lines.length - 1];
@@ -47,6 +48,7 @@ export function drawRoute({ map, lines, onStep, onEnd }) {
   function start() {
     clearTimeout(timer);
     map.off('moveend', start);
+    onStart();
     line.parentNode.append(head);
     for (const p of lines) p.style.visibility = '';
     let began = null;

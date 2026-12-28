@@ -1,0 +1,26 @@
+/* Permits: the note on the trip card and in the plan, and the state on the map. */
+.permit-note { margin: 6px 12px 2px; padding: 9px 9px 9px 12px; border-radius: 18px; background: var(--warn-box); color: var(--warn-text); font-size: 12.5px; line-height: 1.35; }
+.permit-note ul { margin: 0; padding: 0; list-style: none; }
+.permit-note li { display: flex; align-items: center; gap: 8px; }
+.permit-note li + li { margin-top: 8px; }
+.permit-note li > span { flex: 1; min-width: 0; }
+.permit-note b { display: block; font-size: 13.5px; font-weight: 600; }
+.permit-note small { display: block; font-size: 11.5px; }
+.permit-note a { flex: none; height: 30px; padding: 0 13px; border-radius: 15px; background: var(--button); color: var(--button-text); font: 600 12px/30px var(--font-text); text-decoration: none; white-space: nowrap; }
+.permit-note a:hover { background: var(--button-hover); }
+.permit-note p { margin: 7px 0 0; font-size: 11px; opacity: 0.85; }
+.itinerary-body .permit-note { margin: 0 0 10px; }
+
+.permit-area { fill: var(--warn); fill-opacity: 0.13; stroke: var(--warn); stroke-width: 1.8; stroke-dasharray: 6 5; animation: fade-in 0.7s ease both; }
+.leaflet-permits-pane svg { will-change: transform; } /* the map moves it as one picture */
+.permit-tag { display: flex; align-items: center; gap: 6px; width: max-content; padding: 6px 12px 6px 9px; border: 1px solid var(--warn-line); border-radius: 14px; background: var(--warn-box); color: var(--warn-text); font: 600 12px/1.25 var(--font-text); box-shadow: var(--lift-1); translate: -50% -50%; opacity: 0; transition: opacity 0.35s ease; }
+.permit-tag.shown { opacity: 1; }
+.permit-tag b { display: block; font-size: 12.5px; }
+.permit-tag span { font-weight: 500; }
+.permit-tag[data-size='name'] span, .permit-tag[data-size='sign'] div { display: none; }
+.permit-tag[data-size='sign'] { padding: 5px; border-radius: 50%; }
+
+@media (max-width: 860px) {
+  .permit-note { order: 1; margin: 2px 18px 6px; font-size: 13.5px; }
+  .permit-note a { height: 36px; padding: 0 16px; border-radius: 18px; font-size: 13px; line-height: 36px; }
+}

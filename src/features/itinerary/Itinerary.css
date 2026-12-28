@@ -1,0 +1,16 @@
+/* The plan: the map, the distance, and every place with its time. It looks like the trip card (TripCard.css), and its
+   rows are the ones of TripRows.css. .itinerary-picture is the copy that becomes the picture: always in light colours
+   (themes/light.css). */
+.stops-itinerary { background: var(--paper); color: var(--ink); font-size: 13px; }
+.itinerary-picture { position: fixed; top: 0; left: -10000px; width: 440px; pointer-events: none; }
+.itinerary-picture .stops-itinerary { overflow: hidden; border-radius: 28px; }
+
+.itinerary-body { padding: 16px 20px 18px; }
+.itinerary-body h2 { margin: 0; font: 700 20px/1.25 var(--font-title); overflow-wrap: anywhere; }
+.itinerary-total { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 10px; color: var(--soft); font: 600 15px/1 var(--font-text); }
+.itinerary-total strong { color: var(--ink); font: 700 36px/1 var(--font-title); font-variant-numeric: lining-nums; }
+.itinerary-body .itinerary-place { padding-left: 28px; font-size: 13px; }
+
+/* The map: a picture, drawn by drawPlanMap.js */
+.plan-map { display: block; width: 100%; aspect-ratio: 9 / 5; background: var(--mist); }
+.plan-map.waiting { animation: breathe 1.4s ease-in-out infinite; }

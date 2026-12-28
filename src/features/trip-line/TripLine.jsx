@@ -11,7 +11,7 @@ import '@/features/nearby/kinds.css';
 
 /**
  * The trip strip: buttons for petrol, food, hotels and EV charging (children), and the whole journey as one line with
- * the towns under it, each with its km and the time you are there. The part in the dark is blue. Over it stand only the places the user chose: added to the trip, or picked in the list or on the
+ * the towns under it, each with its km and the time you are there. Over it stand only the places the user chose: added to the trip, or picked in the list or on the
  * map. A click on one shows it on the map, another click puts it away. The cross takes it off the line, and out of the
  * trip when it was added.
  * On wide screens it stands under the map, on phones it is part of the panel (TripLine.css).
@@ -21,7 +21,7 @@ export default function TripLine(props) {
   return <Strip {...props} />;
 }
 
-function Strip({ line, times, night, found, kind, focus, onPick, onClose, loading, children }) {
+function Strip({ line, times, found, kind, focus, onPick, onClose, loading, children }) {
   const { t } = useI18n();
   const ref = useRef(null);
   const [width, setWidth] = useState(300);
@@ -52,9 +52,6 @@ function Strip({ line, times, night, found, kind, focus, onPick, onClose, loadin
           </div>
         ) : (
           <>
-            {night?.parts.map((p) => (
-              <span key={p.fromKm} className="strip-night" style={{ insetInlineStart: `${(p.fromKm / line.km) * 100}%`, width: `${((p.toKm - p.fromKm) / line.km) * 100}%` }} />
-            ))}
             {towns.map((x) => (
               <div key={`${x.name}-${x.atKm}`} className={`strip-town${x.stop ? ' stop' : x.at > 0 && x.at < 1 ? ' mid' : ''}`} style={{ insetInlineStart: `${x.at * 100}%` }} title={x.name}>
                 <i />

@@ -6,7 +6,7 @@
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
-export const INDIA = 5.5 * HOUR; // ahead of UTC, all year
+const INDIA = 5.5 * HOUR; // ahead of UTC, all year
 
 export const STAYS = [0, 15, 30, 60, 120, 240, 'night']; // minutes. 'night': you drive on the next morning
 const LEAVE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;

@@ -11,7 +11,6 @@
   --raised-hover: #2b4160;
   --mist: #243750;
   --box: #243750;
-  --window: #14233a;
   --note: #2b4160;
   --highlight: #33331f;
   --highlight-strong: #474121;
@@ -40,11 +39,6 @@
   /* Gold */
   --gold-text: #e6c67a;
   --gold-icon: #e0bb66;
-
-  /* The road that is driven in the dark */
-  --night: #8b9cf0;
-  --night-text: #0b1f3a;
-  --night-box: #232f59;
 
   /* From and To */
   --from: #35ab6c;

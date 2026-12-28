@@ -1,15 +1,16 @@
 import { useRef, useState } from 'react';
 import CompareRoutes from '@/features/compare/CompareRoutes.jsx';
+import Itinerary from '@/features/itinerary/Itinerary.jsx';
+import ItineraryWindow from '@/features/itinerary/ItineraryWindow.jsx';
+import { mapsReady } from '@/features/itinerary/PlanMap.jsx';
 import { useI18n } from '@/i18n/I18n.jsx';
 import Icon from '@/shared/components/Icon.jsx';
 import { elementToPng } from '@/shared/lib/elementImage.js';
-import Itinerary from './Itinerary.jsx';
-import ItineraryWindow from './ItineraryWindow.jsx';
 import { downloadFile, sharePicture, shareTripLink } from './shareTripFiles.js';
 import './TripActions.css';
 
 /** The buttons Plan, Share and Compare at the bottom of the trip card, and the windows they open. */
-export default function TripActions({ from, to, rows, leave, road, getLink, showToast }) {
+export default function TripActions({ from, to, rows, leave, road, permits, getLink, showToast }) {
   const { t } = useI18n();
   const [planOpen, setPlanOpen] = useState(false);
   const [comparing, setComparing] = useState(false);
@@ -18,7 +19,11 @@ export default function TripActions({ from, to, rows, leave, road, getLink, show
   const pictureRef = useRef(null); // a hidden copy of the plan, drawn as the picture
 
   const pictureName = `route-${from.name}-to-${to.name}.png`.replace(/[^A-Za-z0-9.-]+/g, '-');
-  const makePicture = () => elementToPng(pictureRef.current);
+  const plan = { rows, leave, road, permits };
+  async function makePicture() {
+    await mapsReady(pictureRef.current);
+    return elementToPng(pictureRef.current.querySelector('.stops-itinerary'));
+  }
 
   function openPlan() {
     setError(null);
@@ -70,10 +75,12 @@ export default function TripActions({ from, to, rows, leave, road, getLink, show
       {error && <div className="stops-error">{error}</div>}
 
       {comparing && <CompareRoutes from={from} to={to} onClose={() => setComparing(false)} />}
-      {planOpen && <ItineraryWindow rows={rows} leave={leave} road={road} onShare={sharePlan} onDownload={downloadPlan} onClose={() => setPlanOpen(false)} />}
-      <div aria-hidden="true" style={{ position: 'fixed', left: -10000, top: 0, width: 420, pointerEvents: 'none' }}>
-        <Itinerary ref={pictureRef} rows={rows} leave={leave} road={road} />
-      </div>
+      {planOpen && <ItineraryWindow trip={plan} onShare={sharePlan} onDownload={downloadPlan} onClose={() => setPlanOpen(false)} />}
+      {planOpen && (
+        <div className="itinerary-picture" aria-hidden="true" ref={pictureRef}>
+          <Itinerary {...plan} />
+        </div>
+      )}
     </>
   );
 }

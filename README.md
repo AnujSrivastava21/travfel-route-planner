@@ -31,16 +31,16 @@ The style of a card is always beside the card and has the same name: `TripTotals
 | Fonts | `src/styles/base.css` (and the font link in `index.html`) |
 | Words, in any language | `src/i18n/locales/en.js`, `hi.js`, … |
 | Search card (size, Search button) | `src/features/search/SearchCard` |
-| Photo and headline on it | `src/features/search/CityHeader` |
+| Photos and headline on it | `src/features/search/CityHeader` (how fast the photos change: `useSlideshow.js`) |
 | From and To boxes, list of cities | `src/features/search/CityInput` (how soon Google is asked: `useCitySearch.js`) |
 | Big km and time | `src/features/trip/TripTotals` |
 | List of cities of the trip | `src/features/trip/TripRows` |
 | Times: when you leave, reach and how long you stay | `src/features/clock` (the rules are in `tripClock.js`) |
-| Driving in the dark: note, colour, tip | `src/features/day-night` (colour: `--night` in the themes) |
+| Permits: which states, rules, links | `src/data/permits.js`. How it looks: `src/features/permits` |
 | Places under a city | `src/features/trip/RowPlaces` |
 | "Add a stop" and its results | `src/features/trip/AddStop`, `StopResult` |
 | Plan, Share, Compare buttons | `src/features/trip/TripActions` |
-| The plan window | `src/features/trip/ItineraryWindow`, `Itinerary` |
+| The plan: window, picture and its map | `src/features/itinerary` (`Itinerary`, `ItineraryWindow`, `drawPlanMap.js`) |
 | Position and size of the trip card, order of its parts on phones | `src/features/trip/TripSheet.css` |
 | Card at the bottom of the map | `src/features/trip-line/TripLine` |
 | Petrol, Food, Hotels, EV buttons | `src/features/nearby/NearbyButtons` |
@@ -65,7 +65,7 @@ src/                     THE APP
     App.jsx
     hooks/               useTrip (from, to, stops), useRoad (the road), useChosenPlace, useKnownPlaces
   features/              One folder per part of the screen, with its cards, styles and logic
-    search/  trip/  clock/  day-night/  trip-line/  nearby/  map/  recent-plans/
+    search/  trip/  clock/  permits/  itinerary/  trip-line/  nearby/  map/  recent-plans/
     famous-places/  compare/  tour/  top-bar/  photo-credits/
   shared/                Used by several features
     components/          Icon, Toast, OfflineNote, ErrorBoundary

@@ -27,22 +27,24 @@ export async function elementToPng(el, { scale = 2, pad = 24, bg = '#eef1f6' } =
   // The copy shows the whole card: no scrolling, no outside margin, and the same width as on screen.
   clone.style.margin = '0';
   clone.style.maxHeight = 'none';
-  clone.style.overflow = 'visible';
+  clone.style.overflow = 'hidden'; // for the round corners
   clone.style.position = 'static';
   clone.style.width = `${w}px`;
   clone.style.boxSizing = 'border-box';
 
   const xhtml = new XMLSerializer().serializeToString(clone);
+  const font = getComputedStyle(el).fontFamily.replaceAll('"', "'"); // a " would end the style text too early
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">` +
     `<foreignObject x="0" y="0" width="${W}" height="${H}">` +
-    `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${W}px;height:${H}px;padding:${pad}px;box-sizing:border-box;background:${bg};font-family:${getComputedStyle(el).fontFamily};">` +
+    `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${W}px;height:${H}px;padding:${pad}px;box-sizing:border-box;background:${bg};font-family:${font};">` +
     xhtml +
     `</div></foreignObject></svg>`;
 
   const img = new Image();
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   await img.decode();
+  if (clone.querySelector('img')) await new Promise((next) => setTimeout(next, 120)); // Safari is not done with pictures inside a picture
 
   const canvas = document.createElement('canvas');
   canvas.width = W * scale;

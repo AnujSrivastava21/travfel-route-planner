@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import { MAP, MAP_COLORS } from '@/config/map.js';
 import { isPhone } from '@/config/screen.js';
@@ -10,10 +10,16 @@ import { placeId } from '@/shared/lib/place.js';
 import { decodePolyline } from '@/shared/lib/polyline.js';
 import { clearOfCards } from './clearOfCards.js';
 import { canAnimate, drawRoute } from './drawRoute.js';
-import { nearbyIcon, pinIcon, routeBadge, stopIcon } from './mapIcons.js';
+import { nearbyIcon, permitIcon, pinIcon, routeBadge, stopIcon } from './mapIcons.js';
 import './RouteMap.css';
 import './pins.css';
+import { placeLabels } from '@/features/permits/placeLabels.js';
+import '@/features/permits/PermitNote.css';
 import '@/features/nearby/kinds.css';
+
+const NO_PERMITS = [];
+const BORDER_CREDIT = 'Borders &copy; <a href="https://projects.datameet.org/maps/" target="_blank" rel="noreferrer" title="CC BY 4.0, simplified">DataMeet</a> (CC BY)';
+const PERMIT_TEXT = { all: 'permitAll', some: 'permitSome', fee: 'permitFee' };
 
 /** Straight-line length of the points in order, in km. */
 function straightKm(points) {
@@ -31,10 +37,10 @@ function straightKm(points) {
  *  - onPick    : called when a pin of these places is clicked
  *  - sheet     : how far the panel is pulled up on phones, so the route can be moved clear of it
  *  - road      : { distance, duration, encodedPath, points } driving route, or null
- *  - night     : the parts of the road that are driven in the dark (useNightDrive.js), or null
+ *  - permits   : the states on the road that ask for a permit (usePermits.js)
  *  - roadFailed: there is no driving route, so a straight line is drawn
  */
-export default function RouteMap({ from, to, stops = [], road = null, night = null, roadFailed = false, focus = null, onPick, sheet = null }) {
+export default function RouteMap({ from, to, stops = [], road = null, roadFailed = false, permits = NO_PERMITS, focus = null, onPick, sheet = null }) {
   const { t } = useI18n();
   const containerRef = useRef(null);
   const mapRef = useRef(null);
@@ -42,10 +48,9 @@ export default function RouteMap({ from, to, stops = [], road = null, night = nu
   const hadTripRef = useRef(false);
   const routeRef = useRef(null); // the route line and its distance badge
   const drawnRef = useRef({}); // the trip whose route was drawn last: a new trip is animated, a new stop is not
-  const nightRef = useRef(null); // the dark parts, over the route line
-  const drawingRef = useRef(false); // the route is being drawn: the dark parts wait until it is complete
-  const newestNight = useRef(night);
-  newestNight.current = night;
+  const [phase, setPhase] = useState('fly'); // a new trip: 'fly' to it, 'draw' the road, 'done'
+  const permitDrawRef = useRef(null); // draws the states apart from the road, so they do not slow each other down
+  const permitRef = useRef(null); // the states that ask for a permit
   const nearbyRef = useRef(null); // pins of the places along the route
   const markersRef = useRef(new Map()); // the same pins, by place
   const pickRef = useRef(onPick); // the newest onPick, for the pins
@@ -63,9 +68,11 @@ export default function RouteMap({ from, to, stops = [], road = null, night = nu
       className: 'muted-tiles',
     }).addTo(map);
 
+    map.createPane('permits').style.zIndex = 390; // just under the road
+    permitDrawRef.current = L.svg({ pane: 'permits', padding: 0.5 });
+    permitRef.current = L.layerGroup().addTo(map);
     pinsRef.current = L.layerGroup().addTo(map);
     routeRef.current = L.layerGroup().addTo(map);
-    nightRef.current = L.layerGroup().addTo(map);
     nearbyRef.current = L.layerGroup().addTo(map);
     stopsRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
@@ -104,24 +111,16 @@ export default function RouteMap({ from, to, stops = [], road = null, night = nu
     }
   }, [to]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // The parts that are driven in the dark, in another colour (.night-road in RouteMap.css).
-  function paintNight() {
-    nightRef.current.clearLayers();
-    if (drawingRef.current) return;
-    for (const { points } of newestNight.current?.parts || []) {
-      L.polyline(points, { className: 'night-road', weight: 6, opacity: 1, lineCap: 'butt', interactive: false }).addTo(nightRef.current);
-    }
-  }
-
   // 4) The route: From → stops in order → To. Follows roads when Google gave a road route.
   useEffect(() => {
     routeRef.current.clearLayers();
-    nightRef.current.clearLayers();
     if (!from || !to) {
+      setPhase('fly');
       drawnRef.current = {};
       return undefined;
     }
     const isNew = drawnRef.current.from !== from || drawnRef.current.to !== to;
+    if (isNew) setPhase('fly');
     // A new trip waits for its own road, so a straight line does not flash up first.
     if (isNew && !roadFailed && !(road?.points?.[0] === from && road.points[road.points.length - 1] === to)) return undefined;
     drawnRef.current = { from, to };
@@ -149,32 +148,59 @@ export default function RouteMap({ from, to, stops = [], road = null, night = nu
     }).addTo(routeRef.current);
 
     if (!isNew || !canAnimate()) {
-      paintNight(); // again, so it lies over the new line
+      setPhase('done');
       return undefined;
     }
-    drawingRef.current = true;
     const label = badge.getElement().querySelector('span');
     const toPin = pinsRef.current.getLayers().find((l) => l.options.kind === 'to');
     toPin?.setOpacity(0); // the destination appears when the line gets there
     return drawRoute({
       map: mapRef.current,
       lines: lines.map((l) => l.getElement()),
+      onStart: () => setPhase('draw'),
       onStep: (done) => {
         label.textContent = text(done);
       },
       onEnd: () => {
         toPin?.setIcon(pinIcon(MAP_COLORS.to, to.name)); // a fresh icon plays its drop
         toPin?.setOpacity(1);
-        drawingRef.current = false;
-        paintNight();
+        setPhase('done');
       },
     });
   }, [from, to, stops, road, roadFailed]);
 
-  // The time was changed: only the dark parts are drawn again.
+  // The states that ask for a permit. Nothing is added while the map flies, so the flight stays smooth:
+  // the area fades in when the map stands still, and the label when the road is drawn.
+  const permitStates = permits.map((p) => p.state).join();
   useEffect(() => {
-    if (from && to) paintNight();
-  }, [night]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!permitStates || phase === 'fly') return undefined;
+    const layer = permitRef.current;
+    for (const { area } of permits) {
+      L.polygon(area.rings, { className: 'permit-area', pane: 'permits', renderer: permitDrawRef.current, interactive: false, attribution: BORDER_CREDIT }).addTo(layer);
+    }
+    return () => layer.clearLayers();
+  }, [permitStates, phase === 'fly']); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!permitStates || phase !== 'done') return undefined;
+    const map = mapRef.current;
+    const labels = permits.map(({ state, need, area }) => {
+      const icon = permitIcon(state, t(PERMIT_TEXT[need]));
+      return { area, marker: L.marker(area.label, { icon, interactive: false, keyboard: false, zIndexOffset: -200 }).addTo(map) };
+    });
+    let timer = 0;
+    const place = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => placeLabels(map, labels), 150); // when the map and the cards stand still
+    };
+    place();
+    map.on('moveend resize', place);
+    return () => {
+      clearTimeout(timer);
+      map.off('moveend resize', place);
+      labels.forEach(({ marker }) => marker.remove());
+    };
+  }, [permitStates, phase, stops, t]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 5) Stops: numbered tags, and the map zooms to show the whole route when a stop is added or removed.
   useEffect(() => {

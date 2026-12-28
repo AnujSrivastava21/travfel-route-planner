@@ -30,6 +30,11 @@ export function nearbyIcon(kind) {
   return L.divIcon({ className: '', html: `<div class="near-pin kind-${kind || 'petrol'}">${iconSvg(kind || 'check', 14)}</div>`, iconSize: [28, 28] });
 }
 
+/** The name of a state that asks for a permit. */
+export function permitIcon(state, text) {
+  return L.divIcon({ className: '', html: `<div class="permit-tag">${iconSvg('warning', 15)}<div><b>${escapeHtml(state)}</b><span>${escapeHtml(text)}</span></div></div>`, iconSize: null });
+}
+
 /** The distance and time on the route line. */
 export function routeBadge(icon, text) {
   return L.divIcon({ className: 'route-badge-wrapper', html: `<div class="route-badge">${iconSvg(icon, 16)}<span>${text}</span></div>`, iconSize: null });

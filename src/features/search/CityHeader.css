@@ -2,18 +2,17 @@
 .city-head { --side: 90deg; position: relative; height: 206px; overflow: hidden; border-radius: inherit; border-end-start-radius: 0; border-end-end-radius: 0; background: var(--photo-wait); }
 [dir='rtl'] .city-head { --side: -90deg; }
 
-.city-pic { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; animation: city-in 0.9s ease both; }
-@keyframes city-in { from { opacity: 0; scale: 1.04; } }
-
-/* A soft shade behind the words, and a fade into the card */
-.city-head::after {
+/* One photo: a soft shade behind the words, and a fade into the card where the From box begins.
+   .tall = the photo is made for the whole height */
+.city-photo {
   --words: linear-gradient(var(--side), var(--photo-shade), var(--photo-shade-mid) 46%, var(--photo-shade-end) 80%);
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(transparent var(--photo-fade), var(--paper)), var(--words);
+  position: absolute; inset: 0; overflow: hidden; animation: fade-in 1.2s ease both;
 }
-/* The city photos have their subject at the bottom, so they end where the From box begins */
-.plain-photo .city-pic { height: 164px; object-position: 50% 100%; }
-.plain-photo::after { background: linear-gradient(transparent calc(var(--photo-fade) - 4%), var(--paper) 79%), var(--words); }
+.city-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent calc(var(--photo-fade) - 4%), var(--paper) 79%), var(--words); }
+.city-photo.tall::after { background: linear-gradient(transparent var(--photo-fade), var(--paper)), var(--words); }
+.city-pic { display: block; width: 100%; height: 164px; object-fit: cover; object-position: 50% 80%; animation: city-drift 9s ease-out both; }
+.tall .city-pic { height: 100%; object-position: 50% 30%; }
+@keyframes city-drift { from { scale: 1; } to { scale: 1.08; } } /* it comes slowly nearer */
 
 .brand { position: absolute; top: 14px; inset-inline-start: 14px; z-index: 1; display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 9px; border: 1px solid var(--pill-line); border-radius: 14px; background: var(--pill); color: var(--ink); font: 500 12.5px var(--font-text); --spark: #f0a818; cursor: pointer; }
 
@@ -24,6 +23,6 @@
 
 @media (max-width: 860px) {
   .city-head { height: 232px; }
-  .city-pic, .plain-photo .city-pic { height: 100%; object-position: 50% 100%; }
-  .city-head::after, .plain-photo::after { background: var(--words); }
+  .city-pic, .tall .city-pic { height: 100%; object-position: 50% 80%; }
+  .city-photo::after, .city-photo.tall::after { background: var(--words); }
 }

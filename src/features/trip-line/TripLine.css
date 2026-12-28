@@ -3,8 +3,6 @@
 .strip { position: relative; padding: 14px 46px 10px 42px; }
 .strip-line { position: relative; height: 98px; }
 .strip-line::before { content: ''; position: absolute; inset-inline: 0; top: 41px; height: 5px; border-radius: 3px; background: var(--gold); transform-origin: 0 50%; animation: strip-draw 0.9s ease-out both; }
-/* The part that is driven in the dark */
-.strip-night { position: absolute; top: 41px; height: 5px; border-radius: 3px; background: var(--night); animation: fade-in 0.5s 0.7s ease backwards; }
 @keyframes strip-draw { from { transform: scaleX(0); } }
 
 /* A town: a ring on the line, the name and the km below. .stop = a stop of the trip */
@@ -44,7 +42,7 @@
 @media (min-width: 1000px) {
   .strip { position: fixed; right: 249px; bottom: 24px; left: 348px; max-width: 660px; margin-inline: auto; padding: 11px 48px 8px; border-radius: 22px; background: var(--paper); box-shadow: var(--lift-1); animation: rise-in 0.5s var(--spring) both; }
   .strip-line { height: 83px; }
-  .strip-line::before, .strip-night { top: 33px; height: 4px; }
+  .strip-line::before { top: 33px; height: 4px; }
   .strip-town { top: 28.5px; }
   .strip-town i { left: -6.5px; width: 13px; height: 13px; border-width: 3.5px; }
   .strip-town.mid i { left: -4.5px; width: 9px; height: 9px; border-width: 2px; }

@@ -1,8 +1,8 @@
 /* The LIGHT theme. Change a colour here and it changes everywhere in the app.
    dark.css has the same names with the dark values.
-   The plan (Itinerary) is a picture to send or print, so it is always light. */
+   The picture of the plan is sent and printed, so it is always light. */
 :root,
-.stops-itinerary {
+.itinerary-picture {
   color-scheme: light;
 
   /* Cards and boxes */
@@ -13,7 +13,6 @@
   --raised-hover: rgba(201, 162, 74, 0.14);
   --mist: #eaf1ef; /* round buttons and boxes on a card */
   --box: #ffffff; /* white boxes and second buttons */
-  --window: linear-gradient(160deg, rgba(255, 255, 255, 0.97), rgba(243, 244, 247, 0.96)); /* around the plan */
   --note: #0b1f3a; /* short messages and map labels, with white words */
   --highlight: #f8f2e3; /* the places to visit, the best route */
   --highlight-strong: #f3e9d2;
@@ -45,11 +44,6 @@
   --gold-text: #7c5a14;
   --gold-icon: #a57f2c;
   --navy: #0b1f3a; /* words on gold */
-
-  /* The road that is driven in the dark */
-  --night: #2c3f8f;
-  --night-text: #ffffff;
-  --night-box: #e9edf9;
 
   /* From and To */
   --from: #0c8048;

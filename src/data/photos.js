@@ -108,6 +108,24 @@ export function cityPhoto(name) {
   return own(CITY_CREDITS, key) ? CITY_FILES[key] || null : null;
 }
 
+/** All pictures of a city for the slideshow of the search card: the wide one, then its famous places. Empty when there are none. */
+export function cityPhotos(name) {
+  const first = cityPhoto(name);
+  if (!first) return [];
+  const key = cityKey(name);
+  const places = famousIn(name).map((_, n) => `${key}-${n}`);
+  return [first, ...places.filter((k) => own(PLACE_CREDITS, k) && PLACE_FILES[k]).map((k) => PLACE_FILES[k])];
+}
+
+/** One wide picture of every city that has one, in a new order each time. */
+export function allCityPhotos() {
+  return Object.keys(CITY_CREDITS)
+    .map((city) => ({ photo: cityPhoto(city), order: Math.random() }))
+    .filter((x) => x.photo)
+    .sort((a, b) => a.order - b.order)
+    .map((x) => x.photo);
+}
+
 // Where the subject of a photo is, from left to right in percent, for narrow cards. In the middle when it is not here.
 const FOCUS = {
   'agra-1': 24, 'jaipur-1': 100, 'jaipur-3': 53, 'jaipur-4': 20, 'varanasi-1': 0, 'varanasi-2': 100, 'varanasi-4': 74, 'mumbai-1': 4,

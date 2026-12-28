@@ -1,9 +1,0 @@
-/* The window with the plan, and its buttons. */
-.stops-modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background: var(--shade-soft); backdrop-filter: blur(10px) saturate(130%); animation: fade-in 0.22s ease-out; }
-.stops-modal-card { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 420px; max-height: 100%; padding: 18px; border: 1px solid rgba(201, 162, 74, 0.45); border-radius: 24px; background: var(--window); box-shadow: var(--lift-window); animation: stops-card-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
-@keyframes stops-card-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
-
-.stops-modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
-.stops-modal-actions button { min-width: 112px; padding: 10px 20px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #f3e3b5, #d9b25c 55%, #c9a24a); color: var(--navy); font-size: 14px; font-weight: 700; letter-spacing: 0.3px; box-shadow: 0 8px 20px rgba(201, 162, 74, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6); cursor: pointer; transition: transform 0.15s ease, filter 0.15s ease; }
-.stops-modal-actions button:hover { transform: translateY(-1px); filter: brightness(1.04); }
-.stops-modal-actions button.ghost { border: 1px solid var(--line-strong); background: var(--box); color: var(--ink); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }

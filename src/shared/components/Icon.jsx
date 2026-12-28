@@ -40,6 +40,9 @@ export default function Icon({ name, size = 16 }) {
   );
 }
 
+/** Only the shape, for a canvas. */
+export const iconPath = (name) => PATHS[name];
+
 /** The same icon as HTML text, for the map's own markers. */
 export const iconSvg = (name, size = 16) =>
   `<svg class="icon" viewBox="0 0 32 32" width="${size}" height="${size}" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="${PATHS[name]}"/></svg>`;

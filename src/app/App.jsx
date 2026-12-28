@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { STORAGE } from '@/config/storageKeys.js';
-import { useNightDrive } from '@/features/day-night/useNightDrive.js';
 import FamousPlaces from '@/features/famous-places/FamousPlaces.jsx';
 import RouteMap from '@/features/map/RouteMap.jsx';
 import NearbyButtons from '@/features/nearby/NearbyButtons.jsx';
 import NearbyList from '@/features/nearby/NearbyList.jsx';
 import { useNearby } from '@/features/nearby/useNearby.js';
+import { usePermits } from '@/features/permits/usePermits.js';
 import PhotoCredits from '@/features/photo-credits/PhotoCredits.jsx';
 import PhotoCreditsLink from '@/features/photo-credits/PhotoCreditsLink.jsx';
 import RecentPlans from '@/features/recent-plans/RecentPlans.jsx';
@@ -46,7 +46,7 @@ export default function App() {
   const recent = useRecentPlans({ tidyName, showToast });
   const trip = useTrip({ recent, rememberPlace, showToast });
   const nearby = useNearby({ road: trip.road, tripKey: trip.tripKey });
-  const night = useNightDrive({ path: nearby.path, line: trip.freshRoad ? nearby.line : null, clock: trip.clock, stops: trip.stops, road: trip.freshRoad, times: trip.times });
+  const permits = usePermits({ path: nearby.path, road: trip.freshRoad });
   const chosen = useChosenPlace({ tripKey: trip.tripKey, nearby, stops: trip.stops, removeStop: trip.removeStop, showToast });
   const [creditsOpen, setCreditsOpen] = useState(false); // the list of photographers
   const [tourOpen, setTourOpen] = useState(() => !load(STORAGE.tourSeen, false) && !hasTrip(window.location.hash)); // a shared trip is shown first
@@ -72,7 +72,7 @@ export default function App() {
         stops={shown ? trip.stops : NO_STOPS}
         road={trip.road}
         roadFailed={Boolean(trip.roadError)}
-        night={shown ? night : null}
+        permits={permits}
         focus={shown ? chosen.focus : null}
         onPick={chosen.showPlace}
         sheet={shown ? chosen.sheet : null}
@@ -118,7 +118,7 @@ export default function App() {
             places={places}
             clock={trip.clock}
             times={trip.times}
-            night={night}
+            permits={permits}
             onLeave={trip.setLeave}
             onStay={trip.setStay}
             road={trip.freshRoad}
@@ -134,7 +134,6 @@ export default function App() {
           <TripLine
             line={trip.freshRoad ? nearby.line : null}
             times={trip.times}
-            night={night}
             found={nearby.strip}
             kind={nearby.kind}
             focus={chosen.focus}
