@@ -23,15 +23,6 @@
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1) !important;
 }
 
-.app[data-theme="dark"] .brand {
-  background: linear-gradient(120deg, #0f172a, #475569 70%, #9a7524);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
 .app[data-theme="dark"] .field-label,
 .app[data-theme="dark"] .summary-item .label {
   color: #6b7280;

@@ -4,16 +4,26 @@
 .route-badge-wrapper { background: none; border: none; }
 .route-badge {
   transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
   white-space: nowrap;
-  color: #fff;
+  color: #0b1f3a;
   font-weight: 700;
-  font-size: 12px;
-  padding: 6px 12px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  padding: 7px 13px 7px 11px;
+  border: 1px solid rgba(11, 31, 58, 0.12);
   border-radius: 999px;
-  background: linear-gradient(90deg, rgb(37,99,235), rgb(139,92,246), rgb(236,72,153));
-  box-shadow: 0 6px 16px rgba(139,92,246,.45);
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(11, 31, 58, 0.24);
   animation: emoji-pop .4s cubic-bezier(.3,1.4,.6,1) both;
 }
+
+/* The point that travels ahead of the line while a new route is drawn */
+.route-head { fill: #0b1f3a; stroke: #ffffff; stroke-width: 3; }
+.route-badge .icon { color: #a57f2c; }
 
 /* Moving icons pop in when their option is selected */
 .moving-icon { animation: emoji-pop .4s cubic-bezier(.3,1.4,.6,1) both; }

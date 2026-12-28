@@ -6,7 +6,7 @@
  * Uses only Node built-ins (Node 18+).
  */
 import http from 'node:http';
-import { handleRoutes, handlePlaces, handleStations, handleSights, handleRoad, handleStats } from '../lib/handlers.mjs';
+import { handleRoutes, handlePlaces, handleStations, handleSights, handleAlong, handleRoad, handleStats } from '../lib/handlers.mjs';
 import { KEYS } from '../lib/google.mjs';
 import { rateLimit, clientIp, rateLimitedResult } from '../lib/rateLimit.mjs';
 import { handleTranslate } from '../lib/translate.mjs';
@@ -17,6 +17,7 @@ const ROUTES = {
   '/api/places': handlePlaces,
   '/api/stations': handleStations,
   '/api/sights': handleSights,
+  '/api/along': handleAlong,
   '/api/road': handleRoad,
   '/api/stats': handleStats,
   '/api/translate': handleTranslate,

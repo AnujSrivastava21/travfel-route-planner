@@ -33,6 +33,11 @@ export function addRecentPlan(list, plan) {
   return capRecent([fresh, ...list.filter((p) => planKey(p) !== key)]);
 }
 
+/** Changes the saved copy of one route (its stops, for example). Its position, star and name stay the same. */
+export function updatePlan(list, key, changes) {
+  return list.map((p) => (planKey(p) === key ? { ...p, ...changes } : p));
+}
+
 /** Gives a trip its own name (e.g. "Kashmir trip"). An empty name goes back to showing From → To. */
 export function renamePlan(list, id, name) {
   const clean = name.trim().slice(0, 40) || undefined;

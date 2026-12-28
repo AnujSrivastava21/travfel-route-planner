@@ -72,9 +72,10 @@ export async function lookupPlace(text) {
 /**
  * Places along the way for one search, such as "saffron farm Pampore".
  * Returns [{ name, address, lat, lng }]. Throws with a readable message when the server cannot answer.
+ * With famous, only tourist attractions, the most reviewed first.
  */
-export async function fetchSights(query, max = 5) {
-  const res = await fetch(`/api/sights?${new URLSearchParams({ q: query, max })}`);
+export async function fetchSights(query, max = 5, famous = false) {
+  const res = await fetch(`/api/sights?${new URLSearchParams({ q: query, max, ...(famous && { famous: 1 }) })}`);
   const body = await res.json().catch(() => ({}));
   if (res.status === 404) {
     throw new Error('The Stops feature is not on the server yet. Stop the server (Ctrl+C) and run npm run server again.');
@@ -112,6 +113,20 @@ export async function fetchRouteChoices(from, to) {
   }
   if (!res.ok) throw new Error(body.error || `server returned ${res.status}`);
   return body.routes || [];
+}
+
+/**
+ * Places of one kind ('petrol', 'food', 'hotels' or 'ev') near one part of the route, given as an encoded polyline.
+ * Returns [{ name, address, lat, lng, googleId }].
+ */
+export async function fetchAlong(kind, line) {
+  const res = await fetch(`/api/along?${new URLSearchParams({ kind, line })}`);
+  const body = await res.json().catch(() => ({}));
+  if (res.status === 404) {
+    throw new Error('This search is not on the server yet. Stop the server (Ctrl+C) and run npm run server again.');
+  }
+  if (!res.ok) throw new Error(body.error || `server returned ${res.status}`);
+  return body.places || [];
 }
 
 const stationCache = new Map(); // "city|kind" → station, or null when none exists

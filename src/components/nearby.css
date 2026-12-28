@@ -1,0 +1,131 @@
+/* Trip tools: compare routes, and petrol, food, hotels and EV charging along the route. */
+.trip-tools { margin-top: 0; }
+.near-kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 10px; }
+.near-kinds button {
+  padding: 8px 0 4px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #0b1f3a;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.near-kinds button:disabled { opacity: 0.5; cursor: default; }
+/* The same stamp as in the famous places card: grey, and navy with gold when it is on */
+.near-stamp {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 6px;
+  border-radius: 14px;
+  background: #e6ebf2;
+  color: #0b1f3a;
+  transition: scale 0.25s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+.near-kinds button:not(:disabled, .on):hover .near-stamp { background: #d8e0ea; }
+.near-kinds button:active .near-stamp { scale: 0.92; }
+.near-kinds button.on .near-stamp { background: #0b1f3a; color: #e3c477; }
+.near-kinds .near-compare {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-bottom: 4px;
+  padding: 0 10px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: #ffffff;
+  font-size: 13px;
+}
+.near-kinds .near-compare:hover { border-color: #0b1f3a; }
+[data-theme='dark'] .near-kinds button:not(.near-compare) { color: inherit; }
+.near-status { margin: 8px 0 0; font-size: 13px; }
+.near-status.warn { color: #b45309; }
+.near-list { max-height: 340px; margin-top: 10px; overflow: auto; }
+.near-list ul { margin: 0 0 8px; padding: 0; list-style: none; }
+.near-list li { display: flex; align-items: center; gap: 6px; padding: 8px 2px; border-top: 1px solid rgba(100, 116, 139, 0.25); }
+.near-list li:first-child { border-top: 0; }
+.near-info { flex: 1; min-width: 0; }
+.near-info strong { display: block; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.near-info span { display: block; font-size: 12px; }
+.near-info .near-address { overflow: hidden; opacity: 0.7; text-overflow: ellipsis; white-space: nowrap; }
+/* The name of each section of the trip stays in view while its places scroll */
+.near-list .near-section {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  margin-bottom: 4px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: #e8ecf2;
+  color: #0b1f3a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+.near-section::before { content: '▸'; transition: transform 0.15s; }
+.near-section[aria-expanded='true']::before { transform: rotate(90deg); }
+.near-section:disabled { cursor: default; opacity: 0.6; }
+.near-count { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.near-list a,
+.near-list li button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  border-radius: 9px;
+  background: #ffffff;
+  color: #0b1f3a;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.near-list li button.on { background: #c9a24a; border-color: #c9a24a; }
+
+.near-pin {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border: 2px solid #0b1f3a;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0b1f3a;
+  font-size: 14px;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+}
+.near-popup strong { display: block; font-size: 13px; }
+.near-popup span { font-size: 12px; }
+
+/* The two cards scroll together when they are taller than the screen. */
+.results-wrap { overflow-y: auto; }
+.results-wrap > .stops-panel { flex: none; }
+
+/* Wide screens: the map's own buttons move beside the cards, so they do not cover them. */
+@media (min-width: 721px) {
+  .app:has(.results-wrap) .leaflet-bottom.leaflet-right,
+  .app:has(.results-wrap) .compass { right: 392px; }
+}
+@media (min-width: 721px) and (max-width: 960px) {
+  .app:has(.results-wrap) .compass,
+  .app:has(.results-wrap) .leaflet-control-scale,
+  .app:has(.results-wrap) .leaflet-control-zoom { display: none; }
+}

@@ -1,65 +1,105 @@
-/* Welcome pop-up: what the app can do. Uses the modal shell from stops.css. */
-.welcome-card {
-  max-width: 560px;
-  gap: 14px;
-  padding: 22px;
-  max-height: 88vh;
-  overflow: auto;
-}
-.welcome-head h2 {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 700;
-  color: #0f172a;
-  letter-spacing: 0.2px;
-}
-.welcome-head p {
-  margin: 4px 0 0;
-  font-size: 13.5px;
-  color: #64748b;
-}
-.welcome-list {
-  list-style: none;
-  margin: 0;
+/* Welcome tour: one step at a time, in a modal dialog over the whole app. */
+.tour {
+  width: min(580px, calc(100vw - 20px), calc((100dvh - 260px) * 1.45 + 64px)); /* shrinks on short screens, so all of it stays visible */
+  max-height: calc(100dvh - 32px);
+  margin: auto;
   padding: 0;
-  display: grid;
-  gap: 10px;
-}
-.welcome-list li {
-  display: grid;
-  gap: 2px;
-  padding: 12px 14px;
-  border-radius: 14px;
+  border: 1px solid rgba(201, 162, 74, 0.45);
+  border-radius: 24px;
   background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  color: #0f172a;
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.35);
 }
-.welcome-list strong {
-  font-size: 14px;
-  color: #7c5a14;
-  font-weight: 700;
+.tour::backdrop { background: rgba(15, 23, 42, 0.5); }
+.tour-card { padding: 14px 32px 16px; }
+.tour-top { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #64748b; }
+.tour-skip {
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: #475569;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
-.welcome-list span {
-  font-size: 13px;
-  color: #334155;
-  line-height: 1.45;
+/* The screenshot, with an arrow on each side */
+.tour-stage { position: relative; margin-top: 10px; touch-action: pan-y; }
+.tour-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  box-sizing: border-box;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 14px;
+  background: #e5e7eb;
+}
+.tour-stage [hidden] { display: none; }
+.tour-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #0b1f3a;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.4);
+  cursor: pointer;
+}
+.tour-arrow:hover { background: #1c3a63; }
+.tour-arrow.prev { inset-inline-start: -23px; }
+.tour-arrow.next { inset-inline-end: -23px; }
+[dir='rtl'] .tour-arrow svg { transform: scaleX(-1); }
+.tour-caption { min-height: 78px; padding: 14px 4px 0; text-align: center; }
+.tour-caption h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; color: #0b1f3a; }
+.tour-caption p { margin: 0; font-size: 14px; line-height: 1.45; color: #334155; }
+.tour-foot { display: grid; place-items: center; min-height: 46px; margin-top: 8px; }
+.tour-dots { display: flex; gap: 7px; }
+.tour-dots span { width: 8px; height: 8px; border-radius: 50%; background: #d5dae2; }
+.tour-dots span.on { background: #c9a24a; }
+.tour-done {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: #0b1f3a;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-/* The small ? button that brings the pop-up back */
-.welcome-help {
-  position: fixed;
-  right: 14px;
-  bottom: 14px;
-  z-index: 900;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 1px solid rgba(201, 162, 74, 0.5);
+/* A phone held sideways: the picture on one side, the words on the other */
+@media (max-height: 500px) and (min-width: 560px) {
+  .tour { width: min(760px, calc(100vw - 32px)); }
+  .tour-card {
+    display: grid;
+    grid-template-columns: min(400px, calc((100dvh - 80px) * 1.33)) 1fr;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 40px;
+  }
+  .tour-stage { grid-column: 1; grid-row: 1 / 4; align-self: center; margin: 0; }
+  .tour-top, .tour-caption, .tour-foot { grid-column: 2; }
+  .tour-caption { align-self: center; min-height: 0; }
+}
+
+/* The ? button in the top bar that opens the tour again */
+.tour-help {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 1px solid rgba(201, 162, 74, 0.6);
+  border-radius: 50%;
   background: #ffffff;
   color: #7c5a14;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
 }
-.welcome-help:hover { transform: translateY(-1px); }

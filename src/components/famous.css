@@ -1,0 +1,93 @@
+/* Famous places of the destination: a card that hangs under the search card. */
+.famous {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: -1px;
+  right: -1px;
+  z-index: 1;
+  overflow: hidden;
+  border: 1px solid rgba(11, 31, 58, 0.1);
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--p-navy);
+  box-shadow: 0 18px 44px rgba(11, 31, 58, 0.2);
+}
+.famous header { display: flex; justify-content: space-between; gap: 8px; padding: 13px 8px 10px 14px; }
+.famous h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 700; line-height: 1.25; }
+.famous header p { margin: 2px 0 0; font-size: 12px; color: var(--p-muted); }
+.famous-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--p-muted);
+  cursor: pointer;
+}
+.famous-close:hover { background: #eef1f5; color: var(--p-navy); }
+.famous ul { max-height: max(150px, calc(100vh - 500px)); margin: 0; padding: 0 6px 6px; overflow: auto; list-style: none; }
+.famous-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.famous-row:hover { background: #f1f4f8; }
+/* The stamp: a silhouette of the building, navy on map grey, gold once the place is in the plan */
+.famous-stamp { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 10px; background: #e6ebf2; color: var(--p-navy); }
+.famous-stamp svg { width: 29px; height: 29px; }
+.famous-text { flex: 1; min-width: 0; }
+.famous-text strong { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+.famous-text > span { font-size: 12px; color: var(--p-muted); }
+.famous-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border: 1.5px solid rgba(11, 31, 58, 0.22);
+  border-radius: 50%;
+}
+.famous-row:hover .famous-mark { border-color: var(--p-navy); }
+.famous-row[aria-pressed='true'] .famous-stamp { background: var(--p-navy); color: #e3c477; }
+.famous-row[aria-pressed='true'] .famous-mark { border-color: var(--p-gold); background: var(--p-gold); color: var(--p-navy); }
+.famous-row[aria-busy='true'] .famous-mark { border-color: rgba(11, 31, 58, 0.15); border-top-color: var(--p-navy); animation: famous-wait 0.7s linear infinite; }
+.famous-row[aria-busy='true'] .famous-mark svg { visibility: hidden; }
+@keyframes famous-wait { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .famous-row[aria-busy='true'] .famous-mark { animation-duration: 3s; } }
+
+/* Recent plans folds to its title while the card is open, because both stand on the left. */
+.recent-panel.folded { z-index: 500; padding-block: 10px; }
+.recent-panel.folded.peek { z-index: 1100; padding-block: 14px; }
+.recent-fold {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.recent-fold::after { content: '▴'; font-size: 11px; }
+.peek .recent-fold::after { content: '▾'; }
+
+/* Phones: the card is part of the search card, which scrolls. */
+@media (max-width: 720px) {
+  .famous { position: static; margin-top: 12px; box-shadow: none; }
+  .famous ul { max-height: none; }
+  .app .search-card:has(.famous) { max-height: calc(100dvh - 130px) !important; }
+}

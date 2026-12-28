@@ -1,37 +1,21 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { fetchSights } from '../services/routeApi.js';
-import { haversineKm } from '../utils/geo.js';
+import { loadFamous, locateFamous } from '../services/famous.js';
+import { distanceToPathKm, haversineKm } from '../utils/geo.js';
+import { decodePolyline } from '../utils/polyline.js';
 import { fmtDur, fmtKm } from '../utils/format.js';
 import { elementToPng } from '../utils/elementImage.js';
 import { useI18n } from '../i18n/I18n.jsx';
+import Icon from './icons.jsx';
 import './stops.css';
 
 const MAX_QUERIES = 6;
 
-// Line icons for the itinerary buttons (they use the button's text colour).
-const iconProps = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' };
-const IconShare = () => (
-  <svg {...iconProps}>
-    <circle cx="18" cy="5" r="3" />
-    <circle cx="6" cy="12" r="3" />
-    <circle cx="18" cy="19" r="3" />
-    <path d="M8.6 13.5l6.8 4" />
-    <path d="M15.4 6.5l-6.8 4" />
-  </svg>
-);
-const IconDownload = () => (
-  <svg {...iconProps}>
-    <path d="M12 4v11" />
-    <path d="M7 10l5 5 5-5" />
-    <path d="M5 20h14" />
-  </svg>
-);
-const IconClose = () => (
-  <svg {...iconProps}>
-    <path d="M6 6l12 12" />
-    <path d="M18 6L6 18" />
-  </svg>
-);
+// A place counts as "not on your route" when it is further from the route line than this share of the trip,
+// but never less than FAR_MIN_KM or more than FAR_MAX_KM. Delhi to Agra (about 180 km) allows about 18 km.
+const FAR_SHARE = 0.1;
+const FAR_MIN_KM = 10;
+const FAR_MAX_KM = 50;
 
 /** Stable id for a place, so the same place is recognised across searches. */
 export const placeId = (p) => `${p.name}|${p.lat}|${p.lng}`;
@@ -40,12 +24,15 @@ export const placeId = (p) => `${p.name}|${p.lat}|${p.lng}`;
  * Route builder: the route runs From → stops → To. Search for places, then click one to add it.
  * The parent puts each new stop where it adds the least distance. Click a stop again to remove it.
  */
-export default function StopsPanel({ from, to, stops = [], places = [], fromLocal = [], toLocal = [], onAdd, onAddAt, onAddLocal, onRemoveLocal, onRemove, road, roadLoading = false, roadError = null }) {
+export default function StopsPanel({ from, to, stops = [], places = [], fromLocal = [], toLocal = [], onAdd, onAddAt, onAddLocal, onRemoveLocal, onRemove, getLink, onToast, road, roadLoading = false, roadError = null }) {
   const [text, setText] = useState('');
   const [groups, setGroups] = useState([]); // [{ query, places, error }]
   const [loading, setLoading] = useState(false);
   const [shareError, setShareError] = useState(null);
+  const [linkText, setLinkText] = useState(null); // the link to copy by hand, when the browser blocks copying
   const [viewing, setViewing] = useState(false); // View Itinerary is open
+  const [askFar, setAskFar] = useState(null); // id of the far place the user is being asked about, if any
+  const inputRef = useRef(null);
   const captureRef = useRef(null); // a hidden copy of the itinerary card, used to make the picture
   const { t } = useI18n();
   // A city or town (locality or administrative area), as opposed to a sight, shop or station.
@@ -64,29 +51,32 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
     if (toLocal.some((l) => l.id === id)) return 'to';
     return stops.find((s) => (s.local || []).some((l) => l.id === id))?.id ?? null;
   };
-  // Tourist places near each stop, loaded when its arrow is opened. Keyed by the stop's id.
-  const [sights, setSights] = useState({}); // { [stopId]: { loading, places } }
+  // Tourist places near each row, loaded when its arrow is opened. Keyed by 'from', 'to' or the stop's id.
+  const [sights, setSights] = useState({}); // { [rowKey]: { loading, places, error } }
   const [openStop, setOpenStop] = useState(null); // the stop whose dropdown is open, if any
-  function loadSights(stop) {
-    if (sights[stop.id]) return;
-    setSights((s) => ({ ...s, [stop.id]: { loading: true, places: [] } }));
-    fetchSights(`tourist attractions near ${stop.name}`)
-      .then((list) => setSights((s) => ({ ...s, [stop.id]: { loading: false, places: list || [] } })))
-      .catch(() => setSights((s) => ({ ...s, [stop.id]: { loading: false, places: [] } })));
+  function loadSights(rowKey, name) {
+    const known = sights[rowKey];
+    if (known && !known.error) return; // a failed search is tried again when the arrow is reopened
+    const put = (value) => setSights((s) => ({ ...s, [rowKey]: value }));
+    put({ loading: true, places: [], error: null });
+    loadFamous(name)
+      .then((list) => put({ loading: false, places: list, error: null }))
+      .catch((err) => put({ loading: false, places: [], error: err.message }));
   }
 
-  // The choices under a stop: tourist places only. City and town names are left out, and so are places already on the route.
-  function touristOptions(stop) {
+  // The choices under a row (at most 5): tourist places only. City and town names are left out, and so are places already on the route.
+  function touristOptions(rowKey) {
+    const here = new Set(localsOf(rowKey).map((l) => l.name));
     const cityNames = new Set(
       [from?.name, to?.name, ...stops.map((s) => s.name), ...places.map((p) => p.name)].filter(Boolean)
     );
     const seen = new Set();
-    return (sights[stop.id]?.places || []).filter((p) => {
+    return (sights[rowKey]?.places || []).filter((p) => {
       const id = placeId(p);
-      if (p.lat == null || isAdded(p) || cityNames.has(p.name) || seen.has(id)) return false;
+      if (here.has(p.name) || isAdded(p) || isCity(p) || cityNames.has(p.name) || seen.has(id)) return false;
       seen.add(id);
       return true;
-    });
+    }).slice(0, 5);
   }
 
   // Search as you type: when you pause for a moment, the places are looked up. No Find button needed.
@@ -125,6 +115,42 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
   const legs = road?.legs?.length === points.length - 1 ? road.legs : null;
   const legKm = (i) => (legs ? legs[i].distance : haversineKm(points[i], points[i + 1]));
 
+  // The route line: the road when Google gave one, otherwise straight lines between the points.
+  const routePath = useMemo(
+    () => (road?.encodedPath ? decodePolyline(road.encodedPath) : [from, ...stops, to].map((p) => [p.lat, p.lng])),
+    [road, from, to, stops]
+  );
+  const farLimitKm = Math.min(FAR_MAX_KM, Math.max(FAR_MIN_KM, haversineKm(from, to) * FAR_SHARE));
+  // How far a place is from the route in km when it is too far to be on the way, otherwise null.
+  function farKm(p) {
+    if (p.lat == null || p.lng == null || isAdded(p)) return null;
+    const away = distanceToPathKm(p, routePath);
+    return away > farLimitKm ? away : null;
+  }
+
+  function clearSearch() {
+    setText('');
+    setGroups([]);
+    setAskFar(null);
+  }
+
+  function addPlace(p) {
+    clearSearch(); // hide the results once a place is picked
+    if (isCity(p) || !stops.length) onAdd(p); // a city becomes a stop on the route
+    else onAddLocal(p); // a local place: attach it to the nearest row by coordinates
+  }
+
+  // A click on a search result: removes an added place, asks first about a far one, adds any other.
+  function pickPlace(p) {
+    const owner = ownerOf(p);
+    if (owner || isAdded(p)) {
+      clearSearch();
+      if (owner) onRemoveLocal(owner, placeId(p));
+      else onRemove(placeId(p));
+    } else if (farKm(p) != null) setAskFar(placeId(p));
+    else addPlace(p);
+  }
+
   // The picture (a PNG Blob) of the View Itinerary card, exactly as it looks on screen.
   function makeImage() {
     return elementToPng(captureRef.current);
@@ -148,6 +174,26 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
       await navigator.share({ files: [file], title: `${from.name} to ${to.name}` });
     } else {
       download(blob);
+    }
+  }
+
+  // Share a link to this trip: the share sheet on phones and tablets, otherwise the link is copied.
+  async function shareLink() {
+    const url = getLink();
+    setLinkText(null);
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      try {
+        await navigator.share({ title: `${from.name} → ${to.name}`, url });
+        return;
+      } catch (err) {
+        if (err.name === 'AbortError') return; // the user closed the share sheet
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      onToast(t('linkCopied'));
+    } catch {
+      setLinkText(url); // copying is blocked: show the link, so it can be copied by hand
     }
   }
 
@@ -223,14 +269,16 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
   const summary = roadLoading
     ? 'Drawing the route…'
     : road
-      ? `🛣️ ${fmtKm(road.distance)} · ${fmtDur(road.duration)}`
+      ? `${fmtKm(road.distance)} · ${fmtDur(road.duration)}`
       : `Straight line: ${roadError || 'no road route found'}`;
 
   return (
     <section className="stops-panel" aria-label="Route with stops">
       <div className="stops-head">
         <h3>{t('yourRoute')}</h3>
-        <span className="stops-route">{summary}</span>
+        <span className="stops-route">
+          {road && !roadLoading && <Icon name="road" size={13} />} {summary}
+        </span>
       </div>
 
       <ol className="stops-order">
@@ -241,6 +289,8 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
           // Every row (From, each stop, To) has its own dropdown of attached places.
           const rowKey = isFrom ? 'from' : isTo ? 'to' : stop.id;
           const rowLocals = localsOf(rowKey);
+          const rowSights = sights[rowKey];
+          const options = openStop === rowKey ? touristOptions(rowKey) : [];
           return (
             <Fragment key={`${p.name}-${idx}`}>
               <li className={isFrom || isTo ? 'stops-end' : undefined}>
@@ -253,13 +303,20 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
                   aria-expanded={openStop === rowKey}
                   aria-label={`Places in ${p.name}`}
                   title={`Places in ${p.name}`}
-                  onClick={() => setOpenStop(openStop === rowKey ? null : rowKey)}
+                  onClick={() => {
+                    if (openStop === rowKey) {
+                      setOpenStop(null);
+                      return;
+                    }
+                    setOpenStop(rowKey);
+                    loadSights(rowKey, p.name);
+                  }}
                 >
                   {rowLocals.length > 0 && <span className="stops-count">{rowLocals.length}</span>}
                 </button>
                 {stop && (
                   <button type="button" className="stops-x" onClick={() => onRemove(stop.id)} aria-label={`Remove ${stop.name}`}>
-                    ×
+                    <Icon name="close" size={11} />
                   </button>
                 )}
               </li>
@@ -270,9 +327,32 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
                       <span>↳ {l.name}</span>
                       <span className="stops-local-km">{fmtKm(haversineKm(p, l))} away</span>
                       <button type="button" className="stops-x" onClick={() => onRemoveLocal(rowKey, l.id)} aria-label={`Remove ${l.name}`}>
-                        ×
+                        <Icon name="close" size={11} />
                       </button>
                     </div>
+                  ))}
+                  {rowSights?.loading && <div className="stops-empty">{t('searching')}</div>}
+                  {rowSights?.error && <div className="stops-error">{rowSights.error}</div>}
+                  {rowSights && !rowSights.loading && !rowSights.error && !options.length && !rowLocals.length && (
+                    <div className="stops-empty">{t('noPlaces')}</div>
+                  )}
+                  {options.map((o) => (
+                    <button
+                      key={`sight-${placeId(o)}`}
+                      type="button"
+                      className="stops-pick"
+                      onClick={async () => {
+                        try {
+                          const { lat, lng, address } = await locateFamous(o, p);
+                          onAddLocal({ name: o.name, address, lat, lng }, rowKey);
+                        } catch {
+                          onToast(t('famousFail', { place: o.name }));
+                        }
+                      }}
+                      title={o.address || o.name}
+                    >
+                      + {o.name}
+                    </button>
                   ))}
                 </li>
               )}
@@ -289,15 +369,25 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
 
       <div className="stops-actions">
         <button type="button" className="stops-share" onClick={viewImage}>
-          View Itinerary
+          <Icon name="plan" /> View Itinerary
+        </button>
+        <button type="button" className="stops-share" onClick={shareLink}>
+          <Icon name="share" /> {t('shareLink')}
         </button>
       </div>
+      {linkText && (
+        <input className="stops-link" readOnly value={linkText} aria-label={t('linkManual')} title={t('linkManual')} onFocus={(e) => e.target.select()} autoFocus />
+      )}
       {shareError && <div className="stops-error">{shareError}</div>}
 
       <form onSubmit={(e) => e.preventDefault()} className="stops-form">
         <input
+          ref={inputRef}
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => {
+            setText(e.target.value);
+            setAskFar(null);
+          }}
           placeholder={t('stopsPlaceholder')}
           aria-label={t('stopsPlaceholder')}
         />
@@ -311,21 +401,15 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
           {!g.error && g.places.length === 0 && <div className="stops-empty">{t('noPlaces')}</div>}
           {g.places.length > 0 && (
             <ul>
-              {g.places.slice(0, 4).map((p, i) => (
+              {g.places.slice(0, 4).map((p, i) => {
+                const away = farKm(p);
+                return (
                 <li key={`${p.name}-${i}`}>
                   <div className="stops-row">
                     <button
                       type="button"
                       className={`stops-pick${isAdded(p) ? ' on' : ''}`}
-                      onClick={() => {
-                        setText('');
-                        setGroups([]); // hide the results once a place is picked
-                        const owner = ownerOf(p);
-                        if (owner) onRemoveLocal(owner, placeId(p));
-                        else if (stops.some((s) => s.id === placeId(p))) onRemove(placeId(p));
-                        else if (isCity(p) || !stops.length) onAdd(p); // a city becomes a stop on the route
-                        else onAddLocal(p); // a local place: attach it to the nearest row by coordinates
-                      }}
+                      onClick={() => pickPlace(p)}
                       disabled={p.lat == null}
                       title={p.lat == null ? 'No coordinates for this place' : 'Add to the route, or remove it'}
                     >
@@ -339,13 +423,36 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
                         rel="noreferrer"
                         title="Open in Google Maps"
                       >
-                        ↗
+                        <Icon name="external" size={12} />
                       </a>
                     )}
                   </div>
                   {p.address && <span className="stops-addr">{p.address}</span>}
+                  {away != null && askFar !== placeId(p) && (
+                    <span className="stops-far-tag"><Icon name="warning" size={13} /> {t('farTag', { km: fmtKm(away) })}</span>
+                  )}
+                  {away != null && askFar === placeId(p) && (
+                    <div className="stops-far" role="alert">
+                      <p><Icon name="warning" size={13} /> {t('farText', { place: p.name, km: fmtKm(away) })}</p>
+                      <div className="stops-far-actions">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            clearSearch();
+                            inputRef.current?.focus();
+                          }}
+                        >
+                          {t('farOther')}
+                        </button>
+                        <button type="button" className="ghost" onClick={() => addPlace(p)}>
+                          {t('farAdd')}
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </li>
-              ))}
+                );
+              })}
             </ul>
           )}
         </div>
@@ -356,13 +463,13 @@ export default function StopsPanel({ from, to, stops = [], places = [], fromLoca
             {renderItinerary()}
             <div className="stops-modal-actions">
               <button type="button" onClick={shareFromPreview} aria-label="Share" title="Share">
-                <IconShare />
+                <Icon name="share" size={20} />
               </button>
               <button type="button" onClick={downloadFromPreview} aria-label="Download" title="Download">
-                <IconDownload />
+                <Icon name="download" size={20} />
               </button>
               <button type="button" className="ghost" onClick={closePreview} aria-label="Close" title="Close">
-                <IconClose />
+                <Icon name="close" size={18} />
               </button>
             </div>
           </div>

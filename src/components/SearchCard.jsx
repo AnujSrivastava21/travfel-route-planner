@@ -1,5 +1,6 @@
 import CityInput from './CityInput.jsx';
 import { useI18n } from '../i18n/I18n.jsx';
+import Icon from './icons.jsx';
 import './recent.css';
 
 /** Search panel: From, To and Swap. The route is drawn as soon as both places are chosen; Search saves it to Recent plans. */
@@ -10,6 +11,8 @@ export default function SearchCard({
   onSwap, onLookupFrom, onLookupTo,
   ready, onSearch,
   theme, onToggleTheme,
+  children, // the famous places card
+  onBack = null, // phones: closes the card and shows the current route again
 }) {
   const { t } = useI18n();
   return (
@@ -22,7 +25,7 @@ export default function SearchCard({
           title={theme === 'dark' ? t('themeLight') : t('themeDark')}
           aria-label="Toggle light and dark theme"
         >
-          {theme === 'dark' ? t('themeLight') : t('themeDark')}
+          <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={14} /> {theme === 'dark' ? t('themeLight') : t('themeDark')}
         </button>
       </div>
 
@@ -38,7 +41,7 @@ export default function SearchCard({
       />
 
       <button className="swap-btn" onClick={onSwap} aria-label={t('swap')} title={t('swap')}>
-        ⇄
+        <Icon name="swap" size={15} />
       </button>
 
       <CityInput
@@ -50,11 +53,18 @@ export default function SearchCard({
         onChange={setToText}
         onSelect={setTo}
         onLookup={onLookupTo}
+        openUp
       />
 
       <button type="button" className="search-btn" onClick={onSearch} disabled={!ready} title={t('searchTitle')}>
-        {t('search')}
+        <Icon name="search" size={16} /> {t('search')}
       </button>
+      {onBack && (
+        <button type="button" className="trip-back" onClick={onBack}>
+          {t('backToRoute')}
+        </button>
+      )}
+      {children}
     </div>
   );
 }

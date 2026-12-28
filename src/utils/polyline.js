@@ -32,3 +32,23 @@ export function decodePolyline(encoded) {
   }
   return points;
 }
+
+/** The reverse of decodePolyline: [lat, lng] points → Google's encoded polyline string. */
+export function encodePolyline(points) {
+  let out = '';
+  let prev = [0, 0];
+  for (const point of points) {
+    const now = point.map((v) => Math.round(v * 1e5));
+    for (let i = 0; i < 2; i++) {
+      const diff = now[i] - prev[i];
+      let v = diff < 0 ? ~(diff << 1) : diff << 1;
+      while (v >= 0x20) {
+        out += String.fromCharCode((0x20 | (v & 0x1f)) + 63);
+        v >>= 5;
+      }
+      out += String.fromCharCode(v + 63);
+    }
+    prev = now;
+  }
+  return out;
+}

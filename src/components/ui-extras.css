@@ -67,3 +67,9 @@
 
 /* Tooltip-friendly chips */
 .chips span[title] { cursor: help; }
+
+.theme-toggle { color: #0b1f3a; }
+
+/* Icons (icons.jsx) sit on the line of the text beside them */
+.icon { display: inline-block; flex: none; vertical-align: -0.16em; }
+.search-btn .icon, .stops-share .icon, .theme-toggle .icon { margin-inline-end: 3px; }

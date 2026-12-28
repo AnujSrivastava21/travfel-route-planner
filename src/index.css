@@ -34,13 +34,7 @@ html, body, #root { height: 100%; margin: 0; font-family: 'Segoe UI', system-ui,
 
 /* ===== Search card ===== */
 .search-card { position: absolute; top: 16px; left: 16px; width: 265px; padding: 14px; z-index: 1000; }
-.brand {
-  font-size: 19px; margin: 0 0 14px; font-weight: 800; letter-spacing: -0.3px;
-  background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  background-size: 200% auto; animation: gradient-move 6s linear infinite;
-}
-@keyframes gradient-move { to { background-position: 200% center; } }
+.brand { margin: 0 0 14px; }
 
 .field { position: relative; margin-bottom: 10px; }
 .field-label { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: .04em; }
@@ -57,6 +51,8 @@ html, body, #root { height: 100%; margin: 0; font-family: 'Segoe UI', system-ui,
   background: #fff; border-radius: 12px; box-shadow: 0 14px 34px rgba(0,0,0,.18); max-height: 230px; overflow: auto; z-index: 1001;
   animation: pop-down .25s ease-out both;
 }
+.field-box { position: relative; }
+.suggestions.up { top: auto; bottom: 100%; margin: 0 0 6px; }
 @keyframes pop-down { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .suggestions li { padding: 9px 11px; border-radius: 9px; cursor: pointer; transition: background .2s, padding-left .2s; }
 .suggestions li:hover { background: linear-gradient(90deg, rgba(37,99,235,.12), rgba(236,72,153,.12)); padding-left: 16px; }

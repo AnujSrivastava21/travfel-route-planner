@@ -2,7 +2,7 @@ import { LANGUAGES } from '../i18n/strings.js';
 import { useI18n } from '../i18n/I18n.jsx';
 
 /** Slim welcome bar across the top: app name, today's date, the language picker and the sound toggle. Styled with Tailwind. */
-export default function HeroBar({ soundOn, onToggleSound }) {
+export default function HeroBar({ soundOn, onToggleSound, onOpenTour }) {
   const { t, lang, setLang } = useI18n();
   const today = new Date().toLocaleDateString(lang === 'en' ? 'en-IN' : lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   return (
@@ -23,6 +23,9 @@ export default function HeroBar({ soundOn, onToggleSound }) {
             </option>
           ))}
         </select>
+        <button type="button" className="tour-help" onClick={onOpenTour} aria-label={t('tourOpen')} title={t('tourOpen')}>
+          ?
+        </button>
       </div>
     </header>
   );

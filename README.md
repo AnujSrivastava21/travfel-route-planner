@@ -61,6 +61,7 @@ src/
 | `GET /api/routes?from&to&fromLat&fromLng&toLat&toLng&departAt` | Transit options and road estimate. Optional: `modes=train,bus`, `maxChanges=1`, `sort=fastest\|cheapest\|fewest` |
 | `GET /api/places?q=Delhi` | Find any place in India |
 | `GET /api/stations?city=Gaya&kind=train\|bus` | First railway station or bus stand in a city |
+| `GET /api/along?kind=petrol\|food\|hotels\|ev&line=…` | Places near one part of a route (an encoded polyline) |
 | `GET /api/stats` | Cache hit counts |
 
 Responses include an `X-Cache` header: `HIT`, `MISS` or `SHARED`.

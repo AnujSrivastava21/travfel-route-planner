@@ -1,12 +1,14 @@
 import { useMemo, useState, useEffect, useRef } from 'react';
+import Icon from './icons.jsx';
 
 /**
  * Text input with autocomplete from the city list.
  * - Typing an exact city name selects it immediately (the map reacts while you type).
  * - If nothing in the list matches, offers "Look up … in India" to find any real place.
+ * - openUp: the list opens above the box, so it does not cover what is below it (the Search button).
  * - Keyboard: ↑ / ↓ move, Enter picks (or looks up / searches), Escape closes.
  */
-export default function CityInput({ label, placeholder, cities, value, onChange, onSelect, onSubmit, onLookup, color }) {
+export default function CityInput({ label, placeholder, cities, value, onChange, onSelect, onSubmit, onLookup, color, openUp = false }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const wrapRef = useRef(null);
@@ -64,7 +66,7 @@ export default function CityInput({ label, placeholder, cities, value, onChange,
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setOpen(true);
-      setActive((a) => Math.min(a + 1, Math.max(suggestions.length - 1, 0)));
+      setActive((a) => Math.min(a + 1, Math.max(suggestions.length - 1 + (canLookup ? 1 : 0), 0)));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setActive((a) => Math.max(a - 1, 0));
@@ -84,38 +86,46 @@ export default function CityInput({ label, placeholder, cities, value, onChange,
         <span className="dot" style={{ background: color }} />
         {label}
       </label>
-      <input
-        className="field-input"
-        placeholder={placeholder}
-        value={value}
-        onChange={(e) => handleType(e.target.value)}
-        onFocus={() => setOpen(true)}
-        onKeyDown={handleKey}
-        aria-autocomplete="list"
-      />
-      {open && suggestions.length > 0 && (
-        <ul className="suggestions" role="listbox">
-          {suggestions.map((c, i) => (
-            <li
-              key={c.name}
-              role="option"
-              aria-selected={i === active}
-              className={i === active ? 'active' : ''}
-              onMouseDown={() => pick(c)}
-              onMouseEnter={() => setActive(i)}
-            >
-              {c.name}
-            </li>
-          ))}
-        </ul>
-      )}
-      {open && canLookup && (
-        <ul className="suggestions" role="listbox">
-          <li className="active" onMouseDown={lookup} title="Searches Google for any place in India">
-            🌐 Look up “{value.trim()}” in India
-          </li>
-        </ul>
-      )}
+      <div className="field-box">
+        <input
+          className="field-input"
+          placeholder={placeholder}
+          value={value}
+          onChange={(e) => handleType(e.target.value)}
+          onFocus={() => setOpen(true)}
+          onBlur={() => setOpen(false)}
+          onKeyDown={handleKey}
+          aria-autocomplete="list"
+        />
+        {open && (suggestions.length > 0 || canLookup) && (
+          <ul className={`suggestions${openUp ? ' up' : ''}`} role="listbox">
+            {suggestions.map((c, i) => (
+              <li
+                key={c.name}
+                role="option"
+                aria-selected={i === active}
+                className={i === active ? 'active' : ''}
+                onMouseDown={() => pick(c)}
+                onMouseEnter={() => setActive(i)}
+              >
+                {c.name}
+              </li>
+            ))}
+            {canLookup && (
+              <li
+                role="option"
+                aria-selected={active === suggestions.length}
+                className={active === suggestions.length ? 'active' : ''}
+                onMouseDown={lookup}
+                onMouseEnter={() => setActive(suggestions.length)}
+                title="Searches Google for any place in India"
+              >
+                <Icon name="globe" size={14} /> Look up “{value.trim()}” in India
+              </li>
+            )}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }
