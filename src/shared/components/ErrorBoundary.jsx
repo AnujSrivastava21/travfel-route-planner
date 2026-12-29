@@ -13,7 +13,7 @@ export default class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
-    console.error('Travel Route Planner error:', error, info.componentStack);
+    console.error('How Can I Go error:', error, info.componentStack);
   }
 
   render() {

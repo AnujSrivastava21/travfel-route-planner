@@ -4,6 +4,8 @@ import agraCard from '@/assets/trips/agra-card.webp';
 import { cityKey } from '@/data/famousPlaces.js';
 import { allCityPhotos, cityPhotos } from '@/data/photos.js';
 import { useI18n } from '@/i18n/I18n.jsx';
+import Logo from '@/shared/components/Logo.jsx';
+import CityTitle from './CityTitle.jsx';
 import { useSlideshow } from './useSlideshow.js';
 import './CityHeader.css';
 
@@ -50,7 +52,7 @@ export const Sparkle = () => (
 
 /**
  * The top of the search card: changing photos (of the chosen city, or of all India when there is none) with the headline.
- * A click on the app name starts a new, empty trip.
+ * A click on the logo starts a new, empty trip.
  */
 export default function CityHeader({ city, onNew }) {
   const { t } = useI18n();
@@ -61,14 +63,8 @@ export default function CityHeader({ city, onNew }) {
   return (
     <header className="city-head" ref={ref}>
       <FadingPhoto src={photo} />
-      <button type="button" className="brand" onClick={onNew} title={t('newTrip')}><Sparkle /> {t('brand')}</button>
-      <div className="city-title">
-        <h1>{t('cardTitle')}</h1>
-        <p>
-          {t('cardText')}{' '}
-          <svg className="strokes" viewBox="0 0 340 24" fill="currentColor" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9C96-1 236-1 340 5c-104-2-240 0-339 8zM88 11c56-1 112 3 166 11-56-4-110-7-166-8z" /></svg>
-        </p>
-      </div>
+      <button type="button" className="brand" onClick={onNew} title={t('newTrip')}><Logo /></button>
+      <CityTitle box={ref} />
     </header>
   );
 }

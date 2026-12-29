@@ -1,9 +1,9 @@
-// Offline support for the Route Planner.
+// Offline support for How Can I Go?
 // The app itself (its code, styles and page) is kept on the device after the first online visit,
 // so the app opens without a connection. Live data (/api/...) is never cached: it needs the internet.
 // Map tiles and fonts come from other websites, so they are not cached here.
 
-const CACHE = 'route-planner-v1';
+const CACHE = 'how-can-i-go-v1';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

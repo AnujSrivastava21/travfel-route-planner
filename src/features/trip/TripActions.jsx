@@ -83,7 +83,7 @@ export default function TripActions({ from, to, rows, leave, road, permits, jour
       {planOpen && <ItineraryWindow trip={plan} onShare={sharePlan} onDownload={downloadPlan} onClose={() => setPlanOpen(false)} />}
       {planOpen && (
         <div className="itinerary-picture" aria-hidden="true" ref={pictureRef}>
-          <Itinerary {...plan} />
+          <Itinerary {...plan} signed />
         </div>
       )}
     </>

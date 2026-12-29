@@ -1,6 +1,11 @@
 /** ગુજરાતી. A key that is missing here is shown in English (en.js). */
 export default {
-  brand: 'રૂટ પ્લાનર',
+  brand: 'How Can I Go?',
+  cardTitle: 'રોડ, રેલ\nકે હવાઈ માર્ગે.',
+  cardTitle2: 'તમારો રસ્તો\nશોધો.',
+  cardTitle3: 'સ્થળ પસંદ કરો.\nચાલો!',
+  cardTitle4: 'રોડ? રેલ?\nહવાઈ? ચાલો!',
+  cardText: '',
   heroTitle: 'મુસાફરી રૂટ પ્લાનર',
   from: 'ક્યાંથી',
   to: 'ક્યાં સુધી',

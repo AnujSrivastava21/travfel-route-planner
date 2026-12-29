@@ -1,0 +1,10 @@
+/* The logo. To make it bigger or smaller, change only --logo-height: the width follows. */
+.logo { --logo-height: 24px; display: block; flex: none; height: var(--logo-height); aspect-ratio: 902 / 117; background: url('/logo.svg') center / contain no-repeat; }
+[data-theme='dark'] .logo { background-image: url('/logo-dark.svg'); }
+
+@media (max-width: 860px) {
+  .logo { --logo-height: 22px; }
+}
+@media (max-width: 340px) {
+  .logo { --logo-height: 19px; } /* very small phones: room for the language bar */
+}

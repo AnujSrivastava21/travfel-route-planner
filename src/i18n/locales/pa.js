@@ -1,6 +1,11 @@
 /** ਪੰਜਾਬੀ. A key that is missing here is shown in English (en.js). */
 export default {
-  brand: 'ਰੂਟ ਪਲੈਨਰ',
+  brand: 'How Can I Go?',
+  cardTitle: 'ਸੜਕ, ਰੇਲ ਜਾਂ ਹਵਾਈ ਸਫ਼ਰ।',
+  cardTitle2: 'ਆਪਣਾ ਰਾਹ\nਲੱਭੋ।',
+  cardTitle3: 'ਥਾਂ ਚੁਣੋ।\nਚੱਲੀਏ!',
+  cardTitle4: 'ਸੜਕ? ਰੇਲ?\nਹਵਾਈ? ਚੱਲੋ!',
+  cardText: '',
   heroTitle: 'ਯਾਤਰਾ ਰੂਟ ਪਲੈਨਰ',
   from: 'ਕਿੱਥੋਂ',
   to: 'ਕਿੱਥੇ',

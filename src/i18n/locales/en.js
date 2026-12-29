@@ -1,7 +1,11 @@
 /** English. Every text of the app. The other languages use these for texts they do not have.
  * {n}, {place} and other names in braces are filled in by the app. */
 export default {
-  cardTitle: 'Plan your perfect trip',
+  // The headline: these four change by themselves. \n = new line
+  cardTitle: 'By road, rail or sky.',
+  cardTitle2: 'Find\nyour way.',
+  cardTitle3: 'Pick a place.\nLet’s go!',
+  cardTitle4: 'Road? Rail?\nSky? Go!',
   cardText: '',
   newTrip: 'Start a new trip',
   whereTo: 'Where to?',
@@ -99,7 +103,7 @@ export default {
   farText: '{place} is not on your route. It is about {km} away from it. Choose a different place, or add it anyway.',
   farOther: 'Choose another place',
   farAdd: 'Add anyway',
-  brand: 'Route Planner',
+  brand: 'How Can I Go?',
   heroTitle: 'Travel Route Planner',
   from: 'From',
   to: 'To',

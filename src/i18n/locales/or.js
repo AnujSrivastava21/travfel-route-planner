@@ -1,6 +1,11 @@
 /** ଓଡ଼ିଆ. A key that is missing here is shown in English (en.js). */
 export default {
-  brand: 'ରୁଟ୍ ପ୍ଲାନର୍',
+  brand: 'How Can I Go?',
+  cardTitle: 'ସଡ଼କ, ରେଳ କିମ୍ବା ଆକାଶପଥ।',
+  cardTitle2: 'ନିଜ ବାଟ\nଖୋଜନ୍ତୁ।',
+  cardTitle3: 'ସ୍ଥାନ ବାଛନ୍ତୁ।\nଚାଲନ୍ତୁ!',
+  cardTitle4: 'ସଡ଼କ? ରେଳ?\nଆକାଶ? ଚାଲନ୍ତୁ!',
+  cardText: '',
   heroTitle: 'ଯାତ୍ରା ରୁଟ୍ ପ୍ଲାନର୍',
   from: 'କେଉଁଠୁ',
   to: 'କେଉଁଠିକୁ',

@@ -6,6 +6,7 @@ import PermitNote from '@/features/permits/PermitNote.jsx';
 import '@/features/trip/TripRows.css';
 import { fmtDur, fmtKm } from '@/shared/lib/format.js';
 import PlanMap from './PlanMap.jsx';
+import PlanSignature from './PlanSignature.jsx';
 import './Itinerary.css';
 
 /**
@@ -13,8 +14,9 @@ import './Itinerary.css';
  * When Train, Flight or Bus is ticked, it has one part for each of them (ModePlan.jsx) in place of the road.
  * It is shown in ItineraryWindow.jsx, and a second copy of it is drawn as the picture to share (TripActions.jsx).
  *   rows: useTripRows.js   leave: '2026-12-29T06:00'   journey: useJourney.js
+ *   signed: with the website's name at the bottom (only the picture)
  */
-export default function Itinerary({ rows, leave, road, permits, journey }) {
+export default function Itinerary({ rows, leave, road, permits, journey, signed = false }) {
   const from = rows[0].point;
   const to = rows[rows.length - 1].point;
   const byRoad = !journey.main; // a bus takes the road too
@@ -37,6 +39,7 @@ export default function Itinerary({ rows, leave, road, permits, journey }) {
           </ol>
         )}
       </div>
+      {signed && <PlanSignature />}
     </div>
   );
 }

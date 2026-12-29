@@ -1,6 +1,11 @@
 /** اردو. A key that is missing here is shown in English (en.js). */
 export default {
-  brand: 'روٹ پلانر',
+  brand: 'How Can I Go?',
+  cardTitle: 'سڑک، ریل\nیا ہوائی سفر۔',
+  cardTitle2: 'اپنا راستہ\nڈھونڈیں۔',
+  cardTitle3: 'جگہ چنیں۔\nچلیں!',
+  cardTitle4: 'سڑک؟ ریل؟\nہوائی؟ چلیں!',
+  cardText: '',
   heroTitle: 'سفری روٹ پلانر',
   from: 'کہاں سے',
   to: 'کہاں تک',

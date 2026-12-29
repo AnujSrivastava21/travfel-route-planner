@@ -1,4 +1,4 @@
-# The Local Route: road trip planner for India
+# How Can I Go? Trip planner for India
 
 Choose From and To, see the road on the map, add stops, and find petrol, food, hotels and EV charging on the way. Works on computers and phones, in 12 languages, in a light and a dark theme.
 
@@ -30,8 +30,12 @@ The style of a card is always beside the card and has the same name: `TripTotals
 | **A colour, in the dark theme** | `src/styles/themes/dark.css` |
 | Fonts | `src/styles/base.css` (and the font link in `index.html`) |
 | Words, in any language | `src/i18n/locales/en.js`, `hi.js`, … |
+| **Logo** (size: `--logo-height`) | `src/shared/components/Logo` |
+| Logo pictures, tab icon, phone icon | `public/logo.svg`, `logo-dark.svg`, `favicon.svg`, `apple-touch-icon.png`, `icon-*.png` |
+| Name in the browser tab | `<title>` in `index.html` |
 | Search card (size, Search button) | `src/features/search/SearchCard` |
-| Photos and headline on it | `src/features/search/CityHeader` (how fast the photos change: `useSlideshow.js`) |
+| Photos on it | `src/features/search/CityHeader` (how fast they change: `useSlideshow.js`) |
+| Headline that changes | `src/features/search/CityTitle` (how fast: `EVERY_MS`), words: `cardTitle` to `cardTitle4` in `src/i18n/locales` |
 | From and To boxes, list of cities | `src/features/search/CityInput` (how soon Google is asked: `useCitySearch.js`) |
 | Big km and time | `src/features/trip/TripTotals` |
 | List of cities of the trip | `src/features/trip/TripRows` |
@@ -45,6 +49,7 @@ The style of a card is always beside the card and has the same name: `TripTotals
 | Places under a city | `src/features/trip/RowPlaces` |
 | "Add a stop" and its results | `src/features/trip/AddStop`, `StopResult` |
 | Plan, Share, Compare buttons | `src/features/trip/TripActions` |
+| Logo and address at the bottom of the downloaded plan | `src/features/itinerary/PlanSignature` |
 | The plan: window, picture and its map | `src/features/itinerary` (`Itinerary`, `ItineraryWindow`, `drawPlanMap.js`) |
 | Position and size of the trip card, order of its parts on phones | `src/features/trip/TripSheet.css` |
 | Card at the bottom of the map | `src/features/trip-line/TripLine` |

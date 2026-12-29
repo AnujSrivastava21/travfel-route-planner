@@ -1,6 +1,11 @@
 /** தமிழ். A key that is missing here is shown in English (en.js). */
 export default {
-  brand: 'ரூட் பிளானர்',
+  brand: 'How Can I Go?',
+  cardTitle: 'சாலை, ரயில் அல்லது விமானம்.',
+  cardTitle2: 'உங்கள் வழியைக்\nகண்டறியுங்கள்.',
+  cardTitle3: 'இடம் தேர்வுசெய்க.\nபோகலாம்!',
+  cardTitle4: 'சாலை? ரயில்?\nவிமானம்? போகலாம்!',
+  cardText: '',
   heroTitle: 'பயண ரூட் பிளானர்',
   from: 'எங்கிருந்து',
   to: 'எங்கே',

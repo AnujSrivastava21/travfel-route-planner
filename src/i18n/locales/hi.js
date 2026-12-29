@@ -1,7 +1,10 @@
 /** हिन्दी. A key that is missing here is shown in English (en.js). */
 export default {
-  cardTitle: 'अपनी मनचाही यात्रा बनाएँ',
-  cardText: 'खोजें। योजना बनाएँ। घूमें।',
+  cardTitle: 'सड़क, रेल\nया हवाई सफ़र।',
+  cardTitle2: 'अपनी राह\nढूँढें।',
+  cardTitle3: 'जगह चुनिए।\nचलिए!',
+  cardTitle4: 'सड़क? रेल?\nहवाई? चलो!',
+  cardText: '',
   newTrip: 'नई यात्रा शुरू करें',
   whereTo: 'कहाँ चलें?',
   addStop: 'पड़ाव जोड़ें',
@@ -98,7 +101,7 @@ export default {
   farText: '{place} आपके रास्ते में नहीं है। यह रास्ते से लगभग {km} दूर है। कोई दूसरी जगह चुनें, या फिर भी जोड़ें।',
   farOther: 'दूसरी जगह चुनें',
   farAdd: 'फिर भी जोड़ें',
-  brand: 'रूट प्लानर',
+  brand: 'How Can I Go?',
   heroTitle: 'यात्रा रूट प्लानर',
   from: 'कहाँ से',
   to: 'कहाँ तक',

@@ -1,6 +1,11 @@
 /** मराठी. A key that is missing here is shown in English (en.js). */
 export default {
-  brand: 'रूट प्लॅनर',
+  brand: 'How Can I Go?',
+  cardTitle: 'रस्ता, रेल्वे\nकिंवा विमानाने.',
+  cardTitle2: 'तुमचा मार्ग\nशोधा.',
+  cardTitle3: 'ठिकाण निवडा.\nचला!',
+  cardTitle4: 'रस्ता? रेल्वे?\nविमान? चला!',
+  cardText: '',
   heroTitle: 'प्रवास रूट प्लॅनर',
   from: 'कुठून',
   to: 'कुठे',

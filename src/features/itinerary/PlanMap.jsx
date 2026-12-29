@@ -22,7 +22,7 @@ export default function PlanMap({ rows, road, main }) {
   return <img className="plan-map" ref={ref} src={picture} alt="" />;
 }
 
-/** Waits until the maps inside an element are drawn, at most 6 seconds. For the picture that is shared. */
+/** Waits until the map and the logo inside an element are drawn, at most 6 seconds. For the picture that is shared. */
 export async function mapsReady(element) {
   const end = Date.now() + 6000;
   while (element.querySelector('[data-waiting]') && Date.now() < end) await new Promise((next) => setTimeout(next, 60));

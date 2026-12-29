@@ -1,0 +1,5 @@
+/* The website's address and logo at the bottom of the downloaded plan. */
+.plan-signature { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 20px; padding: 13px 0 15px; border-top: 1px solid var(--line); }
+.plan-signature span { color: var(--soft); font-size: 13px; font-weight: 600; }
+.plan-signature img { display: block; flex: none; }
+.plan-signature strong { font: 800 18px/1.2 var(--font-logo); }

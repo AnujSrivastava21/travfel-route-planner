@@ -1,6 +1,11 @@
 /** తెలుగు. A key that is missing here is shown in English (en.js). */
 export default {
-  brand: 'రూట్ ప్లానర్',
+  brand: 'How Can I Go?',
+  cardTitle: 'రోడ్డు, రైలు లేదా విమానంలో.',
+  cardTitle2: 'మీ దారి\nకనుక్కోండి.',
+  cardTitle3: 'చోటు ఎంచుకోండి.\nవెళ్దాం!',
+  cardTitle4: 'రోడ్డు? రైలు?\nవిమానం? పదండి!',
+  cardText: '',
   heroTitle: 'ప్రయాణ రూట్ ప్లానర్',
   from: 'ఎక్కడి నుండి',
   to: 'ఎక్కడికి',

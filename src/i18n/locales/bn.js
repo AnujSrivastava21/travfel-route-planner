@@ -1,6 +1,11 @@
 /** বাংলা. A key that is missing here is shown in English (en.js). */
 export default {
-  brand: 'রুট প্ল্যানার',
+  brand: 'How Can I Go?',
+  cardTitle: 'সড়ক, রেল\nবা আকাশপথে।',
+  cardTitle2: 'নিজের পথ\nখুঁজুন।',
+  cardTitle3: 'জায়গা বাছুন।\nচলুন!',
+  cardTitle4: 'সড়ক? রেল?\nআকাশ? চলো!',
+  cardText: '',
   heroTitle: 'ভ্রমণ রুট প্ল্যানার',
   from: 'কোথা থেকে',
   to: 'কোথায়',

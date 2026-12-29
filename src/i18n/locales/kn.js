@@ -1,6 +1,11 @@
 /** ಕನ್ನಡ. A key that is missing here is shown in English (en.js). */
 export default {
-  brand: 'ರೂಟ್ ಪ್ಲಾನರ್',
+  brand: 'How Can I Go?',
+  cardTitle: 'ರಸ್ತೆ, ರೈಲು\nಅಥವಾ ವಿಮಾನ.',
+  cardTitle2: 'ನಿಮ್ಮ ದಾರಿ\nಹುಡುಕಿ.',
+  cardTitle3: 'ಸ್ಥಳ ಆರಿಸಿ.\nಹೋಗೋಣ!',
+  cardTitle4: 'ರಸ್ತೆ? ರೈಲು?\nವಿಮಾನ? ಹೋಗೋಣ!',
+  cardText: '',
   heroTitle: 'ಪ್ರಯಾಣ ರೂಟ್ ಪ್ಲಾನರ್',
   from: 'ಎಲ್ಲಿಂದ',
   to: 'ಎಲ್ಲಿಗೆ',
