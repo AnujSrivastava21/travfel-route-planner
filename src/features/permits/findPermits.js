@@ -1,17 +1,7 @@
 import { PERMITS } from '../../data/permits.js';
-import { haversineKm } from '../../shared/lib/geo.js';
+import { haversineKm, inRing } from '../../shared/lib/geo.js';
 
 const MIN_KM = 3; // a road may touch a border, and the borders here are not exact to the metre
-
-/** Whether [lat, lng] is inside a border line: it is when a line from it to the edge of the map crosses the border an odd number of times. */
-function inRing([lat, lng], ring) {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [a, b] = [ring[i], ring[j]];
-    if (a[0] > lat !== b[0] > lat && lng < ((b[1] - a[1]) * (lat - a[0])) / (b[0] - a[0]) + a[1]) inside = !inside;
-  }
-  return inside;
-}
 
 const boxes = new WeakMap(); // the box around each border, so most points need no closer look
 function boxOf(area) {

@@ -2,6 +2,7 @@
 .stops-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; padding: 16px 18px 4px; }
 .stops-route { display: flex; align-items: baseline; gap: 10px; margin: 0; color: var(--soft); font: 600 14.5px/1 var(--font-text); white-space: nowrap; transition: opacity 0.2s; }
 .stops-route strong { color: var(--ink); font: 700 38px/1 var(--font-title); font-variant-numeric: lining-nums; }
+.stops-by { flex: 1 0 100%; margin: -2px 0 2px; color: var(--soft-strong); font-size: 12px; } /* "by road from Chandigarh Junction" */
 .stops-route.old { opacity: 0.45; } /* the old figures, until the new ones come */
 .stops-route.plain { display: block; font: 500 14px/1.45 var(--font-text); white-space: normal; } /* no road was found */
 

@@ -1,0 +1,9 @@
+/* The box "Show nearest" on the trip card. Its parts have their own files: ReachToggles, ReachGroup and CodeChip. */
+.reach { position: relative; margin: 8px 12px 4px; padding: 10px 12px 11px; border-radius: 18px; background: var(--mist); }
+.reach > .time-switch { position: absolute; top: 9px; inset-inline-end: 12px; }
+.reach-note { margin: 10px 0 0; color: var(--soft-strong); font-size: 10.5px; line-height: 1.3; }
+
+@media (max-width: 860px) {
+  .reach { order: 1; margin: 2px 18px 8px; } /* its place in the panel: TripSheet.css */
+  .reach-note { font-size: 11.5px; }
+}

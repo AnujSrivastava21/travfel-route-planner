@@ -1,0 +1,6 @@
+/* The plan by train, flight or bus (ModePlan.jsx) */
+.mode-plan { margin-top: 12px; padding: 12px 14px 10px; border-radius: 18px; background: var(--mist); }
+.mode-plan h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 600 14.5px/1.2 var(--font-text); }
+.mode-plan h3 span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--button); color: var(--button-text); }
+.mode-plan .dot { background: transparent; }
+.mode-plan .dot.end { background: var(--to); }

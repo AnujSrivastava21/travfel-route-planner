@@ -1,4 +1,5 @@
 /** Sharing: the link of a trip, and its plan as a picture. */
+import { copyText } from '@/shared/lib/copyText.js';
 
 /** The link goes to the share sheet on phones and tablets, otherwise it is copied. Returns 'shared', 'copied' or 'blocked'. */
 export async function shareTripLink(url, title) {
@@ -10,12 +11,7 @@ export async function shareTripLink(url, title) {
       if (err.name === 'AbortError') return 'shared'; // the user closed the share sheet
     }
   }
-  try {
-    await navigator.clipboard.writeText(url);
-    return 'copied';
-  } catch {
-    return 'blocked';
-  }
+  return (await copyText(url)) ? 'copied' : 'blocked';
 }
 
 export function downloadFile(blob, name) {

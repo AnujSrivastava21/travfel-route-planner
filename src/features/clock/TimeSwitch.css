@@ -1,0 +1,15 @@
+/* The switch for the times of the trip */
+.time-switch { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 2px 0; border: 0; background: none; color: var(--soft-strong); font: 600 11px/1.2 var(--font-text); cursor: pointer; }
+.time-switch::after { content: ''; position: absolute; inset: -9px -8px; } /* easier to hit with a finger */
+.time-switch i { position: relative; width: 26px; height: 15px; border-radius: 8px; background: var(--faint); transition: background 0.2s; }
+.time-switch i::before { content: ''; position: absolute; top: 2px; inset-inline-start: 2px; width: 11px; height: 11px; border-radius: 50%; background: #fff; transition: inset-inline-start 0.2s ease; }
+.time-switch[aria-checked='true'] { color: var(--ink); }
+.time-switch[aria-checked='true'] i { background: var(--from); }
+.time-switch[aria-checked='true'] i::before { inset-inline-start: 13px; }
+
+@media (max-width: 860px) {
+  .time-switch { font-size: 12.5px; }
+  .time-switch i { width: 32px; height: 18px; border-radius: 9px; }
+  .time-switch i::before { width: 14px; height: 14px; }
+  .time-switch[aria-checked='true'] i::before { inset-inline-start: 16px; }
+}

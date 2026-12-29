@@ -1,0 +1,6 @@
+/* The train or flight on the map (useRide.js), and the plane that flies along its curve (flyPlane.js) */
+.ride-line { fill: none; stroke: #0b1f3a; stroke-width: 3; stroke-dasharray: 7 8; stroke-opacity: 0.8; animation: fade-in 0.6s ease both; }
+.plane, .plane-shadow { position: absolute; top: -17px; left: -17px; width: 34px; height: 34px; line-height: 0; transition: opacity 0.4s ease; }
+.plane { color: #0b1f3a; filter: drop-shadow(0 0 1.5px #ffffff) drop-shadow(0 0 1.5px #ffffff); }
+.plane-shadow { color: #0b1f3a; filter: blur(2px); }
+.plane.landed, .plane-shadow.landed { opacity: 0 !important; } /* !important: flyPlane.js writes the opacity of the shadow into the element */

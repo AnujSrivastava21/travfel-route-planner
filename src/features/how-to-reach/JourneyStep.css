@@ -1,0 +1,11 @@
+/* Stations, rides and drives between the cities of a trip. They stand in the list of TripRows.css */
+.stops-order .step-place { min-height: 27px; padding-inline-start: 1px; font-size: 13px; }
+.step-place > span:nth-child(2) { min-width: 0; }
+.step-icon { display: grid; flex: none; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--button); color: var(--button-text); }
+.stops-order .stops-leg.step-ride { min-height: 26px; padding-inline-start: 9px; gap: 16px; }
+.step-ride i { align-self: stretch; width: 0; margin: 2px 0; border-inline-start: 2px dashed var(--faint); } /* an element, because the shared picture has no ::before */
+.step-drive bdi { white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .stops-order .step-place { font-size: 14px; }
+}

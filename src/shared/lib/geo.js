@@ -39,3 +39,13 @@ export function nearestOnPath(place, path) {
 
 /** Shortest distance in km from a place to the route on the map. */
 export const distanceToPathKm = (place, path) => nearestOnPath(place, path).offKm;
+
+/** Whether [lat, lng] is inside a border line: it is when a line from it to the edge of the map crosses the border an odd number of times. */
+export function inRing([lat, lng], ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [a, b] = [ring[i], ring[j]];
+    if (a[0] > lat !== b[0] > lat && lng < ((b[1] - a[1]) * (lat - a[0])) / (b[0] - a[0]) + a[1]) inside = !inside;
+  }
+  return inside;
+}

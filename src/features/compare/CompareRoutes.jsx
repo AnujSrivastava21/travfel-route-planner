@@ -13,10 +13,11 @@ function lowest(values) {
 
 /**
  * Up to three driving routes for the same From and To, side by side in a table: distance, time and tolls.
+ *   tolls: false when you do not drive yourself (train, flight, bus): then nothing about money is shown
  * The lowest value in each row is marked. Stops are not part of the comparison.
  * It is a native modal dialog, so the keyboard stays inside it and Escape closes it.
  */
-export default function CompareRoutes({ from, to, onClose }) {
+export default function CompareRoutes({ from, to, tolls = true, onClose }) {
   const { t } = useI18n();
   const [routes, setRoutes] = useState(null);
   const [error, setError] = useState(null);
@@ -52,8 +53,8 @@ export default function CompareRoutes({ from, to, onClose }) {
     ? [
         { name: t('distance'), text: routes.map((r) => fmtKm(r.distance)), best: lowest(routes.map((r) => Math.round(r.distance))), tag: t('shortest') },
         { name: t('time'), text: routes.map((r) => fmtDur(r.duration)), best: lowest(routes.map((r) => r.duration)), tag: t('fastest') },
-        { name: t('tolls'), text: routes.map((r) => tollText(r.tolls)), best: lowest(routes.map((r) => r.tolls.amount)), tag: t('lowestToll') },
-      ]
+        tolls && { name: t('tolls'), text: routes.map((r) => tollText(r.tolls)), best: lowest(routes.map((r) => r.tolls.amount)), tag: t('lowestToll') },
+      ].filter(Boolean)
     : [];
 
   return (
@@ -112,7 +113,7 @@ export default function CompareRoutes({ from, to, onClose }) {
               </tbody>
             </table>
             <p className="compare-note">
-              {t('compareNote')} {t('tollNote')}
+              {t('compareNote')} {tolls && t('tollNote')}
             </p>
           </>
         )}

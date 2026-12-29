@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { STORAGE } from '@/config/storageKeys.js';
 import FamousPlaces from '@/features/famous-places/FamousPlaces.jsx';
+import { useJourney } from '@/features/how-to-reach/useJourney.js';
+import { useReach } from '@/features/how-to-reach/useReach.js';
 import RouteMap from '@/features/map/RouteMap.jsx';
-import NearbyButtons from '@/features/nearby/NearbyButtons.jsx';
+import NearbyButtons, { kindsFor } from '@/features/nearby/NearbyButtons.jsx';
 import NearbyList from '@/features/nearby/NearbyList.jsx';
 import { useNearby } from '@/features/nearby/useNearby.js';
 import { usePermits } from '@/features/permits/usePermits.js';
@@ -24,6 +26,7 @@ import { useOnline } from '@/shared/hooks/useOnline.js';
 import { useTheme } from '@/shared/hooks/useTheme.js';
 import { useToast } from '@/shared/hooks/useToast.js';
 import { placeId } from '@/shared/lib/place.js';
+import { decodePolyline } from '@/shared/lib/polyline.js';
 import { hasTrip } from '@/shared/lib/shareTrip.js';
 import { load, save } from '@/shared/lib/storage.js';
 import { tidyName } from './hooks/tidyPlaces.js';
@@ -45,14 +48,25 @@ export default function App() {
   const { places, rememberPlace } = useKnownPlaces();
   const recent = useRecentPlans({ tidyName, showToast });
   const trip = useTrip({ recent, rememberPlace, showToast });
+  const path = useMemo(() => (trip.road?.encodedPath ? decodePolyline(trip.road.encodedPath) : []), [trip.road?.encodedPath]);
+  const permits = usePermits({ path, road: trip.freshRoad });
+  const reach = useReach({ from: trip.from, to: trip.to, road: trip.freshRoad, path, ready: trip.shown && Boolean(trip.freshRoad || trip.roadError) });
+  const journey = useJourney({ groups: reach.groups, to: trip.to, stops: trip.stops, showToast });
+  const { main } = journey; // the train or flight that the screen follows, or null: by road
+  const choosing = !reach.groups.length && reach.on.some((mode) => mode !== 'bus') && !trip.roadError; // the stations are not found yet
   const nearby = useNearby({ road: trip.road, tripKey: trip.tripKey });
-  const permits = usePermits({ path: nearby.path, road: trip.freshRoad });
   const chosen = useChosenPlace({ tripKey: trip.tripKey, nearby, stops: trip.stops, removeStop: trip.removeStop, showToast });
   const [creditsOpen, setCreditsOpen] = useState(false); // the list of photographers
   const [tourOpen, setTourOpen] = useState(() => !load(STORAGE.tourSeen, false) && !hasTrip(window.location.hash)); // a shared trip is shown first
 
   const { shown, famous } = trip;
   const openCredits = () => setCreditsOpen(true);
+
+  /** Ticks Train, Flight or Bus. An open list of petrol pumps or food belongs to the road before, so it is closed. */
+  function toggleReach(mode) {
+    if (nearby.kind) chosen.toggleKind(nearby.kind);
+    reach.toggle(mode);
+  }
 
   function closeTour() {
     setTourOpen(false);
@@ -70,9 +84,11 @@ export default function App() {
         from={shown ? trip.from : null}
         to={shown ? trip.to : null}
         stops={shown ? trip.stops : NO_STOPS}
-        road={trip.road}
+        road={choosing ? null : trip.road}
+        main={main}
         roadFailed={Boolean(trip.roadError)}
         permits={permits}
+        reach={journey.groups}
         focus={shown ? chosen.focus : null}
         onPick={chosen.showPlace}
         sheet={shown ? chosen.sheet : null}
@@ -119,6 +135,8 @@ export default function App() {
             clock={trip.clock}
             times={trip.times}
             permits={permits}
+            reach={{ ...reach, toggle: toggleReach }}
+            journey={journey}
             onLeave={trip.setLeave}
             onStay={trip.setStay}
             road={trip.freshRoad}
@@ -132,6 +150,10 @@ export default function App() {
             showToast={showToast}
           />
           <TripLine
+            groups={journey.groups}
+            from={trip.from}
+            to={trip.to}
+            road={trip.freshRoad}
             line={trip.freshRoad ? nearby.line : null}
             times={trip.times}
             found={nearby.strip}
@@ -141,7 +163,7 @@ export default function App() {
             onClose={chosen.closePlace}
             loading={trip.waiting}
           >
-            <NearbyButtons nearby={nearby} onToggle={chosen.toggleKind} />
+            <NearbyButtons nearby={nearby} onToggle={chosen.toggleKind} kinds={kindsFor(journey)} />
           </TripLine>
           <NearbyList
             nearby={nearby}

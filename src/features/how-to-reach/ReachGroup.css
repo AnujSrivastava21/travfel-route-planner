@@ -1,0 +1,17 @@
+/* The nearest station, airport or bus stand of both cities */
+.reach-group { display: grid; grid-template-columns: 22px 1fr; column-gap: 9px; margin-top: 10px; }
+.reach-group + .reach-group { padding-top: 10px; border-top: 1px solid var(--line); }
+.reach-mode { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--button); color: var(--button-text); }
+.reach-group ul { min-width: 0; margin: 0; padding: 0; list-style: none; }
+.reach-group li { display: flex; align-items: center; gap: 7px; line-height: 1.25; }
+.reach-group li + li { margin-top: 5px; }
+.reach-group li::before { content: ''; flex: none; align-self: flex-start; width: 8px; height: 8px; margin-top: 4px; border-radius: 50%; background: var(--from); }
+.reach-group li.reach-to::before { background: var(--to); }
+.reach-group li > span { flex: 1; min-width: 0; }
+.reach-group b { display: block; color: var(--ink); font: 600 12px/1.25 var(--font-text); }
+.reach-group small { color: var(--soft-strong); font-size: 10.5px; }
+
+@media (max-width: 860px) {
+  .reach-group b { font-size: 13px; }
+  .reach-group small { font-size: 11.5px; }
+}

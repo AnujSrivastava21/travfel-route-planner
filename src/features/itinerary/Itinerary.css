@@ -7,6 +7,7 @@
 
 .itinerary-body { padding: 16px 20px 18px; }
 .itinerary-body h2 { margin: 0; font: 700 20px/1.25 var(--font-title); overflow-wrap: anywhere; }
+.itinerary-body h2 + .permit-note { margin-top: 10px; }
 .itinerary-total { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 10px; color: var(--soft); font: 600 15px/1 var(--font-text); }
 .itinerary-total strong { color: var(--ink); font: 700 36px/1 var(--font-title); font-variant-numeric: lining-nums; }
 .itinerary-body .itinerary-place { padding-left: 28px; font-size: 13px; }

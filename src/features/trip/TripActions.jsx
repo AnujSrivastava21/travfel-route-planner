@@ -10,7 +10,7 @@ import { downloadFile, sharePicture, shareTripLink } from './shareTripFiles.js';
 import './TripActions.css';
 
 /** The buttons Plan, Share and Compare at the bottom of the trip card, and the windows they open. */
-export default function TripActions({ from, to, rows, leave, road, permits, getLink, showToast }) {
+export default function TripActions({ from, to, rows, leave, road, permits, journey, getLink, showToast }) {
   const { t } = useI18n();
   const [planOpen, setPlanOpen] = useState(false);
   const [comparing, setComparing] = useState(false);
@@ -19,7 +19,10 @@ export default function TripActions({ from, to, rows, leave, road, permits, getL
   const pictureRef = useRef(null); // a hidden copy of the plan, drawn as the picture
 
   const pictureName = `route-${from.name}-to-${to.name}.png`.replace(/[^A-Za-z0-9.-]+/g, '-');
-  const plan = { rows, leave, road, permits };
+  const plan = { rows, leave, road, permits, journey };
+  // By train or flight only the drive from the station is compared. A station in the city leaves nothing to compare.
+  const { main } = journey;
+  const canCompare = !main || Boolean(main.leg);
   async function makePicture() {
     await mapsReady(pictureRef.current);
     return elementToPng(pictureRef.current.querySelector('.stops-itinerary'));
@@ -65,16 +68,18 @@ export default function TripActions({ from, to, rows, leave, road, permits, getL
         <button type="button" className="stops-share" onClick={shareLink} title={t('shareLink')}>
           <span className="act"><Icon name="share" size={20} /></span> {t('actShare')}
         </button>
-        <button type="button" className="stops-share near-compare" onClick={() => setComparing(true)} title={t('compareOpen')}>
-          <span className="act"><Icon name="compare" size={20} /></span> {t('actCompare')}
-        </button>
+        {canCompare && (
+          <button type="button" className="stops-share near-compare" onClick={() => setComparing(true)} title={t('compareOpen')}>
+            <span className="act"><Icon name="compare" size={20} /></span> {t('actCompare')}
+          </button>
+        )}
       </div>
       {linkText && (
         <input className="stops-link" readOnly value={linkText} aria-label={t('linkManual')} title={t('linkManual')} onFocus={(e) => e.target.select()} autoFocus />
       )}
       {error && <div className="stops-error">{error}</div>}
 
-      {comparing && <CompareRoutes from={from} to={to} onClose={() => setComparing(false)} />}
+      {comparing && <CompareRoutes from={main ? main.to : from} to={to} tolls={!journey.groups.length} onClose={() => setComparing(false)} />}
       {planOpen && <ItineraryWindow trip={plan} onShare={sharePlan} onDownload={downloadPlan} onClose={() => setPlanOpen(false)} />}
       {planOpen && (
         <div className="itinerary-picture" aria-hidden="true" ref={pictureRef}>

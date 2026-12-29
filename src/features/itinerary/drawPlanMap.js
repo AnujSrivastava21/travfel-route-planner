@@ -4,6 +4,7 @@
  */
 import { MAP, MAP_COLORS } from '@/config/map.js';
 import { iconPath } from '@/shared/components/Icon.jsx';
+import { arcPoints } from '@/shared/lib/arc.js';
 import { decodePolyline } from '@/shared/lib/polyline.js';
 
 const TILE = 256;
@@ -41,20 +42,27 @@ function makeGrey(ctx, width, height, dark) {
 }
 
 /**
+ * main: the train or flight of the trip, or null. It is a dashed line, curved for a flight, and the road is only the last part.
  * box: the element that will show the map. It gives the size and, through the theme, the colours.
  * Returns the picture as a data address.
  */
-export async function drawPlanMap({ box, rows, road }) {
+export async function drawPlanMap({ box, rows: allRows, road: wholeRoad, main = null }) {
   const width = box.clientWidth;
   const height = box.clientHeight;
   const css = getComputedStyle(box);
   const color = (name) => css.getPropertyValue(name).trim();
   const dark = color('--map-filter').includes('invert');
 
-  // The part of the world that holds the whole road
+  const road = main ? main.leg?.road : wholeRoad;
+  const rows = main ? allRows.filter((row) => !row.stop || main.leg?.stops.some((stop) => stop.id === row.stop.id)) : allRows;
+  const stations = main ? [main.from, main.to] : [];
+
+  // The part of the world that holds the whole trip
   const places = rows.map((row) => [row.point.lat, row.point.lng]);
-  const path = (road?.encodedPath ? decodePolyline(road.encodedPath) : places).map(onWorld);
-  const all = [...path, ...places.map(onWorld)];
+  const [start, end] = stations.map((s) => [s.lat, s.lng]);
+  const ride = main ? [places[0], ...(main.mode === 'flight' ? arcPoints(start, end) : [start, end])].map(onWorld) : [];
+  const path = (road?.encodedPath ? decodePolyline(road.encodedPath) : main ? (main.leg ? [[main.to.lat, main.to.lng], places[places.length - 1]] : []) : places).map(onWorld);
+  const all = [...path, ...ride, ...places.map(onWorld)];
   const [west, east] = all.reduce(([a, b], [x]) => [Math.min(a, x), Math.max(b, x)], [1, 0]);
   const [north, south] = all.reduce(([a, b], [, y]) => [Math.min(a, y), Math.max(b, y)], [1, 0]);
   const room = [width - 2 * EDGE.x, height - EDGE.top - EDGE.bottom];
@@ -88,18 +96,22 @@ export async function drawPlanMap({ box, rows, road }) {
   }
   await document.fonts?.ready;
 
-  // The road
+  // The train or flight, and the road
   ctx.lineJoin = 'round';
   const stroke = (points, paint, wide, cap) => {
+    if (points.length < 2) return;
     ctx.beginPath();
     points.forEach((p, i) => (i ? ctx.lineTo(...at(p)) : ctx.moveTo(...at(p))));
     Object.assign(ctx, { strokeStyle: paint, lineWidth: wide, lineCap: cap });
     ctx.stroke();
   };
+  ctx.setLineDash([7, 6]);
+  stroke(ride, dark ? '#d5dde6' : '#0b1f3a', 2.4, 'butt');
+  ctx.setLineDash([]);
   stroke(path, MAP_COLORS.routeEdge, 8, 'round');
   stroke(path, MAP_COLORS.route, 4.5, 'round');
 
-  drawPlaces(ctx, { rows, spots: places.map((p) => at(onWorld(p))), width, height, color });
+  drawPlaces(ctx, { rows, spots: places.map((p) => at(onWorld(p))), stations: stations.map((s) => ({ name: `${s.name} (${s.code})`, spot: at(onWorld([s.lat, s.lng])) })), width, height, color });
 
   // The licence of the map asks for this line
   ctx.font = '500 8.5px Inter, sans-serif';
@@ -115,7 +127,7 @@ export async function drawPlanMap({ box, rows, road }) {
 }
 
 /** The pins of From and To, the stops, and their names. A name moves aside when it would cover another one. */
-function drawPlaces(ctx, { rows, spots, width, height, color }) {
+function drawPlaces(ctx, { rows, spots, stations, width, height, color }) {
   const taken = [[width - 62, 0, 62, 62]]; // [x, y, wide, high] of what is drawn already, and the corner of the cross
   const free = ([x, y, w, h]) => x >= 4 && y >= 4 && x + w <= width - 4 && y + h <= height - 16 && taken.every(([a, b, c, d]) => x + w <= a || x >= a + c || y + h <= b || y >= b + d);
   const shadow = (on) => Object.assign(ctx, { shadowColor: on ? 'rgba(11, 31, 58, 0.35)' : 'transparent', shadowBlur: on ? 10 : 0, shadowOffsetY: on ? 3 : 0 });
@@ -168,6 +180,24 @@ function drawPlaces(ctx, { rows, spots, width, height, color }) {
     ctx.textAlign = 'center';
     ctx.fillText(rows[i].point.name, place[0] + w / 2, place[1] + 12.5);
   }
+
+  // The stations, where they are not at the pin of the city
+  stations.forEach(({ name, spot: [x, y] }, i) => {
+    const [cx, cy] = spots[i ? spots.length - 1 : 0];
+    if (Math.hypot(x - cx, y - cy) < 24) return;
+    disc(x, y, 5, '#0b1f3a', 2);
+    ctx.font = '600 11px Inter, sans-serif';
+    const w = ctx.measureText(name).width + 18;
+    const place = [[x - w / 2, y + 9, w, 21], [x + 10, y - 10, w, 21], [x - 10 - w, y - 10, w, 21], [x - w / 2, y - 30, w, 21]]
+      .flatMap((b) => [b, [Math.min(Math.max(b[0], 5), width - w - 5), ...b.slice(1)]]) // or a little aside, at the edge of the map
+      .find(free);
+    if (!place) return;
+    taken.push(place);
+    pill(place, '#0b1f3a');
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.fillText(name, place[0] + w / 2, place[1] + 11.5);
+  });
 
   // The stops: "● 1. Rajgir" with the dot on the road, or a round pin for petrol, food, hotels and charging
   rows.forEach((row, i) => {

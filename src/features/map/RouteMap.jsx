@@ -8,16 +8,22 @@ import { fmtDur, fmtKm } from '@/shared/lib/format.js';
 import { haversineKm } from '@/shared/lib/geo.js';
 import { placeId } from '@/shared/lib/place.js';
 import { decodePolyline } from '@/shared/lib/polyline.js';
+import { clearBadge } from './clearBadge.js';
 import { clearOfCards } from './clearOfCards.js';
 import { canAnimate, drawRoute } from './drawRoute.js';
+import { useRide } from './useRide.js';
 import { nearbyIcon, permitIcon, pinIcon, routeBadge, stopIcon } from './mapIcons.js';
 import './RouteMap.css';
 import './pins.css';
+import { useShowTime } from '@/features/clock/ShowTime.jsx';
+import { farKm } from '@/features/how-to-reach/journeySteps.js';
+import { useReachTags } from '@/features/how-to-reach/useReachTags.js';
 import { placeLabels } from '@/features/permits/placeLabels.js';
 import '@/features/permits/PermitNote.css';
 import '@/features/nearby/kinds.css';
 
 const NO_PERMITS = [];
+const NO_PLACES = [];
 const BORDER_CREDIT = 'Borders &copy; <a href="https://projects.datameet.org/maps/" target="_blank" rel="noreferrer" title="CC BY 4.0, simplified">DataMeet</a> (CC BY)';
 const PERMIT_TEXT = { all: 'permitAll', some: 'permitSome', fee: 'permitFee' };
 
@@ -37,15 +43,19 @@ function straightKm(points) {
  *  - onPick    : called when a pin of these places is clicked
  *  - sheet     : how far the panel is pulled up on phones, so the route can be moved clear of it
  *  - road      : { distance, duration, encodedPath, points } driving route, or null
+ *  - main      : the train or flight of the trip (useJourney.js): a dashed line or a curve, and only the last part is drawn as a road
  *  - permits   : the states on the road that ask for a permit (usePermits.js)
+ *  - reach     : the nearest stations, airports and bus stands to show (useReach.js)
  *  - roadFailed: there is no driving route, so a straight line is drawn
  */
-export default function RouteMap({ from, to, stops = [], road = null, roadFailed = false, permits = NO_PERMITS, focus = null, onPick, sheet = null }) {
+export default function RouteMap({ from, to, stops = [], road = null, main = null, roadFailed = false, permits = NO_PERMITS, reach = NO_PLACES, focus = null, onPick, sheet = null }) {
   const { t } = useI18n();
+  const { showTime } = useShowTime();
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const pinsRef = useRef(null);
   const hadTripRef = useRef(false);
+  const flyUntilRef = useRef(0); // when the map stands still again
   const routeRef = useRef(null); // the route line and its distance badge
   const drawnRef = useRef({}); // the trip whose route was drawn last: a new trip is animated, a new stop is not
   const [phase, setPhase] = useState('fly'); // a new trip: 'fly' to it, 'draw' the road, 'done'
@@ -81,6 +91,7 @@ export default function RouteMap({ from, to, stops = [], road = null, roadFailed
 
   function showBounds(points, duration) {
     const bounds = L.latLngBounds(points).pad(0.05);
+    flyUntilRef.current = performance.now() + duration * 1000 + 100;
     mapRef.current.flyToBounds(bounds, { duration, ...clearOfCards() });
   }
 
@@ -111,6 +122,19 @@ export default function RouteMap({ from, to, stops = [], road = null, roadFailed
     }
   }, [to]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useRide({ mapRef, from, main, flyUntilRef });
+
+  /** By train or flight only the road from the last station is drawn, with its km. The ride itself: useRide.js */
+  function drawMain() {
+    if (!main.leg) return;
+    const last = main.leg.road;
+    const path = last?.encodedPath ? decodePolyline(last.encodedPath) : [[main.to.lat, main.to.lng], [to.lat, to.lng]];
+    L.polyline(path, { color: MAP_COLORS.routeEdge, weight: 10, opacity: 0.9, lineCap: 'round' }).addTo(routeRef.current);
+    L.polyline(path, { color: MAP_COLORS.route, weight: 6, opacity: 1, lineCap: 'round' }).addTo(routeRef.current);
+    const text = last ? `${fmtKm(last.distance)}${showTime ? ` · ${fmtDur(last.duration)}` : ''}` : farKm(main.to);
+    L.marker(path[Math.floor((path.length - 1) / 2)], { interactive: false, zIndexOffset: 1000, icon: routeBadge('road', text) }).addTo(routeRef.current);
+  }
+
   // 4) The route: From → stops in order → To. Follows roads when Google gave a road route.
   useEffect(() => {
     routeRef.current.clearLayers();
@@ -125,6 +149,12 @@ export default function RouteMap({ from, to, stops = [], road = null, roadFailed
     if (isNew && !roadFailed && !(road?.points?.[0] === from && road.points[road.points.length - 1] === to)) return undefined;
     drawnRef.current = { from, to };
 
+    if (main) {
+      drawMain();
+      const timer = setTimeout(() => setPhase('done'), Math.max(0, flyUntilRef.current - performance.now()));
+      return () => clearTimeout(timer);
+    }
+
     const points = [from, ...stops, to];
     const path = road?.encodedPath ? decodePolyline(road.encodedPath) : points.map((p) => [p.lat, p.lng]);
 
@@ -135,8 +165,10 @@ export default function RouteMap({ from, to, stops = [], road = null, roadFailed
 
     // The label, for the share of the route that is drawn.
     const km = road ? road.distance : straightKm(points);
-    const text = (done) =>
-      road ? `${fmtKm(km * done)} · ${fmtDur(Math.round(road.duration * done))}` : `${fmtKm(km * done)} (straight line)`;
+    const text = (done) => {
+      if (!road) return `${fmtKm(km * done)} (straight line)`;
+      return showTime ? `${fmtKm(km * done)} · ${fmtDur(Math.round(road.duration * done))}` : fmtKm(km * done);
+    };
     // The distance stands in the middle of the road, or a little aside when an added petrol pump or other place is there.
     const at = (share) => path[Math.floor((path.length - 1) * share)];
     const near = haversineKm({ lat: path[0][0], lng: path[0][1] }, { lat: at(1)[0], lng: at(1)[1] }) * 0.14;
@@ -167,7 +199,7 @@ export default function RouteMap({ from, to, stops = [], road = null, roadFailed
         setPhase('done');
       },
     });
-  }, [from, to, stops, road, roadFailed]);
+  }, [from, to, stops, road, main, roadFailed, showTime]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The states that ask for a permit. Nothing is added while the map flies, so the flight stays smooth:
   // the area fades in when the map stands still, and the label when the road is drawn.
@@ -201,6 +233,18 @@ export default function RouteMap({ from, to, stops = [], road = null, roadFailed
       labels.forEach(({ marker }) => marker.remove());
     };
   }, [permitStates, phase, stops, t]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The label with km and time keeps off the names of From and To.
+  useEffect(() => {
+    if (phase !== 'done') return undefined;
+    const map = mapRef.current;
+    const clear = () => clearBadge(map);
+    clear();
+    map.on('moveend resize', clear);
+    return () => map.off('moveend resize', clear);
+  }, [phase, road, main, stops, showTime]);
+
+  useReachTags({ mapRef, from, to, stops, groups: reach, ready: phase === 'done' });
 
   // 5) Stops: numbered tags, and the map zooms to show the whole route when a stop is added or removed.
   useEffect(() => {

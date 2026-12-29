@@ -36,6 +36,11 @@ The style of a card is always beside the card and has the same name: `TripTotals
 | Big km and time | `src/features/trip/TripTotals` |
 | List of cities of the trip | `src/features/trip/TripRows` |
 | Times: when you leave, reach and how long you stay | `src/features/clock` (the rules are in `tripClock.js`) |
+| Nearest station, airport, bus stand | `src/data/reach/cities.js` for one city, `stations.js` and `airports.js` for all. How it looks: `src/features/how-to-reach` |
+| What is ticked on the first visit | `FIRST_VISIT` in `src/features/how-to-reach/reachModes.js` |
+| The card at the bottom | The road: `src/features/trip-line/TripLine.jsx`. Stations, airports, bus stands: `ModeLines.jsx` |
+| The flight: speed, height of the jump | `src/features/map/flyPlane.js` (`FLIGHT_MS`, `JUMP`), the curve: `HEIGHT` in `src/shared/lib/arc.js` |
+| The switch "Time" | `src/features/clock/TimeSwitch.jsx`, `ShowTime.jsx` |
 | Permits: which states, rules, links | `src/data/permits.js`. How it looks: `src/features/permits` |
 | Places under a city | `src/features/trip/RowPlaces` |
 | "Add a stop" and its results | `src/features/trip/AddStop`, `StopResult` |
@@ -65,7 +70,7 @@ src/                     THE APP
     App.jsx
     hooks/               useTrip (from, to, stops), useRoad (the road), useChosenPlace, useKnownPlaces
   features/              One folder per part of the screen, with its cards, styles and logic
-    search/  trip/  clock/  permits/  itinerary/  trip-line/  nearby/  map/  recent-plans/
+    search/  trip/  clock/  how-to-reach/  permits/  itinerary/  trip-line/  nearby/  map/  recent-plans/
     famous-places/  compare/  tour/  top-bar/  photo-credits/
   shared/                Used by several features
     components/          Icon, Toast, OfflineNote, ErrorBoundary
