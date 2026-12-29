@@ -9,7 +9,17 @@
 .lang-select:focus-visible { outline: 3px solid var(--gold); }
 .lang-select option { background: var(--paper); color: var(--ink); }
 
+.lang-short { display: none; }
+
 @media (max-width: 860px) {
-  .hero-bar { top: 14px; right: 14px; height: 46px; padding: 3px; background: color-mix(in srgb, var(--paper) 90%, transparent); }
-  .lang-select { max-width: 92px; }
+  .hero-bar { inset: 12px auto auto; inset-inline-end: 12px; gap: 0; height: 34px; padding: 0 4px; border-radius: 17px; background: color-mix(in srgb, var(--paper) 90%, transparent); }
+  .hero-bar button { position: relative; width: 30px; height: 30px; font-size: 14px; }
+  .hero-bar .icon { width: 14px; height: 14px; }
+  .hero-bar button::after { content: ''; position: absolute; inset: -7px 0; } /* small to look at, but easy to hit with a finger */
+
+  /* Only the letters are seen. The list of languages lies over them, invisible, and opens with a tap */
+  .hero-lang { position: relative; gap: 4px; height: 30px; padding-inline: 8px 6px; }
+  .lang-short { display: block; color: var(--ink); font: 600 12px/1 var(--font-text); }
+  .lang-select { position: absolute; inset: -7px 0; width: 100%; max-width: none; height: auto; padding: 0; opacity: 0; font-size: 16px; } /* 16px: the iPhone zooms in on smaller ones */
+  .hero-lang:has(:focus-visible) { border-radius: 15px; outline: 2px solid var(--gold); }
 }
